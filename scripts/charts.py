@@ -430,19 +430,19 @@ def origin_parts(classes: Counter, order: list[str]) -> list[tuple[str, str, int
     return sorted(named, key=lambda part: ORIGINS.index(part[0]))
 
 
-def origins_chart(bars: list[tuple[str, str | None, list[tuple[str, str, int]]]],
+def origins_chart(bars: list[tuple[str, list[tuple[str, str, int]]]],
                   theme: dict) -> str:
-    """How the pieces run: one segmented bar per list; an inventory carries the date it
-    was measured."""
+    """How the pieces run: one segmented bar per list. When the two inventories were
+    measured is in the inventory table of docs/progress.md, not in the chart."""
     body = heading("How the pieces run",
-                   "Where each piece's code comes from, as a share of each list. The two "
-                   "inventories say when they were measured.", theme)
+                   "Where each piece's code comes from, as a share of each list. "
+                   "Measurement dates: docs/progress.md.",
+                   theme)
     y = 72
     lines: list[str] = []
-    for title, measured, parts in bars:
+    for title, parts in bars:
         total = sum(count for _, _, count in parts)
-        when = f"; measured {measured}" if measured else ""
-        body.append(label(16, y + 4, f"{title} ({total}{when})", theme["ink"],
+        body.append(label(16, y + 4, f"{title} ({total})", theme["ink"],
                           size=12, weight="600"))
         if any(n > 1 for n in Counter(f for f, _, _ in parts).values()):
             raise ChartError(f"{title}: two classes share one colour in one bar")
@@ -458,7 +458,7 @@ def origins_chart(bars: list[tuple[str, str | None, list[tuple[str, str, int]]]]
                 x, legend_y = 16.0, legend_y + 18
             row, x = legend(x, legend_y, [(family, text, None)], theme, glyphs=False)
             body.extend(row)
-        lines.append(f"{title}, {total}{when}: "
+        lines.append(f"{title}, {total}: "
                      + ", ".join(f"{count} {name}" for _, name, count in parts))
         y = legend_y + 26
     description = "; ".join(lines) + "."
@@ -490,14 +490,13 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
               ("Open walls", gaps["blockers"])]),
     ]
     origin_bars = [
-        ("Boot-path program rows, by how each runs", None,
+        ("Boot-path program rows, by how each runs",
          origin_parts(Counter(p["runs_as"] for p in boot["programs"]),
                       list(boot["meta"]["runs_as"]))),
         ("Listed launchd job labels on the furthest root, by where the program comes from",
-         labels["meta"]["as_of"],
          origin_parts(Counter(x["class"] for x in labels["labels"]),
                       list(labels["meta"]["classes"]))),
-        ("Kernel-collection entries, by where each comes from", kexts["meta"]["as_of"],
+        ("Kernel-collection entries, by where each comes from",
          origin_parts(Counter(k["class"] for k in kexts["kexts"]),
                       list(kexts["meta"]["classes"]))),
     ]
@@ -525,9 +524,8 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
         "how-pieces-run": (
             ("Segmented bars: the boot-path program rows, the listed launchd job labels and "
             "the kernel-collection entries, split by where their code comes from (Apple's "
-            "x86_64 code, lifted, translated, macOS 26, other, not running yet); the launchd "
-            f"labels were measured {labels['meta']['as_of']} and the kernel-collection entries "
-            f"{kexts['meta']['as_of']}. The same counts are in the tables of "
+            "x86_64 code, lifted, translated, macOS 26, other, not running yet). The same "
+            "counts, and when the two inventories were measured, are in the tables of "
             "docs/progress.md."),
             lambda theme: origins_chart(origin_bars, theme)),
     }

@@ -4,9 +4,14 @@ The projects this work builds on, the projects working on something close to it,
 project's open items with them. Every number is a reading, with the date it was read; none
 of it is a judgement of a project or of the people who run it.
 
-**Read on 2026-11-24**, between 22:19 and 22:45 UTC (2:19 to 2:45 PM US Pacific), through
-GitHub's and GitLab's public APIs, read-only; the activity tables are from that read. The
-state of our own open items there was last read on 2026-11-26.
+The activity tables and the state of our items were read through GitHub's and GitLab's public
+APIs, read-only; the fork branch's commit count was counted in a git clone of the two
+repositories:
+
+| Reading | Read on |
+|---|---|
+| The two activity tables, and what each project says it does (its own README) | 2026-11-24, 22:19 to 22:45 UTC (2:19 to 2:45 PM US Pacific) |
+| The state of our own open items, Maclator's main branch, and the fork branch's commit count | 2026-12-02 |
 
 ## How each column was read
 
@@ -49,29 +54,30 @@ table: it is published as source drops, not developed in the open.
 | Maclator | [issue #20](https://github.com/linuxkid473/maclator/issues/20): each translated launch keeps its own slid copy of the shared cache; would sharing it be welcome? | 2026-11-23 | open |
 | Maclator | [issue #21](https://github.com/linuxkid473/maclator/issues/21): store-release ordering on x86; would a small fence fix be welcome? | 2026-11-23 | open |
 
-The items opened on 2026-11-23 were nearly three days old at the latest read, with no review
-or comment from anyone else yet. The repository's earlier
-merged pull requests were merged between 6 hours and 19 days after they were opened.
+At the latest read, nine days after the newest of them were opened, none of the seven open
+items had a review or comment from anyone else, and Maclator's main branch had no commit after
+`2d2f5b3e`. The repository's earlier merged pull requests were merged between 6 hours and
+19 days after they were opened.
 
 The translator changes this project runs, including ones not offered upstream yet, are on a
 public branch of its fork:
 [willmcginnis/maclator, branch `queue/boot-tested-2026-11-24`](https://github.com/willmcginnis/maclator/tree/queue/boot-tested-2026-11-24)
-(60 commits on Maclator's current main, read on 2026-11-26, with internal comments removed:
+(64 commits on Maclator's current main, with internal comments removed:
 the changes behind the project's default test bases, among them one root-owned store of
 slid shared-cache data for every user (R2) and the fix for guest memory (Z), which are in
 the current default test base; the fix for app-sandboxed programs (AA); the fix that keeps WindowManager up (AB); the change that lets the kernel start a
 translated program's arm64-only children as themselves (AC, with five changes from its
-reviews; all five in [docs/translator-patches.md](docs/translator-patches.md)); and some smaller
-fixes to the translation cache, the translator's imitation of kernel events and their tests).
-The translator built from the branch's tip was booted on 2026-11-26, on a display test
-overlay of the 27-only root, in place of the local builds (but for the disk-image control), and
-every row for the programs it ran held (1 boot), while the Dock, which does not run on it,
-came late and two programs not on it newly crashed; local builds carrying R2, Z, AA and AB had been booted before.
+reviews; all five in [docs/translator-patches.md](docs/translator-patches.md)); the change
+that builds each program image's saved translation at most once, one builder at a time for
+each store (AD); and some smaller fixes to the translation cache, the translator's imitation
+of kernel events and their tests).
+Builds of the branch have been booted on test overlays of the 27-only root; which, where
+and when: [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
 
 ## Others working on something close
 
-What each project says it does is from its own README, read on 2026-11-24; none of these
-was run by this project except where a note says so.
+What each project says it does is from its own README; none of these was run by this
+project except where a note says so.
 
 | Project | What it says it does | Commits 30 / 90 / 365 d | Committers, last year | Releases (latest) | Response sample | Licence | Source |
 |---|---|---|---|---|---|---|---|
@@ -132,20 +138,23 @@ in the opposite direction.
 ## Base check
 
 Once a quarter, best effort, this section asks whether QEMU is still the right base for the
-work, and is replaced in place with the date and the answer. Earlier answers are in this
-file's git history.
+work, and is replaced in place with the answer. Earlier answers are in this file's git
+history.
 
-**2026-11-24.** Not yet done as a review of its own. What was read today: QEMU's activity, in
-the table above. Of the projects above that run macOS on x86 under another base, GoldenGate-VM
+| Answer given | Next check due by |
+|---|---|
+| 2026-11-24 | 2027-02-16 |
+
+Not yet done as a review of its own. What was read for it: QEMU's activity, in the table
+above. Of the projects above that run macOS on x86 under another base, GoldenGate-VM
 and hackmate-goldengate use QEMU too, but emulate an Apple-silicon machine and run the
 arm64 kernel rather than an x86 one, and anathema runs its own virtual machine. No
-hypervisor other than QEMU was evaluated. QEMU stays the base. The next check is due by
-2027-02-16.
+hypervisor other than QEMU was evaluated. QEMU stays the base.
 
 ## How this page is kept
 
 - Refreshed best effort, about weekly or every 28 days, when the work brings it up; there is
   no schedule.
-- Each refresh is one commit that rewrites the numbers and the read date in place. The git
+- Each refresh is one commit that rewrites the numbers and the read dates in place. The git
   history of this file is its changelog.
 - Only measured columns. A project's description is what its own README says.

@@ -25,14 +25,15 @@ list it, and `python3 scripts/render.py --check` must pass.
 Pages say what is true now. When something changed, and what a page said before, is in
 the git history and the [CHANGELOG](../CHANGELOG.md), not in dated notes on the page: no
 "as of" line, no `since <date>` or `Update, <date>` note, no "as of" caption on a chart
-and no snapshot date in a column heading. A file is moved or renamed outright, with no stub left at the old
+and no snapshot date in a column heading. A date that belongs to a reading sits in a table
+cell, such as a "Measured" or "Read on" column. A file is moved or renamed outright, with no stub left at the old
 path.
 
 ## A major milestone
 
 The README changes only at a major milestone. Its generated block shows how many
-milestones are met out of how many set, the ones most recently met with their titles and
-date, and the ones not met yet with their titles; the README changes exactly when one of
+milestones are met out of how many set, the ones most recently met with their titles, and
+the ones not met yet with their titles; the README changes exactly when one of
 those shown fields changes in `data/milestones.json` (in practice: a milestone first met,
 a new one set, one superseded, or a shown title corrected), and `render.py --check` fails
 until it is re-rendered, which is the signal. A milestone moving from *not started* to *in progress*,

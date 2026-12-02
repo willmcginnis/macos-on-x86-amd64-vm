@@ -43,7 +43,7 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 RELEASED = "2026-12-02"
 
 REPO = Path(__file__).resolve().parent.parent
@@ -256,22 +256,24 @@ def block_progress_inventories(depth: int) -> list[str]:
     label_states = Counter(x["state"] for x in labels["labels"])
     decisions = Counter(r["decision"] for r in gaps["risks"])
 
+    # The date each inventory was measured sits in its own column: a date that belongs to
+    # a reading goes in a table cell, never in running prose or a chart caption.
     rows: list[list[object]] = [
         ["Kernel-collection entries", len(kexts["kexts"]),
          breakdown(kext_classes, list(kexts["meta"]["classes"])),
-         page("docs/kexts.md", depth)],
+         kexts["meta"]["as_of"], page("docs/kexts.md", depth)],
         ["launchd job labels, by origin", len(labels["labels"]),
          breakdown(label_classes, list(labels["meta"]["classes"])),
-         page("docs/launchd-labels.md", depth)],
+         labels["meta"]["as_of"], page("docs/launchd-labels.md", depth)],
         ["launchd job labels, by what happened in one boot", len(labels["labels"]),
          breakdown(label_states, LAUNCHD_STATE_ORDER),
-         page("docs/launchd-labels.md", depth)],
+         labels["meta"]["as_of"], page("docs/launchd-labels.md", depth)],
         [f"Accepted-risk records (a selection from a register of {gaps['meta']['register_total']}), by who decided", len(gaps["risks"]),
          breakdown(decisions, list(gaps["meta"]["decisions"])),
-         page("docs/gaps.md", depth, "accepted-risk-records")],
+         "&mdash;", page("docs/gaps.md", depth, "accepted-risk-records")],
     ]
 
-    out = table(["Inventory", "Rows", "Breakdown", "Detail"], rows)
+    out = table(["Inventory", "Rows", "Breakdown", "Measured", "Detail"], rows)
     out.extend(stamp(["kexts", "launchd-labels", "gaps"], depth))
     return out
 
@@ -603,9 +605,9 @@ def block_milestones_table(depth: int) -> list[str]:
 
 
 def block_readme_milestones(depth: int) -> list[str]:
-    """The README's one generated block: how many milestones are met of how many set,
-    the most recently met (id and title) with their date, and those not met yet (id and
-    title). The README changes exactly when one of those shown fields changes."""
+    """The README's milestone block: how many milestones are met of how many set,
+    the most recently met (id and title), and those not met yet (id and title). Their
+    dates are in docs/milestones.md, not here. The README changes exactly when one of those shown fields changes."""
     milestones = load("milestones")["milestones"]
     met = [m for m in milestones if m["state"] == "done"]
     open_ = [m for m in milestones if m["state"] not in ("done", "superseded")]
@@ -614,7 +616,10 @@ def block_readme_milestones(depth: int) -> list[str]:
     out = [f"**{len(met)} of the {len(milestones)} milestones** set so far are met."]
     if met:
         latest = max(m["date"] for m in met)
-        out.extend(["", f"The most recent, first met on {latest}:", ""])
+        latest_met = [m for m in met if m["date"] == latest]
+        lead = ("The most recently met, all first met on the same day:" if len(latest_met) > 1
+                else "The most recently met:")
+        out.extend(["", lead, ""])
         out.extend(f"- **{m['id']}**: {m['title']}" for m in met if m["date"] == latest)
     if open_:
         out.extend(["", "Not met yet:", ""])

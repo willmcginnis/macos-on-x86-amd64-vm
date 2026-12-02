@@ -11,6 +11,42 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.2.0] &mdash; 2026-12-02
+
+New results from four login boots and one boot without the borrowed APFS firmware driver,
+a new translator patch row, and a page on what *Apple v. Corellium* decided, linked from
+the statement. Dates in running prose moved into table cells or went. Every new boot is
+one boot of its set-up.
+
+### Added
+
+- `docs/progress.md`, `docs/gaps.md` (B11, B17, B22), the boot-program, feature-matrix and
+  milestone notes: on an overlay of the current default test base, Apple's 27 `amfid` and
+  `sandboxd` ran as one process all boot with no crash report (1 boot); why `airportd`
+  exits (a translated `launchd` job reads *not managed*); what the Dock waits on in a
+  measuring boot (a reply owed by the user's icon-services agent) and `spindump`'s repeated,
+  reportless runs; a boot that reached `launchd` with no APFS firmware driver (1 boot,
+  with a control; not adopted); and three translator changes built and reviewed, not yet
+  booted or pushed.
+- Translator patch AD (each saved translation built at most once, one builder for each
+  store, a fault ended by its signal): on the fork's public branch, booted in 2 login boots.
+- `docs/what-corellium-decided.md`: what the case the statement cites decided and did not,
+  from the court records, with sources; linked from the README's statement.
+- A *Measured* column in the progress page's inventory table, and a *Read on* table in
+  `UPSTREAMS.md` and a table of the fork branch's booted builds in
+  `docs/translator-patches.md`, holding the dates that were in running prose.
+
+### Changed
+
+- The README's statement: the trial court's case is cited as *Apple Inc. v. Corellium,
+  LLC* and the appeal as *Apple Inc. v. Corellium, Inc.*, and it says that no claim under
+  Apple's licence was brought.
+- `UPSTREAMS.md`: our open items there and Maclator's main branch re-read (unchanged, no
+  reply from anyone else); the fork's branch is 64 commits on Maclator's main.
+- `scripts/render.py` 1.3.0 and `scripts/charts.py`: the README's milestone block and the
+  inventory chart's captions and alternative text no longer carry dates; the dates are in
+  `docs/milestones.md` and the inventory table.
+
 ## [4.1.0] &mdash; 2026-12-02
 
 The notes for Liberator's author are rewritten as a list of the places where this

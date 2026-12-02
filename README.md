@@ -43,7 +43,7 @@ account, with how many boot-path programs ship without an x86-64 slice:
 <!-- generated:readme-milestones:start -->
 **20 of the 26 milestones** set so far are met.
 
-The most recent, first met on 2026-11-25:
+The most recently met, all first met on the same day:
 
 - **L6**: A menu bar and a wallpaper drawn after the login
 - **L7**: A click reaches a control
@@ -105,6 +105,7 @@ Two further limits worth stating plainly, because no single row carries them:
 | [docs/roadmap.md](docs/roadmap.md) | The two stages, what done means for the first, and the dependence on Apple's x86-64 libraries | each snapshot |
 | [UPSTREAMS.md](UPSTREAMS.md) | The projects this builds on and others close to it, with measured activity, and the open items with them | each snapshot |
 | [docs/notes-for-liberator.md](docs/notes-for-liberator.md) | Notes for Liberator's author: where this project's macOS 27 work overlaps Liberator's, with how to check each item and what this project uses for it, and what was measured running Liberator's release in a virtual machine | rarely |
+| [docs/what-corellium-decided.md](docs/what-corellium-decided.md) | What *Apple v. Corellium*, which the statement below cites, decided and did not, from the court records | rarely |
 | [docs/approach.md](docs/approach.md) | The three ways the project closes the gap, and how many `launchd` jobs run a program with no x86-64 slice | rarely |
 | [docs/reading-guide.md](docs/reading-guide.md) | How to read the tables: the evidence labels, `n` and the state words | rarely |
 | [docs/data.md](docs/data.md) | The data files, and how the tables and charts are made from them | rarely |
@@ -172,13 +173,15 @@ We keep to these rules:
   research concerns.
 
 Courts have recognised that research uses of an operating system can be fair use: in
-*Apple Inc. v. Corellium, Inc.* (S.D. Fla. 2020; 11th Cir. 2023, unpublished,
-non-precedential), copying iOS into a security-research tool that added its own features
-was held to be fair use. That case did not decide whether the product violated the
-anti-circumvention rules (that claim settled), although the trial court held that fair
-use is no defence to them; it decided no claim under Apple's licence, and concerned
-security research rather than this project's goal. We cite it to explain why research of
-this kind is worth recording, not as a claim that this work is lawful.
+*Apple Inc. v. Corellium, LLC* (S.D. Fla. 2020), affirmed on this point as *Apple Inc. v.
+Corellium, Inc.* (11th Cir. 2023, unpublished, non-precedential), copying iOS into a
+security-research tool that added its own features was held to be fair use. That case did
+not decide whether the product violated the anti-circumvention rules (that claim settled),
+although the trial court held that fair use is no defence to them; no claim under Apple's
+licence was brought, and the case concerned security research rather than this project's
+goal. We cite it to explain why research of this kind is worth recording, not as a claim
+that this work is lawful. What the case decided and did not, from the court records:
+[docs/what-corellium-decided.md](docs/what-corellium-decided.md).
 
 This is not legal advice. If you have concerns about your own situation, consult a
 lawyer.

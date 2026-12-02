@@ -44,11 +44,12 @@ SystemUIServer and Control Center start (12 boots), and a menu bar and a wallpap
 opens (8 boots) and TextEdit opens a window and takes a typed word (7 boots). Drawing is
 still slow or incomplete ([gaps.md](gaps.md), B22): the Dock was first seen between about
 10 and 50 minutes after the login, or not at all (1 of 12 boots). These boots run on display
-test overlays, except three boots of the same set-up on the default test base (counted in
-the figures above). In the first two of those the Dock came only after 35 minutes, by about 50,
+test overlays, except login boots on overlays of the default test base: the figures above
+include the first three of those, and not the three newer ones. In the first two the Dock came only after 35 minutes, by about 50,
 and the load was much higher. The load's cause is read, and with a diagnostic setting that
-removed it the Dock came within 15 minutes (1 boot); but the translator change meant to fix
-it is not booted, and one daemon there still aborts for want of a model identity, which is
+removed it the Dock came within 15 minutes (1 boot); the translator change meant to fix
+it was booted there and lowered the load, but the Dock still came after about 38 and 43
+minutes (2 boots), and one daemon there still aborts for want of a model identity, which is
 pending the owner, so the set-up has not been moved there. Disk use
 through a login with every program on the fix for the translator's shared-cache data is not
 shown (B23).
@@ -56,9 +57,12 @@ shown (B23).
 **How close stage 1 is, and so the first guide.** Each part of the definition above
 (measured, `n` as given):
 
+The boot counts below are those of the progress page's step table, which does not yet
+include its four newest login boots, except where a row says so.
+
 | Part of the definition | State |
 |---|---|
-| From a cold boot of the default test base | **Not met.** The login boots run on separate display test overlays. On the default test base (3 login boots) the set-up drew a menu bar, a Dock and a Finder window and took text in TextEdit during the test's use of the desktop in 1 boot, only with a diagnostic setting for three daemons; in the two earlier ones, frames after 35 minutes show the late Dock (in one, beside the Finder window) |
+| From a cold boot of the default test base | **Not met.** The login boots run on separate display test overlays. On the default test base (6 login boots, the three newest not in the step table) the set-up drew a menu bar, a Dock and a Finder window and took text in TextEdit during the test's use of the desktop in 1 boot, only with a diagnostic setting for three daemons; in the others the Dock came after about 35 to 54 minutes |
 | A user logs in | **Met**: a typed login authorized in 19 boots (16 on the display test overlays, 3 on the default test base) and the session started in 17. Setup Assistant ran in 2 and showed no pane; in the 12 that reached the desktop steps it was skipped by a per-user marker the test places, so a first login through it is not shown |
 | The menu bar, the Dock and Finder drawn | **Met in 6 boots**: a menu bar, a Dock and a Finder window all on screen during the test's use of the desktop; in the two earlier login boots on the default test base, frames after 35 minutes show the late Dock (in one, beside the Finder window). The Dock was late in others, and missing in 1 |
 | Open and use an app | **Partly.** TextEdit opened a window and took a typed word (7 boots); nothing more was tried |
@@ -76,12 +80,14 @@ where they do not compete:
    boot loader's APFS driver; some boot set-ups also still add macOS 26's `vmxnet3` network
    driver ([gaps.md](gaps.md), G-39); and the default test base still carries macOS 26's
    `amfid`; on the display test overlays used for login boots Apple's 27 build is back, named for a
-   translator build carrying patch S, and stays up (3 login boots, one on 2026-11-25 and two on 2026-11-26; B11). What each of the others needs:
+   translator build carrying patch S, and stays up (3 login boots, and 1 on an overlay of the default test base; B11). What each of the others needs:
    - the real-time clock kext: 27.0.1's Kernel Debug Kit has an x86-64 build of it, so this
      one is a swap;
    - the kernel-collection builder: a way to build an x86 kernel collection without macOS
      26, since 27's own `kmutil` refuses to build one for x86-64;
-   - the APFS driver: 27's APFS container carries no x86 EFI driver;
+   - the APFS driver: 27's APFS container carries no x86 EFI driver; one boot reached
+     `launchd` with none, reading `boot.efi` and the kernel collection from a FAT partition
+     of the boot loader's disk (1 boot, with a control; not adopted);
    - the other eight kexts have no 27 x86-64 build, and the ACPI, APIC, HPET and EFI
      runtime ones have no arm64e counterpart to translate either. How they get replaced is
      not known yet.
@@ -131,8 +137,9 @@ The planned answer, in order:
 
 Lifting continues where it pays today (pid 1, programs on hot paths, early boot), as a
 layer over the translator. Every lifted program is built from Apple's unchanged arm64e
-program, so the plan is that each can fall back to running translated; that the fallback
-works has not been checked yet (safeguards below), and it protects against the library
+program, so the plan is that each can fall back to running translated; the fallback worked
+for three programs in a side test of one login boot, and a boot with every program
+translated has not been run (safeguards below); it protects against the library
 cache going away only once step 1 exists.
 
 Not known in stage 2: what Apple's post-27 subset keeps; whether the x86 kernel in the
@@ -144,7 +151,7 @@ would do (none has been met so far).
 
 | Practice | State |
 |---|---|
-| Every lifted program stays runnable under the translator, checked by a boot with only translated programs, in which each program has to do its job, not only start | **Not in place.** On the default test base, the original of at least one lifted program (`xpcproxy`) is not kept beside it. No translated-only test boot has run |
+| Every lifted program stays runnable under the translator, checked by a boot with only translated programs, in which each program has to do its job, not only start | **Not in place.** On the default test base, the original of at least one lifted program (`xpcproxy`) is not kept beside it. No translated-only test boot has run. In a side test of one login boot, the Apple originals of three lifted programs (`launchctl`, `cc_fips_test`, `dirs_cleaner`) ran under the translator with the same results as the lifted builds (1 boot) |
 | At each new macOS release or beta, before it is adopted, read what it still ships for x86: the programs' x86-64 builds, the x86-64 library cache and its count, `dyld`'s x86-64 build, whether every library the lifted programs import is still there (an unchanged count can hide a missing one), the Kernel Debug Kit's x86 kernels and kexts, and the x86 xnu source | **Not yet run as one check.** 27.2 was read in parts. First due at the next release adopted |
 | A translator with no x86-64 user space (stage 2, step 1) | **Not started.** When it starts is the owner's decision |
 
