@@ -11,6 +11,30 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.1.0] &mdash; 2026-12-02
+
+The notes for Liberator's author are rewritten as a list of the places where this
+project's macOS 27 work overlaps Liberator's, each with how to check for it and what this
+project uses for it, and they add what was measured running Liberator's Beta 6 release in
+a KVM guest, a setup Liberator does not officially support. No figure on the other pages
+changed.
+
+### Added
+
+- `docs/notes-for-liberator.md`: items A to I, among them the first login waiting behind
+  the post-login Setup Assistant (on Liberator's release in our guest and on our own
+  route), the public fork commits this project uses for the sandbox, entitlement and
+  memory-limit items, and the boot-loader setting it uses for the model name; a table of what was seen with no fix of ours; a
+  section on Liberator's Beta 6 in a KVM guest; a section of leads; and a short note at the
+  top that Liberator does not officially support virtual machines.
+
+### Changed
+
+- `docs/notes-for-liberator.md`: a new title; the two DriverKit findings and the
+  login-window and MenuBarAgent notes are kept, with their counts unchanged; the page no
+  longer names a revision of the project's private notes.
+- `README.md`: the page list describes the notes page as it now is.
+
 ## [4.0.2] &mdash; 2026-12-02
 
 The pages say what is true now: the "as of" lines, the dated update notes and the

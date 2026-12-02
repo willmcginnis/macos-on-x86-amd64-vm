@@ -104,7 +104,7 @@ Two further limits worth stating plainly, because no single row carries them:
 | [docs/gaps.md](docs/gaps.md) | Open walls, and the record of risks that were accepted rather than fixed | each snapshot |
 | [docs/roadmap.md](docs/roadmap.md) | The two stages, what done means for the first, and the dependence on Apple's x86-64 libraries | each snapshot |
 | [UPSTREAMS.md](UPSTREAMS.md) | The projects this builds on and others close to it, with measured activity, and the open items with them | each snapshot |
-| [docs/notes-for-liberator.md](docs/notes-for-liberator.md) | Two DriverKit findings written up for other projects booting macOS 27 on Intel | rarely |
+| [docs/notes-for-liberator.md](docs/notes-for-liberator.md) | Notes for Liberator's author: where this project's macOS 27 work overlaps Liberator's, with how to check each item and what this project uses for it, and what was measured running Liberator's release in a virtual machine | rarely |
 | [docs/approach.md](docs/approach.md) | The three ways the project closes the gap, and how many `launchd` jobs run a program with no x86-64 slice | rarely |
 | [docs/reading-guide.md](docs/reading-guide.md) | How to read the tables: the evidence labels, `n` and the state words | rarely |
 | [docs/data.md](docs/data.md) | The data files, and how the tables and charts are made from them | rarely |
