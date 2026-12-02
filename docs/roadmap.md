@@ -1,6 +1,6 @@
 # Roadmap
 
-As of **2026-11-26**. The goal has not changed: macOS 27 as a virtual machine guest on
+The goal: macOS 27 as a virtual machine guest on
 ordinary x86-64 hardware, under QEMU and KVM on Linux. What this page adds is the order the
 work is done in, and what each stage leans on.
 
@@ -53,8 +53,8 @@ pending the owner, so the set-up has not been moved there. Disk use
 through a login with every program on the fix for the translator's shared-cache data is not
 shown (B23).
 
-**How close stage 1 is, and so the first guide.** Each part of the definition above, as of
-this snapshot (measured, `n` as given):
+**How close stage 1 is, and so the first guide.** Each part of the definition above
+(measured, `n` as given):
 
 | Part of the definition | State |
 |---|---|
@@ -76,7 +76,7 @@ where they do not compete:
    boot loader's APFS driver; some boot set-ups also still add macOS 26's `vmxnet3` network
    driver ([gaps.md](gaps.md), G-39); and the default test base still carries macOS 26's
    `amfid`; on the display test overlays used for login boots Apple's 27 build is back, named for a
-   translator build carrying patch S, and stays up (3 login boots since 2026-11-25; B11). What each of the others needs:
+   translator build carrying patch S, and stays up (3 login boots, one on 2026-11-25 and two on 2026-11-26; B11). What each of the others needs:
    - the real-time clock kext: 27.0.1's Kernel Debug Kit has an x86-64 build of it, so this
      one is a swap;
    - the kernel-collection builder: a way to build an x86 kernel collection without macOS
@@ -142,7 +142,7 @@ would do (none has been met so far).
 
 ## Safeguards, and their state today
 
-| Practice | State, 2026-11-25 |
+| Practice | State |
 |---|---|
 | Every lifted program stays runnable under the translator, checked by a boot with only translated programs, in which each program has to do its job, not only start | **Not in place.** On the default test base, the original of at least one lifted program (`xpcproxy`) is not kept beside it. No translated-only test boot has run |
 | At each new macOS release or beta, before it is adopted, read what it still ships for x86: the programs' x86-64 builds, the x86-64 library cache and its count, `dyld`'s x86-64 build, whether every library the lifted programs import is still there (an unchanged count can hide a missing one), the Kernel Debug Kit's x86 kernels and kexts, and the x86 xnu source | **Not yet run as one check.** 27.2 was read in parts. First due at the next release adopted |

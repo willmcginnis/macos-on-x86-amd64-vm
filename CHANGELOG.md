@@ -11,6 +11,22 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.0.2] &mdash; 2026-12-02
+
+The pages say what is true now: the "as of" lines, the dated update notes and the
+`since <date>` notes are gone from the pages, the data notes and the charts, and when
+each thing changed is left to the git history and this file. Dates that belong to a
+result stay: when a milestone was first met, when a boot ran, a list was measured or a
+page was read, and the dates of upstream releases and of this project's items upstream.
+No figure, state or claim changed.
+
+### Changed
+
+- `scripts/render.py` 1.2.1 and `scripts/charts.py`: the status table and the chart
+  captions no longer print an "as of" date; the launchd-label and kernel-collection
+  inventories still say when they were measured.
+- [docs/maintaining.md](docs/maintaining.md) says how later updates keep to this.
+
 ## [4.0.1] &mdash; 2026-11-26
 
 A wording cleanup of the README's page list and of a few sentences and data notes on other

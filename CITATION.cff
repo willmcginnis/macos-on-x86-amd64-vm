@@ -34,8 +34,8 @@ keywords:
   - xnu
   - reverse engineering
 license: CC0-1.0
-version: "4.0.1"
-date-released: "2026-11-26"
+version: "4.0.2"
+date-released: "2026-12-02"
 
 # version and date-released name the latest release in CHANGELOG.md.
 #

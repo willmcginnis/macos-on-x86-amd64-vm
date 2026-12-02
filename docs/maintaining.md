@@ -12,7 +12,7 @@ existing rows, a corrected wording. It touches only:
 
 - `data/*.json`, the source of every generated table and chart;
 - the hand-written prose of [docs/progress.md](progress.md) (its *Where it stands*
-  section and its date), and of any other page under `docs/` whose subject changed;
+  section), and of any other page under `docs/` whose subject changed;
 - [UPSTREAMS.md](../UPSTREAMS.md), when the upstream projects or this project's items with
   them changed;
 - the generated regions and the charts, by running `python3 scripts/render.py`;
@@ -21,6 +21,12 @@ existing rows, a corrected wording. It touches only:
 
 It does **not** touch `README.md`. Check before committing: `git diff --stat` should not
 list it, and `python3 scripts/render.py --check` must pass.
+
+Pages say what is true now. When something changed, and what a page said before, is in
+the git history and the [CHANGELOG](../CHANGELOG.md), not in dated notes on the page: no
+"as of" line, no `since <date>` or `Update, <date>` note, no "as of" caption on a chart
+and no snapshot date in a column heading. A file is moved or renamed outright, with no stub left at the old
+path.
 
 ## A major milestone
 

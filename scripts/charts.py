@@ -260,8 +260,8 @@ def milestones_chart(milestones: dict, theme: dict) -> str:
     total = len(rows)
     done_now = sum(1 for m in rows if m["state"] == "done")
     body = heading(f"Milestones: {done_now} of the {total} set so far are met",
-                   f"Each tile is one milestone, in the order they were set. "
-                   f"As of {as_of.isoformat()}. From data/milestones.json.", theme)
+                   "Each tile is one milestone, in the order they were set. "
+                   "From data/milestones.json.", theme)
 
     # The track: one tile per milestone.
     tile_w = (WIDTH - 32 - 2 * (total - 1)) / total
@@ -296,7 +296,7 @@ def milestones_chart(milestones: dict, theme: dict) -> str:
                           anchor="end"))
     body.append(f'<line x1="{left}" x2="{right}" y1="{py(total):.1f}" y2="{py(total):.1f}" '
                 f'stroke="{theme["axis"]}" stroke-width="1"/>')
-    body.append(label(right - 4, py(total) + 14, f"{total} set as of {as_of.isoformat()}",
+    body.append(label(right - 4, py(total) + 14, f"{total} set",
                       theme["ink2"], size=11, anchor="end"))
     body.append(f'<line x1="{left}" x2="{right}" y1="{bottom}" y2="{bottom}" '
                 f'stroke="{theme["axis"]}" stroke-width="1"/>')
@@ -339,7 +339,7 @@ def milestones_chart(milestones: dict, theme: dict) -> str:
 
     height = bottom + 34
     superseded = [m["id"] for m in rows if m["state"] == "superseded"]
-    description = (f"{done_now} of {total} milestones met as of {as_of.isoformat()}. "
+    description = (f"{done_now} of {total} milestones met. "
                    "First met, by date: "
                    + "; ".join(f"{when.isoformat()}: {added}" for when, added in steps)
                    + ". Not yet met: "
@@ -349,12 +349,10 @@ def milestones_chart(milestones: dict, theme: dict) -> str:
     return document("Milestones", description, height, body, theme)
 
 
-def status_chart(groups: list[tuple[str, list[tuple[str, list[dict]]]]], as_of: str,
-                 theme: dict) -> str:
+def status_chart(groups: list[tuple[str, list[tuple[str, list[dict]]]]], theme: dict) -> str:
     """Share of rows in each state, one bar per progress table."""
     body = heading("Where each progress table stands",
-                   f"Share of each table's rows by state; the number in a bar is a count of rows. "
-                   f"As of {as_of}.", theme)
+                   "Share of each table's rows by state; the number in a bar is a count of rows.", theme)
     entries = [(s, s, s) for s in STATES]
     parts, _ = legend(16, 72, entries, theme, glyphs=False)
     body.extend(parts)
@@ -377,7 +375,7 @@ def status_chart(groups: list[tuple[str, list[tuple[str, list[dict]]]]], as_of: 
             sentence = ", ".join(f"{n} {s}" for s, n in state_parts(rows) if n)
             lines.append(f"{name}: {len(rows)} rows, {sentence}")
             y += 30
-    description = f"As of {as_of}. " + "; ".join(lines) + "."
+    description = "; ".join(lines) + "."
     return document("Where each progress table stands", description, y + 8, body, theme)
 
 
@@ -386,8 +384,7 @@ def feature_grid_chart(components: dict, theme: dict) -> str:
     areas = components["areas"]
     column_w = (WIDTH - 32 - 8 * (len(areas) - 1)) / len(areas)
     body = heading("The feature matrix, part by part",
-                   f"One tile per row of docs/components.md, a column per area. "
-                   f"As of {components['meta']['as_of']}.", theme)
+                   "One tile per row of docs/components.md, a column per area.", theme)
     entries = [(s, s, s) for s in STATES[:3]]
     parts, _ = legend(16, 72, entries, theme, glyphs=True)
     body.extend(parts)
@@ -433,17 +430,19 @@ def origin_parts(classes: Counter, order: list[str]) -> list[tuple[str, str, int
     return sorted(named, key=lambda part: ORIGINS.index(part[0]))
 
 
-def origins_chart(bars: list[tuple[str, str, list[tuple[str, str, int]]]],
+def origins_chart(bars: list[tuple[str, str | None, list[tuple[str, str, int]]]],
                   theme: dict) -> str:
-    """How the pieces run: one segmented bar per list, each with its own data date."""
+    """How the pieces run: one segmented bar per list; an inventory carries the date it
+    was measured."""
     body = heading("How the pieces run",
-                   "Where each piece's code comes from, as a share of each list. Each list "
-                   "carries its own date.", theme)
+                   "Where each piece's code comes from, as a share of each list. The two "
+                   "inventories say when they were measured.", theme)
     y = 72
     lines: list[str] = []
-    for title, as_of, parts in bars:
+    for title, measured, parts in bars:
         total = sum(count for _, _, count in parts)
-        body.append(label(16, y + 4, f"{title} ({total}; as of {as_of})", theme["ink"],
+        when = f"; measured {measured}" if measured else ""
+        body.append(label(16, y + 4, f"{title} ({total}{when})", theme["ink"],
                           size=12, weight="600"))
         if any(n > 1 for n in Counter(f for f, _, _ in parts).values()):
             raise ChartError(f"{title}: two classes share one colour in one bar")
@@ -459,7 +458,7 @@ def origins_chart(bars: list[tuple[str, str, list[tuple[str, str, int]]]],
                 x, legend_y = 16.0, legend_y + 18
             row, x = legend(x, legend_y, [(family, text, None)], theme, glyphs=False)
             body.extend(row)
-        lines.append(f"{title}, {total}, as of {as_of}: "
+        lines.append(f"{title}, {total}{when}: "
                      + ", ".join(f"{count} {name}" for _, name, count in parts))
         y = legend_y + 26
     description = "; ".join(lines) + "."
@@ -480,7 +479,6 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
     gaps = load("gaps")
     kexts = load("kexts")
     labels = load("launchd-labels")
-    as_of = load("status")["meta"]["as_of"]
 
     groups = [
         ("", [("Milestones", milestones["milestones"])]),
@@ -492,7 +490,7 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
               ("Open walls", gaps["blockers"])]),
     ]
     origin_bars = [
-        ("Boot-path program rows, by how each runs", boot["meta"]["as_of"],
+        ("Boot-path program rows, by how each runs", None,
          origin_parts(Counter(p["runs_as"] for p in boot["programs"]),
                       list(boot["meta"]["runs_as"]))),
         ("Listed launchd job labels on the furthest root, by where the program comes from",
@@ -518,7 +516,7 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
             ("Bar chart: for each progress table, the share of its rows that are done, in "
             "progress, not started or superseded. The same counts are in the status table of "
             "docs/progress.md."),
-            lambda theme: status_chart(groups, as_of, theme)),
+            lambda theme: status_chart(groups, theme)),
         "feature-matrix": (
             ("Tile chart: every feature-matrix row as a tile, a column per area, marked "
             "done, in progress or not started. Every row is also in the tables of "
@@ -527,7 +525,9 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
         "how-pieces-run": (
             ("Segmented bars: the boot-path program rows, the listed launchd job labels and "
             "the kernel-collection entries, split by where their code comes from (Apple's "
-            "x86_64 code, lifted, translated, macOS 26, other, not running yet). The same counts are in the tables of "
+            "x86_64 code, lifted, translated, macOS 26, other, not running yet); the launchd "
+            f"labels were measured {labels['meta']['as_of']} and the kernel-collection entries "
+            f"{kexts['meta']['as_of']}. The same counts are in the tables of "
             "docs/progress.md."),
             lambda theme: origins_chart(origin_bars, theme)),
     }

@@ -43,8 +43,8 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.2.0"
-RELEASED = "2026-11-25"
+VERSION = "1.2.1"
+RELEASED = "2026-12-02"
 
 REPO = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO / "data"
@@ -233,8 +233,7 @@ def block_progress_status(depth: int) -> list[str]:
     add("Open walls", gaps["blockers"], page("docs/gaps.md", depth))
 
     out = [
-        (f"As of **{status['meta']['as_of']}**. "
-        f"Guest: **{status['release']['macos']}**. "
+        (f"Guest: **{status['release']['macos']}**. "
         f"Host: {status['release']['host']}."),
         "",
     ]

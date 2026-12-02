@@ -50,9 +50,9 @@ light theme and once for its dark theme, and the pages show the pair through a
 | Chart | What it shows | Drawn from |
 |---|---|---|
 | `milestones` | Every milestone as a tile in the order set, marked by state; and milestones met, counted by the date each was first met | `data/milestones.json` |
-| `status-overview` | For each progress table, the share of its rows in each state | `data/milestones.json`, `data/components.json`, `data/boot-programs.json`, `data/translator.json`, `data/gaps.json`; its date from `data/status.json` |
+| `status-overview` | For each progress table, the share of its rows in each state | `data/milestones.json`, `data/components.json`, `data/boot-programs.json`, `data/translator.json`, `data/gaps.json` |
 | `feature-matrix` | Every feature-matrix row as a tile, a column per area | `data/components.json` |
-| `how-pieces-run` | The boot-path program rows, the listed `launchd` job labels and the kernel-collection entries, split by where their code comes from, each with its own date | `data/boot-programs.json`, `data/launchd-labels.json`, `data/kexts.json` |
+| `how-pieces-run` | The boot-path program rows, the listed `launchd` job labels and the kernel-collection entries, split by where their code comes from; the two inventories carry the date they were measured | `data/boot-programs.json`, `data/launchd-labels.json`, `data/kexts.json` |
 
 Each colour has one meaning in every chart. For a state: green is *done*, blue is *in
 progress*, gray is *not started*, and a second, fainter gray is *superseded*. For where
