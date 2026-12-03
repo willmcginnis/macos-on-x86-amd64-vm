@@ -29,7 +29,8 @@ held in every later boot that checked it.
 ## Overlaps where we have something
 
 Each "what we have" is what we use on our own route: a public commit on our Maclator fork
-(branch `queue/boot-tested-2026-11-24`, or for J a second branch built on it), or a setting
+(branch `queue/boot-tested-2026-11-24`, or, for the mapping change in I and the fix in J, a second
+branch built on it), or a setting
 or a file we place. None of it is code for Liberator.
 
 **A. After the first login on 27: the wallpaper, but no Dock, Finder or menu bar for many
@@ -155,9 +156,15 @@ corpse enqueued` kernel lines. *What we have, partly:* fork commit
 [`838d9de`](https://github.com/willmcginnis/maclator/commit/838d9de) (ask the kernel to
 raise the limit for the translator's own memory, as dyld does with
 `MEMORYSTATUS_CMD_INCREASE_JETSAM_TASK_LIMIT`; only kernels that accept that call raise
-it) and `70301f9` above (one raise, before the program's own sandbox can refuse it). Our
-translations still count as anonymous memory (Rosetta maps its ahead-of-time translations
-from files instead); that part is not done. **Partly.**
+it) and `70301f9` above (one raise, before the program's own sandbox can refuse it).
+Copied translations count as anonymous memory; Rosetta maps its ahead-of-time translations
+from files instead, and our translator now can too when asked, off by default: fork commit
+[`2e6296f`](https://github.com/willmcginnis/maclator/commit/2e6296f) and the commits after it
+on the branch named in J (patch AF). In one boot with it switched on, translated programs,
+`launchd` daemons among them, mapped their saved translations from their files with no
+code-signing refusal or kill on our kernel, and a small program's memory footprint was 33 MB
+mapped against 167 MB copied (1 boot). Whether it lowers the daemons' memory-limit crossings
+is not shown. **Partly.**
 
 **J. Four daemons (`wifip2pd`, `searchpartyd`, `identityservicesd`, `imagent`) die at launch
 in libmalloc: *"BUG IN LIBMALLOC: couldn't find executable_boothash"*.** Our own route only,
@@ -171,7 +178,7 @@ commits of the branch
 [`35f89e0`](https://github.com/willmcginnis/maclator/commit/35f89e0), the core of them
 [`6631e89`](https://github.com/willmcginnis/maclator/commit/6631e89) (hand a program the
 kernel started the kernel's two code-signing strings, `executable_cdhash` and
-`executable_boothash`); each of the four then ran as one process with no crash report (3
+`executable_boothash`); each of the four then ran as one process with no crash report (6
 boots). A program the translator starts or re-launches itself still gets
 neither. **Yes**, translator code; any translator that builds a program's start-up values
 itself may meet this.

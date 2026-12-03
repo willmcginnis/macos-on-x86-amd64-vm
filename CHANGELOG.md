@@ -11,6 +11,45 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.6.0] &mdash; 2026-12-03
+
+Two more login boots: one with the translator's mapping of saved translations switched on,
+and a second boot with the lab edit to Apple's Swift runtime file for wall B27. The step
+table counts both. Each is one boot; the second shares its set-up with the boot before it
+with that edit.
+
+### Added
+
+- `docs/progress.md`: the boot with the mapping of saved translations (patch AF) switched on.
+  Translated programs, `launchd` daemons among them, mapped their saved translations from
+  their files with no code-signing refusal or kill; a small program's memory footprint was
+  33 MB mapped against 167 MB copied; every functional row held. Memory over the whole boot
+  was not compared.
+- `docs/progress.md`: the second boot with the Swift edit. The Swift rows held again, so that
+  finding stands on 2 boots; the Dock came after about 18 minutes, against about 49 in the
+  first, and what it waited on in both is read as far as the logs go. No wallpaper was seen
+  in any frame read.
+
+### Changed
+
+- Wall B27 (`docs/gaps.md`): confirmed in two boots with the lab edit. Which fix stays is
+  still undecided.
+- Patch AF (`docs/translator-patches.md`): booted with its mapping switched on (1 boot).
+- The step table on `docs/progress.md`, and every page that quotes it: typed logins 29,
+  sessions 27, User Account Updater 23, the four session programs 22, the Dock drawn in 21 of
+  22, menu bar and wallpaper 18, WindowManager up and a Finder window 18, TextEdit 17, and
+  `sandboxd` with 27's `amfid` up in 11.
+- The translator patch rows Q2, AB and AE to AI, B11, B17, B21, B22 and B25, the
+  boot-program, milestone, roadmap and feature-matrix notes, and items I and J of
+  `docs/notes-for-liberator.md` count the new boots.
+
+### Fixed
+
+- `docs/milestones.md` (R5) and `docs/boot-programs.md`: the counts of login boots with
+  27's `amfid` and `sandboxd` up on the display test overlays now include the measuring boot
+  there (4, not 3), and R5 now says that login boots on overlays of the default test base ran
+  Apple's 27 `amfid`.
+
 ## [4.5.0] &mdash; 2026-12-03
 
 One more login boot, with a lab edit to Apple's Swift runtime file for wall B27. The step

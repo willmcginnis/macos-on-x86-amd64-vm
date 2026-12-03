@@ -39,18 +39,18 @@ short: the login window is drawn, a typed login is authorized, the user session 
 the first-login User Account Updater completes. The first-login Setup Assistant showed no
 pane when it ran (2 boots); it is now skipped by a per-user marker the test places, so a
 first login through Setup Assistant is not shown. With it skipped, the Dock, Finder,
-SystemUIServer and Control Center start (20 boots), and a menu bar and a wallpaper are drawn
-(17 boots). With a translator fix (AB) WindowManager stays up (16 boots; in the last 8, AB's
+SystemUIServer and Control Center start (22 boots), and a menu bar and a wallpaper are drawn
+(18 boots). With a translator fix (AB) WindowManager stays up (18 boots; in the last 10, AB's
 presence is inferred from the build WindowManager ran on), a Finder window
-opens (16 boots) and TextEdit opens a window and takes a typed word (15 boots). Drawing is
+opens (18 boots) and TextEdit opens a window and takes a typed word (17 boots). Drawing is
 still slow or incomplete ([gaps.md](gaps.md), B22): the Dock was first seen between about
-10 and 55 minutes after the login, or not at all (1 of 20 boots). These boots run on display
+10 and 55 minutes after the login, or not at all (1 of 22 boots). These boots run on display
 test overlays, except login boots on overlays of the default test base: the figures above
-include all ten of those. In the first two the Dock came only after 35 minutes, by about 50,
+include all twelve of those. In the first two the Dock came only after 35 minutes, by about 50,
 and the load was much higher. The load's cause is read, and with a diagnostic setting that
 removed it the Dock came within 15 minutes (1 boot); the translator change meant to fix
 it was booted there and lowered the load, but the Dock still came after about 38 and 43
-minutes (2 boots), and after about 42, 27, 27 and 49 with the changes after it (4 boots); one daemon there still aborts for want of a model identity, which is
+minutes (2 boots), and after about 42, 27, 27, 49, 21 and 18 with the changes after it (6 boots); one daemon there still aborts for want of a model identity, which is
 pending the owner, so the set-up has not been moved there. Disk use
 through a login with every program on the fix for the translator's shared-cache data is not
 shown (B23).
@@ -62,11 +62,11 @@ The boot counts below are those of the progress page's step table.
 
 | Part of the definition | State |
 |---|---|
-| From a cold boot of the default test base | **Not met.** The login boots run on separate display test overlays. On the default test base (10 login boots) the set-up drew a menu bar, a Dock and a Finder window and took text in TextEdit during the test's use of the desktop in 1 boot, only with a diagnostic setting for three daemons; in the others the Dock came after about 27 to 54 minutes |
-| A user logs in | **Met**: a typed login authorized in 27 boots (17 on the display test overlays, 10 on the default test base) and the session started in 25. Setup Assistant ran in 2 and showed no pane; in the 20 that reached the desktop steps it was skipped by a per-user marker the test places, so a first login through it is not shown |
-| The menu bar, the Dock and Finder drawn | **Met in 7 boots**: a menu bar, a Dock and a Finder window all on screen during the test's use of the desktop; in the two earlier login boots on the default test base, frames after 35 minutes show the late Dock (in one, beside the Finder window). The Dock was late in others, and missing in 1 |
-| Open and use an app | **Partly.** TextEdit opened a window and took a typed word (15 boots); nothing more was tried |
-| On more than one boot | **Met on the display test overlays**: a menu bar, a Dock, a Finder window and a word typed into TextEdit came together during the test's use of the desktop in 5 boots there; on the default test base, in 1, with the diagnostic setting |
+| From a cold boot of the default test base | **Not met.** No login boot of the default test base as it stands has done it: the login boots run on test overlays, of that base (12 login boots) or separate display test overlays. On overlays of that base the set-up drew a menu bar, a Dock and a Finder window and took text in TextEdit during the test's use of the desktop in 2 boots: one with a diagnostic setting for three daemons, and one on the combined translator build with Apple's 27 `amfid` put back and the translator's mapping of saved translations switched on (1 boot each). In the others they did not all come together then: in most the Dock came after about 27 to 54 minutes, and in one, with the lab edit to Apple's Swift runtime file, it came after about 18, but in the frames read it is partly covered by a white area whenever the Finder window is in front |
+| A user logs in | **Met**: a typed login authorized in 29 boots (17 on the display test overlays, 12 on the default test base) and the session started in 27. Setup Assistant ran in 2 and showed no pane; the test set a per-user marker that skips it in the 22 boots that reached the desktop steps, so a first login through it is not shown |
+| The menu bar, the Dock and Finder drawn | **Met in 8 boots**: a menu bar, a Dock and a Finder window all on screen during the test's use of the desktop; in the two earlier login boots on the default test base, frames after 35 minutes show the late Dock (in one, beside the Finder window). The Dock was late in others, and missing in 1 |
+| Open and use an app | **Partly.** TextEdit opened a window and took a typed word (17 boots); nothing more was tried |
+| On more than one boot | **Met on the display test overlays**: a menu bar, a Dock, a Finder window and a word typed into TextEdit came together during the test's use of the desktop in 5 boots there; on the default test base, in 2, neither in the base's default set-up (above) |
 | Drawn without a GPU | **Met**: there is no Metal device in the guest |
 
 ## Stage 2: the longer tail
@@ -80,7 +80,7 @@ where they do not compete:
    boot loader's APFS driver; some boot set-ups also still add macOS 26's `vmxnet3` network
    driver ([gaps.md](gaps.md), G-39); and the default test base still carries macOS 26's
    `amfid`; on the display test overlays used for login boots Apple's 27 build is back, named for a
-   translator build carrying patch S, and stays up (4 login boots, and 5 on overlays of the default test base; B11). What each of the others needs:
+   translator build carrying patch S, and stays up (4 login boots, and 7 on overlays of the default test base; B11). What each of the others needs:
    - the real-time clock kext: 27.0.1's Kernel Debug Kit has an x86-64 build of it, so this
      one is a swap;
    - the kernel-collection builder: a way to build an x86 kernel collection without macOS
