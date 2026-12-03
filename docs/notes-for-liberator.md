@@ -29,8 +29,8 @@ held in every later boot that checked it.
 ## Overlaps where we have something
 
 Each "what we have" is what we use on our own route: a public commit on our Maclator fork
-(branch `queue/boot-tested-2026-11-24`), or a setting or a file we place. None of it is
-code for Liberator.
+(branch `queue/boot-tested-2026-11-24`, or for J a second branch built on it), or a setting
+or a file we place. None of it is code for Liberator.
 
 **A. After the first login on 27: the wallpaper, but no Dock, Finder or menu bar for many
 minutes.** Seen on Liberator's release in our guest and on our own route. On Liberator's release:
@@ -159,6 +159,23 @@ it) and `70301f9` above (one raise, before the program's own sandbox can refuse 
 translations still count as anonymous memory (Rosetta maps its ahead-of-time translations
 from files instead); that part is not done. **Partly.**
 
+**J. Four daemons (`wifip2pd`, `searchpartyd`, `identityservicesd`, `imagent`) die at launch
+in libmalloc: *"BUG IN LIBMALLOC: couldn't find executable_boothash"*.** Our own route only,
+seen in 2 boots.
+macOS 27's libmalloc requires the kernel's `executable_boothash` start-up value of the
+processes it treats as security-critical, these four among them, and our translator started
+them without it. *Check:* that string in crash reports. *What we have:* the first nine
+commits of the branch
+[`engine-combined-integration-exec-time-environment-20261202-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-combined-integration-exec-time-environment-20261202-reviewed),
+[`44bab47`](https://github.com/willmcginnis/maclator/commit/44bab47) to
+[`35f89e0`](https://github.com/willmcginnis/maclator/commit/35f89e0), the core of them
+[`6631e89`](https://github.com/willmcginnis/maclator/commit/6631e89) (hand a program the
+kernel started the kernel's two code-signing strings, `executable_cdhash` and
+`executable_boothash`); each of the four then ran as one process with no crash report (3
+boots). A program the translator starts or re-launches itself still gets
+neither. **Yes**, translator code; any translator that builds a program's start-up values
+itself may meet this.
+
 ## Seen, with no fix of ours
 
 Recorded with how to check; we have nothing to offer for these beyond the reading. The rows
@@ -174,7 +191,6 @@ some may come from the virtual machine rather than from Liberator.
 | After the login, no wallpaper picture (black, then plain white); `IOConsoleUsers` reported `kCGSSessionSystemSafeBoot = Yes` with `kern.safeboot` 0 | Liberator's release (Beta 6) | 1 boot | the `IOConsoleUsers` line of `ioreg -l -d 1`, and `sysctl kern.safeboot` |
 | The Dock drew late after the login (about 19 minutes in one boot, 10.5 in a later one): it waits on a reply owed to it by the user's `iconservicesagent`, which is slow by itself, not waiting on another service. Its log says no Metal or CoreImage renderer is usable, so the icons are probably drawn in software (inferred) | our own route | 1 (the wait measured) | `iconservicesagent`'s CPU time and log after a login, and `lsmp` on the Dock |
 | The system's `spindump` (arm64-only on 27.0.1) crossed its 104 MB mark 29 times in one boot and 28 in another, and was logged as burning CPU 21 and 12 times | our own route | 2 | kernel log lines naming `spindump` (`crossed memory high watermark`, `caught burning CPU`) |
-| Four daemons (`wifip2pd`, `searchpartyd`, `identityservicesd`, `imagent`) die at launch in libmalloc: *"BUG IN LIBMALLOC: couldn't find executable_boothash"*. Cause found: our translator started these programs without the kernel's `executable_boothash` start-up value, which macOS 27's libmalloc requires of the processes it treats as security-critical (these four among them); a fix is built and tested outside the guest, not yet booted. Any translator that builds a program's start-up values itself may meet this | our own route | 2 | that string in crash reports |
 
 The sections below give the details: section 1 for B, section 2 for C, section 3 for A, and
 section 4 for D, F, H and I; E's exits are under "Also seen" at the end. Where a reading could come from our

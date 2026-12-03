@@ -11,6 +11,38 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.4.0] &mdash; 2026-12-03
+
+One more login boot, the first with translator patch AI. The step table counts it. It is
+one boot of its set-up.
+
+### Added
+
+- `docs/progress.md`, `docs/gaps.md` (B22), the translator patch rows AE to AI and the
+  milestone, boot-program and feature-matrix notes: with AI booted in the combined build,
+  translated test jobs run by `launchd` read *managed*, `airportd` ran as one process all boot instead of
+  exiting at every run, with no memory-limit crossing over the whole boot; in the comparison
+  windows the crash reporter and the memory-exception reporter were started far fewer times;
+  and every functional row the boot before had shown working held (1 boot). Still seen: the
+  Dock drawn about 27 minutes after the login (another guest shared the host, so timings are
+  not compared), and `searchpartyd`'s high processor use.
+- `docs/translator-patches.md`: a build of the second public branch's whole code booted.
+- `docs/notes-for-liberator.md`: item J, the four daemons that stopped in libmalloc, now
+  that a fix of ours is booted; the row for them under "Seen, with no fix of ours" is gone.
+
+### Changed
+
+- The step table on `docs/progress.md`, and every page that quotes it: typed logins 26,
+  sessions 24, User Account Updater 20, the four session programs 19, the Dock drawn in 18 of
+  19, menu bar and wallpaper 16, WindowManager up and a Finder window 15, TextEdit 14, and
+  `sandboxd` with 27's `amfid` up in 8.
+
+### Fixed
+
+- `docs/gaps.md` (B18) and milestones R8 and L7 quoted older counts: a Finder window from the
+  Dock in 7 boots, Apple's 27 `amfid` back in 4 boots on the display test overlays and in 4 on
+  overlays of the default test base, and a folder opened in Finder in at least 8 boots.
+
 ## [4.3.0] &mdash; 2026-12-02
 
 Two more login boots, five new translator patch rows and one new wall. The step table now
