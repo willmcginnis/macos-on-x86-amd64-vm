@@ -5,13 +5,13 @@ project's open items with them. Every number is a reading, with the date it was 
 of it is a judgement of a project or of the people who run it.
 
 The activity tables and the state of our items were read through GitHub's and GitLab's public
-APIs, read-only; the fork branch's commit count was counted in a git clone of the two
-repositories:
+APIs, read-only; the fork branches' commit counts were read through GitHub's comparison of
+the two repositories:
 
 | Reading | Read on |
 |---|---|
 | The two activity tables, and what each project says it does (its own README) | 2026-11-24, 22:19 to 22:45 UTC (2:19 to 2:45 PM US Pacific) |
-| The state of our own open items, Maclator's main branch, and the fork branch's commit count | 2026-12-02 |
+| The state of our own open items, Maclator's main branch, and the fork branches' commit counts | 2026-12-02 |
 
 ## How each column was read
 
@@ -71,7 +71,14 @@ reviews; all five in [docs/translator-patches.md](docs/translator-patches.md)); 
 that builds each program image's saved translation at most once, one builder at a time for
 each store (AD); and some smaller fixes to the translation cache, the translator's imitation
 of kernel events and their tests).
-Builds of the branch have been booted on test overlays of the 27-only root; which, where
+A second public branch,
+[`engine-combined-integration-exec-time-environment-20261202-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-combined-integration-exec-time-environment-20261202-reviewed),
+adds 69 commits to that one (133 on Maclator's current main): the change that passes the
+kernel's code-signing values on to translated programs (AE), mapping saved translations from
+their files (AF), registers of translated threads for inspection tools (AG), five small fixes
+(AH) and the environment a translated program gets at exec (AI). None of it is offered
+upstream yet.
+Builds of the branches have been booted on test overlays of the 27-only root; which, where
 and when: [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
 
 ## Others working on something close

@@ -11,6 +11,37 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.3.0] &mdash; 2026-12-02
+
+Two more login boots, five new translator patch rows and one new wall. The step table now
+counts every scored login boot. Every new boot is one boot of its set-up.
+
+### Added
+
+- Translator patches AE to AI (`docs/translator-patches.md`): the kernel's code-signing values
+  handed on to translated programs, saved translations mapped from their files (off by
+  default), translated threads' registers for inspection tools, five small fixes to the crash
+  and save paths, and the environment a translated program gets at exec. AE to AH were booted
+  (AE in 2 login boots, AF to AH in 1; AF built in but off); AI is built and tested, not booted.
+  All five are on a second public branch of the fork, linked from `UPSTREAMS.md`.
+- Wall B27 (`docs/gaps.md`): timed waits in translated programs that use Swift concurrency can
+  fire at once (inferred), read in Apple's binaries and the translator's source, not yet in a
+  boot.
+- `docs/progress.md`, `docs/gaps.md` (B11, B17, B22, B25), the boot-program, feature-matrix and
+  milestone notes: the four daemons that stopped at start now run (2 login boots); a combined
+  translator build held every functional row the boot before had shown working, while three load and
+  crash-reporting readings fell outside their expected ranges (1 boot); what is still
+  wrong in those boots (`airportd`, `spindump`, `searchpartyd`, the Dock).
+
+### Changed
+
+- The step table on `docs/progress.md`, and every page that quotes it, now counts the six
+  login boots it had not included: typed logins 25, sessions 23, User Account Updater 19, the
+  four session programs 18, the Dock drawn in 17 of 18, menu bar and wallpaper 15, WindowManager
+  up and a Finder window 14, TextEdit 13, and `sandboxd` with 27's `amfid` up in 7.
+- `UPSTREAMS.md`: our open items and Maclator's main branch re-read (unchanged, no reply from
+  anyone else); the fork's second branch added.
+
 ## [4.2.0] &mdash; 2026-12-02
 
 New results from four login boots and one boot without the borrowed APFS firmware driver,
