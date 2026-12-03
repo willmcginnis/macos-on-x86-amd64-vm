@@ -11,6 +11,35 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.5.0] &mdash; 2026-12-03
+
+One more login boot, with a lab edit to Apple's Swift runtime file for wall B27. The step
+table counts it. It is one boot of its set-up.
+
+### Added
+
+- `docs/translator-patches.md`, on-disk edits to Apple files: the lab edit to Swift
+  concurrency's deadline conversion (two sites in the arm64e shared cache), booted once.
+- `docs/progress.md`: the boot with that edit. Swift timed waits in translated programs took
+  their real length: `searchpartyd` no longer loops, used 12.8 seconds of processor time where
+  it had used 3,148, and started all 23 of its internal services; no crash report named the
+  Swift concurrency library; every functional row the boot before had shown working held; Siri started.
+  The Dock was drawn about 49 minutes after the login, by a second Dock process (another guest
+  shared the host, so timings are not compared). The whole-boot count of timeout lines for
+  each program was not read.
+
+### Changed
+
+- Wall B27 (`docs/gaps.md`): from read in code to confirmed in one boot with the lab edit, its
+  evidence now *measured*. Which fix stays, that edit or the translator presenting Apple
+  silicon's clock rate to translated code, is undecided.
+- The step table on `docs/progress.md`, and every page that quotes it: typed logins 27,
+  sessions 25, User Account Updater 21, the four session programs 20, the Dock drawn in 19 of
+  20, menu bar and wallpaper 17, WindowManager up and a Finder window 16, TextEdit 15, and
+  `sandboxd` with 27's `amfid` up in 9.
+- The translator patch rows AE to AI, B11, B17, B22 and B25, and the boot-program, milestone
+  and feature-matrix notes count the new boot.
+
 ## [4.4.0] &mdash; 2026-12-03
 
 One more login boot, the first with translator patch AI. The step table counts it. It is

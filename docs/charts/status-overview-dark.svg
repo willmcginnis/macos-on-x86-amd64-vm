@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="512" viewBox="0 0 880 512" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Where each progress table stands</title>
-<desc>Milestones: 26 rows, 20 done, 3 in progress, 3 not started; Host, firmware and boot loader: 5 rows, 3 done, 2 in progress; Kernel: 5 rows, 4 done, 1 in progress; Kernel extensions: 5 rows, 1 done, 4 in progress; Boot-path userland: 9 rows, 4 done, 5 in progress; Network and remote access: 3 rows, 2 done, 1 in progress; Graphics and desktop: 4 rows, 3 in progress, 1 not started; Translation tooling: 7 rows, 5 done, 2 in progress; Boot-path programs: 31 rows, 11 done, 20 in progress; Translator patches: 36 rows, 23 done, 11 in progress, 2 superseded; Self-built kernel versions: 5 rows, 5 done; On-disk edits to Apple files: 8 rows, 8 done; Open walls: 27 rows, 11 done, 12 in progress, 4 not started.</desc>
+<desc>Milestones: 26 rows, 20 done, 3 in progress, 3 not started; Host, firmware and boot loader: 5 rows, 3 done, 2 in progress; Kernel: 5 rows, 4 done, 1 in progress; Kernel extensions: 5 rows, 1 done, 4 in progress; Boot-path userland: 9 rows, 4 done, 5 in progress; Network and remote access: 3 rows, 2 done, 1 in progress; Graphics and desktop: 4 rows, 3 in progress, 1 not started; Translation tooling: 7 rows, 5 done, 2 in progress; Boot-path programs: 31 rows, 11 done, 20 in progress; Translator patches: 36 rows, 23 done, 11 in progress, 2 superseded; Self-built kernel versions: 5 rows, 5 done; On-disk edits to Apple files: 9 rows, 8 done, 1 in progress; Open walls: 27 rows, 11 done, 12 in progress, 4 not started.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="512.0" rx="0" fill="#0d1117"/>
 <text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="start">Where each progress table stands</text>
 <text x="16.0" y="46.0" fill="#9198a1" font-size="12" font-weight="normal" text-anchor="start">Share of each table&#x27;s rows by state; the number in a bar is a count of rows.</text>
@@ -82,9 +82,11 @@
 <text x="262.0" y="430.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">5</text>
 <text x="794.0" y="430.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">5 of 5 done</text>
 <text x="16.0" y="459.0" fill="#f0f6fc" font-size="12" font-weight="normal" text-anchor="start">On-disk edits to Apple files</text>
-<rect x="256.0" y="446.0" width="528.0" height="20.0" rx="3" fill="#0aac23"/>
+<rect x="256.0" y="446.0" width="467.6" height="20.0" rx="3" fill="#0aac23"/>
 <text x="262.0" y="460.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">8</text>
-<text x="794.0" y="460.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">8 of 8 done</text>
+<rect x="725.6" y="446.0" width="58.4" height="20.0" rx="3" fill="#338ced"/>
+<text x="731.6" y="460.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">1</text>
+<text x="794.0" y="460.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">8 of 9 done</text>
 <text x="16.0" y="489.0" fill="#f0f6fc" font-size="12" font-weight="normal" text-anchor="start">Open walls</text>
 <rect x="256.0" y="476.0" width="213.5" height="20.0" rx="3" fill="#0aac23"/>
 <text x="262.0" y="490.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">11</text>
