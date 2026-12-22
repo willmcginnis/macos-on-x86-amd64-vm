@@ -11,6 +11,48 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.7.0] &mdash; 2026-12-21
+
+Four more login boots, two more translator changes, the other projects re-read, and a longer
+list of known gaps. The step table counts the boots.
+
+### Added
+
+- `docs/progress.md`: two boots with three changes put together (translator patch AJ, the
+  mapping of saved translations, and the lab edit to Apple's Swift runtime). The Dock came
+  after about 11 and 14 minutes, and every functional row read held.
+- `docs/progress.md`: one boot with AJ alone, in which every functional row held, and one with a later
+  local build (AK), which keeps two forms of a saved translation apart and in which `sandboxd`
+  exited at every start.
+- `docs/progress.md`: a missing wallpaper, seen so far only in boots with the Swift edit;
+  Calculator and iPhone Mirroring opened by command; and what is built and not booted.
+- `docs/translator-patches.md`: patches AJ (on a third public branch of the fork) and AK
+  (local).
+- `docs/gaps.md`: 26 more records (G-53 to G-78), most of them differences from a real Mac
+  that are still to be closed, under a new label, *unfinished work*.
+- `docs/roadmap.md`: the check of what a new macOS release still ships for x86, run on 27.3.
+- `UPSTREAMS.md`: a section on Anathema, rows for Anthem, WSM, reims-vgpu and x86sim, and this
+  project's issue #182 at Anathema.
+
+### Changed
+
+- `UPSTREAMS.md`: every activity figure read again, and Anathema's row, which described an
+  approach that project has left.
+- The step table on `docs/progress.md`, and every page that quotes it: typed logins 33,
+  sessions 31, User Account Updater 27, the four session programs 26, the Dock drawn in 25 of
+  26, menu bar and wallpaper 19, WindowManager up and a Finder window 22, TextEdit 21, and
+  `sandboxd` with 27's `amfid` up in 14.
+- Wall B27: the Swift readings taken held in five boots with the lab edit. Which fix stays is still
+  undecided.
+- Known gaps: G-06, G-38, G-46 and G-47 are fixed; G-08, G-09, G-16, G-40, G-41 and G-49 are
+  no longer in use; notes on others brought up to date, some with counts over the 20 programs
+  recompiled so far.
+
+### Fixed
+
+- `docs/milestones.md` (R5, R8) and `docs/gaps.md` (B10) now say that the login boots still
+  run macOS 26's `logd` and `logd_helper`.
+
 ## [4.6.0] &mdash; 2026-12-03
 
 Two more login boots: one with the translator's mapping of saved translations switched on,

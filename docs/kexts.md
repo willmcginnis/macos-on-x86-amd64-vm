@@ -43,6 +43,11 @@ that is hard to read. One such panic was in fact traced to the borrowed macOS 26
 extension rather than to the program that appeared to cause it, which is part of why that
 extension was the first one replaced.
 
+Another project, Anathema, has written an MIT-licensed platform extension that covers the ACPI,
+interrupt, clock and NVRAM work and leaves out some of what the borrowed ones do, such as the
+power button by default. An adapted build of it links against this project's kernel and has not
+been booted here ([UPSTREAMS.md](../UPSTREAMS.md), [roadmap.md](roadmap.md#stage-2-the-longer-tail)).
+
 **One recompiled.** The Sandbox extension, which is 27.0.1's own arm64e `Sandbox.kext`
 with the 958 reachable functions of its 967 recompiled to x86-64 and wrapped in a
 generated adapter.
