@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="512" viewBox="0 0 880 512" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Where each progress table stands</title>
-<desc>Milestones: 26 rows, 20 done, 3 in progress, 3 not started; Host, firmware and boot loader: 5 rows, 3 done, 2 in progress; Kernel: 5 rows, 4 done, 1 in progress; Kernel extensions: 5 rows, 1 done, 4 in progress; Boot-path userland: 9 rows, 4 done, 5 in progress; Network and remote access: 3 rows, 2 done, 1 in progress; Graphics and desktop: 4 rows, 3 in progress, 1 not started; Translation tooling: 7 rows, 5 done, 2 in progress; Boot-path programs: 31 rows, 11 done, 20 in progress; Translator patches: 38 rows, 23 done, 13 in progress, 2 superseded; Self-built kernel versions: 5 rows, 5 done; On-disk edits to Apple files: 9 rows, 8 done, 1 in progress; Open walls: 27 rows, 11 done, 12 in progress, 4 not started.</desc>
+<desc>Milestones: 26 rows, 20 done, 3 in progress, 3 not started; Host, firmware and boot loader: 5 rows, 3 done, 2 in progress; Kernel: 5 rows, 4 done, 1 in progress; Kernel extensions: 5 rows, 1 done, 4 in progress; Boot-path userland: 9 rows, 4 done, 5 in progress; Network and remote access: 3 rows, 2 done, 1 in progress; Graphics and desktop: 4 rows, 3 in progress, 1 not started; Translation tooling: 7 rows, 5 done, 2 in progress; Boot-path programs: 32 rows, 11 done, 21 in progress; Translator patches: 38 rows, 23 done, 13 in progress, 2 superseded; Self-built kernel versions: 5 rows, 5 done; On-disk edits to Apple files: 9 rows, 8 done, 1 in progress; Open walls: 27 rows, 11 done, 12 in progress, 4 not started.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="512.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">Where each progress table stands</text>
 <text x="16.0" y="46.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">Share of each table&#x27;s rows by state; the number in a bar is a count of rows.</text>
@@ -64,11 +64,11 @@
 <text x="639.7" y="340.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">2</text>
 <text x="794.0" y="340.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">5 of 7 done</text>
 <text x="16.0" y="369.0" fill="#1f2328" font-size="12" font-weight="normal" text-anchor="start">Boot-path programs</text>
-<rect x="256.0" y="356.0" width="186.6" height="20.0" rx="3" fill="#008a17"/>
+<rect x="256.0" y="356.0" width="180.8" height="20.0" rx="3" fill="#008a17"/>
 <text x="262.0" y="370.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">11</text>
-<rect x="444.6" y="356.0" width="339.4" height="20.0" rx="3" fill="#257de0"/>
-<text x="450.6" y="370.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">20</text>
-<text x="794.0" y="370.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">11 of 31 done</text>
+<rect x="438.8" y="356.0" width="345.2" height="20.0" rx="3" fill="#257de0"/>
+<text x="444.8" y="370.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">21</text>
+<text x="794.0" y="370.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">11 of 32 done</text>
 <text x="16.0" y="399.0" fill="#1f2328" font-size="12" font-weight="normal" text-anchor="start">Translator patches</text>
 <rect x="256.0" y="386.0" width="317.2" height="20.0" rx="3" fill="#008a17"/>
 <text x="262.0" y="400.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">23</text>

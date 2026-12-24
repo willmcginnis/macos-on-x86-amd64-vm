@@ -23,24 +23,101 @@ The first stage's steps so far, all on test overlays of the 27-only root:
 
 | Step | First reached | Boots |
 |---|---|---|
-| macOS 27's login window on screen | 2026-11-23 | Drawn in 2 of 2 boots of one set-up and 1 of 2 of another when nothing kept the display awake; whether it appears looks like a race with the guest's display going to sleep (inferred from one boot's timing, in which SecurityAgent logged that it was showing its window one second before the screens slept). Drawn in each of the 33 later scored boots in which a login was typed |
-| A name and password typed at that window are authorized | 2026-11-24 | 33; in the first two, no session followed |
-| The user session starts | 2026-11-24 | 31, all with a translator fix for mapping short shared-memory objects ([Q2](translator-patches.md)); in 11 of them its presence is inferred from the build's history |
-| The first-login User Account Updater completes | 2026-11-24 | 27, all after `xpcproxy` was relinked so that `accountsd` could start; not read in one more |
-| The Dock, Finder, SystemUIServer and Control Center start and are running at the last reading | 2026-11-24 | 26, each with a per-user marker, placed by the test, that skips the first-login Setup Assistant; in one, the Dock's first process was replaced by a second |
-| The Dock is drawn | 2026-11-24 | 25 of 26 boots, first seen between about 10 and 55 minutes after the login |
-| A menu bar and a wallpaper are drawn | 2026-11-25 | 19; in four more, a menu bar on a plain white desktop, with no wallpaper in any frame read |
+| macOS 27's login window on screen | 2026-11-23 | Drawn in 2 of 2 boots of one set-up and 1 of 2 of another when nothing kept the display awake; whether it appears looks like a race with the guest's display going to sleep (inferred from one boot's timing, in which SecurityAgent logged that it was showing its window one second before the screens slept). Drawn in each of the 40 later scored boots in which a login was typed |
+| A name and password typed at that window are authorized | 2026-11-24 | 40; in the first two, no session followed |
+| The user session starts | 2026-11-24 | 38, all with a translator fix for mapping short shared-memory objects ([Q2](translator-patches.md)); in 18 of them its presence is inferred from the build's history |
+| The first-login User Account Updater completes | 2026-11-24 | 29, all after `xpcproxy` was relinked so that `accountsd` could start; not read in six more |
+| The Dock, Finder, SystemUIServer and Control Center start and are running at the last reading | 2026-11-24 | 28, each with a per-user marker, placed by the test, that skips the first-login Setup Assistant; in one, the Dock's first process was replaced by a second |
+| The Dock is drawn | 2026-11-24 | 32 of 33 boots. At a first login, first seen between about 10 and 55 minutes after it in 26, after about 85 (inferred from the colours of a frame) and 94 in two on a busy host, and after about 4 with most of its icons empty in one (below) |
+| A second login on the same disk brings the Dock and the open windows back | 2026-12-23 | 3: the Dock within about 1 to 2 minutes of the password, and TextEdit and a Finder window left open before |
+| A menu bar and a wallpaper are drawn | 2026-11-25 | 19; in six more, a menu bar on a plain white desktop, with no wallpaper in any frame read |
 | A click opens the Apple menu | 2026-11-25 | 3 |
-| WindowManager stays up after the login | 2026-11-25 | 22, all with a translator fix ([AB](translator-patches.md)); in the last 14 its presence is inferred from the build WindowManager ran on |
-| A Finder window opens | 2026-11-25 | 22: from the Dock in 7, from the keyboard in 15 |
-| An app, TextEdit, opens a window and takes typed text | 2026-11-25 | 21 |
+| WindowManager stays up after the login | 2026-11-25 | 24, all with a translator fix ([AB](translator-patches.md)); in the last 16 its presence is inferred from the build WindowManager ran on |
+| A Finder window opens | 2026-11-25 | 25: from the Dock in 7, from the keyboard in 18 |
+| An app, TextEdit, opens a window and takes typed text | 2026-11-25 | 23 |
 | About This Mac and Control Center open | 2026-11-25 | 2, partly drawn; About This Mac shows the model and chip as Unknown |
-| `sandboxd` and 27's own `amfid` stay up through a login boot | 2026-11-25 | 14: 4 on the display test overlays, 10 on overlays of the current default test base; not in the newest, on a later local translator build (below) |
+| `sandboxd` and 27's own `amfid` stay up through a login boot | 2026-11-25 | 16: 4 on the display test overlays, 12 on overlays of the current default test base; not in one more, on a local translator build since repaired |
+| 27's own `logd` and `logd_helper`, recompiled, run through a login boot | 2026-12-23 | 1 |
 | A translated program's arm64-only helper is started as itself | 2026-11-26 | 2, with a translator change ([AC](translator-patches.md)) |
 
-The counts include the login boots described below.
+The counts include the login boots described below. Five of them were short boots, made to
+time the login, which took few readings: they count only in the rows that were read for them
+(the first three, the Dock, a second login and a Finder window). The host was busy with other
+work in most of the newest boots, so their times are not benchmarks.
 
 The newest results (each boot here is n = 1; where two boots share a set-up, it says so):
+
+- **A second login is quick: the Dock came within about 1 to 2 minutes of the password (3
+  boots).** Two disks that had been through a first login were started again and logged in to
+  again, one of them once and the other twice. Each time the login window came up by itself, the
+  typed login was accepted, and TextEdit and a Finder window that had been open came back. Three
+  things did not work: no menu bar was seen, a new Finder window asked for from the keyboard did
+  not appear (why is not read for either), and unsaved text in TextEdit was lost. In the one
+  matched pair, with the same translator build and a busy host both times, the Dock took about 21
+  minutes at the first login and about 1.5 at the second (1 boot each). At the second the Dock no
+  longer waits for its icons: the first login left them on the disk (inferred). The user's icon
+  agent, the program that draws the icons, had used 4 seconds of processor time when the Dock
+  appeared, against 730 at the first login; it then worked on behind the finished Dock.
+- **27's own logging daemons, recompiled, ran a whole login session.** `logd` and `logd_helper`
+  took the place of macOS 26's in one login boot of about two hours (1 boot). Each ran as one
+  process that never exited and wrote no crash report, and all 4 test messages sent were read
+  back. They were the last two macOS 26 programs in the login boots; macOS 26's boot loader, nine
+  of its kernel extensions and a boot-loader driver are still there. The pair is not the login
+  boots' default yet: that waits for the same result in a second boot.
+- **The translator build that broke `sandboxd` is repaired.** The build that keeps two forms of
+  a saved translation apart ([AK](translator-patches.md)) had made `sandboxd` exit at every
+  start. With its fix, `sandboxd` ran as one process all boot in both login boots read for it (2
+  boots), three short boots with it reached the desktop, and the login boots now use it. In the
+  first of these boots, on a very busy host, nothing typed reached the login window until it was
+  clicked: the menu bar's program had the keyboard ([docs/gaps.md](gaps.md), B21). The Dock came
+  after about 94 minutes in one and about 85 in the other (the second inferred from the colours
+  of a frame), with the host busy in both. The host's load alone may not explain it: another
+  first login on a busy host took about 21. In the two long boots, the test opened the
+  Applications folder before the Dock was drawn, which may have added to the wait by giving the
+  icon agent more to draw.
+- **A recompiled icon agent brought the Dock after about 4 minutes, but with empty icons.** At a
+  first login the Dock waits for the user's icon agent, so a recompiled build of it took the
+  translated one's place in one short boot, on a busy host (1 boot). 17 of the Dock's 21 places
+  stayed empty boxes to the end. The cause is found: the agent asks one of Apple's x86-64
+  functions whether it runs as root; the answer *no* came back with unrelated bits set beside
+  it, and the recompiled code read that as *yes*. So the user's agent refused every program that
+  asked it for icons. The link tools are fixed ([docs/gaps.md](gaps.md), G-17); the repaired
+  agent has not been booted.
+- **The recompiling tools now get through 98 of the 108 arm64-only programs of a login.** These
+  are the programs of one login boot that Apple ships for arm64 only; nearly all of them ran
+  translated there. **Passing is not working:** the tools turn a program into C and compile it,
+  and most of the 98 have not yet been through Apple's linker, which makes the program that can
+  be tried. Of the 108, only four have been tried recompiled in a boot: `logd_helper` and
+  `diskarbitrationd`, which ran, the icon agent above, and an earlier build of `loginwindow`,
+  which exits at once ([docs/boot-programs.md](boot-programs.md)). The 98 are two runs put
+  together: 96 passed at one version of the tools, and AssetCache and `identityservicesd`, whose
+  C had come out too large to compile, after a small fix. Finder and the menu bar's program are
+  among the ten that are refused. As a check on the code, a test against an emulator running
+  Apple's originals was run on 4,059 functions, all of `loginwindow`'s and random samples from
+  the Dock, WindowManager and Control Center: 3,774 gave the same result, none a different one,
+  and 285 gave no reading ([docs/components.md](components.md#tools)).
+- **Errors and whole libraries, shown on a Mac and not in a boot.** An error (a C++ or
+  Objective-C exception) used to end a recompiled program; now it passes through recompiled code
+  and is caught there as in Apple's, in 34 of 34 tests on an Apple silicon Mac under Rosetta 2.
+  Five libraries that some of the programs need were recompiled whole, and all five build and
+  load on such a Mac. Apple also ships x86-64 copies of two of them, outside its library cache,
+  so the tools now use Apple's copies there.
+- **The wallpaper and the menu bar.** In the boots with the lab edit to Apple's Swift runtime
+  file (B27) the desktop ends up plain white. In the first the picture was there until the Dock
+  was drawn, in six later ones read in full it was seen in no frame, and in one of the five
+  short boots a single frame shows it just before the desktop turned white. In the two latest
+  boots without the edit it stayed in every desktop frame read. Whether the edit causes it has
+  not been tested. In the five short boots no menu bar was seen in any frame read; why is not
+  read.
+- **Two more Apple programs were opened.** Calculator, opened by command at the end of three
+  boots, drew its window. iPhone Mirroring, opened the same way, stopped within about 20 seconds
+  of its start (3 boots); why is not read.
+- **Built and not booted yet:** the repaired icon agent; and the platform extension of the
+  MIT-licensed project [Anathema](https://github.com/summythq/anathema), adapted and linked
+  against this project's kernel, meant to replace the nine extensions borrowed from macOS 26.
+
+<details>
+<summary><strong>Earlier results</strong></summary>
 
 - **Three changes put together held in two boots, and the Dock came after about 11 and 14
   minutes.** The set-up has a translator build with a new change ([AJ](translator-patches.md),
@@ -52,7 +129,7 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   the test's own mis-aimed click was repeated. `amfid`, `sandboxd`, WindowManager, `airportd`,
   `wifip2pd`, `searchpartyd`, `identityservicesd` and `imagent` each ran as one process all
   boot, and `searchpartyd` stayed out of its runaway retry loop (B27) and used 7 and 8 seconds
-  of processor time. No wallpaper was seen (below). The mapping saved a small program 136 MB of
+  of processor time. No wallpaper was seen. The mapping saved a small program 136 MB of
   memory in the second boot and 18 MB in the first (why: [AF](translator-patches.md)).
 - **A later build keeps two forms of that translation apart, and broke `sandboxd`.** In the two
   boots above, most daemons running as root could use one saved translation of Apple's shared
@@ -65,10 +142,9 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   forms stood side by side to the end, and a request that had to wait was then built. But
   `sandboxd` exited at every start, 557 of them by the end. Its sandbox refused a call the
   translator had added to read the flags of the program's file, and that is inferred to be what
-  stopped it. A build with a fix passes its tests and has not been booted. The Dock came after
-  about 38 minutes; the login and a Finder window held, and so did TextEdit on a second try, as
-  the desktop came later than the test expected. The test bases use neither AK nor the build
-  with the fix.
+  stopped it. The Dock came after about 38 minutes; the login and a Finder window held, and so
+  did TextEdit on a second try, as the desktop came later than the test expected. The repaired
+  build: above.
 - **With AJ alone, the login, Finder and TextEdit still worked.** AJ drops old translations when
   a program maps new code over an existing image; some other ways of replacing code still leave
   the old translation in use (G-65 in [docs/gaps.md](gaps.md)). It is on the third public branch
@@ -80,25 +156,6 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   `corespotlightd`, which other boots have had too. The Dock came after about 24 minutes.
   Without the Swift edit, `searchpartyd` was again at more than a whole processor in two late
   readings (112% and 116%).
-- **The wallpaper goes missing in boots with the Swift edit.** In the first boot with it the
-  picture was there until the Dock was drawn, and the desktop was plain white from then on. In
-  the four later ones no picture was seen in any frame read. In the two latest boots without the
-  edit it stayed in every desktop frame read (7 boots). Whether the edit causes it has not been
-  tested.
-- **Two more Apple programs were opened.** Calculator, opened by command at the end of two
-  boots, drew its window. iPhone Mirroring, opened the same way, was started and given its app
-  sandbox, and then stopped on a trap signal about 6 seconds after its start (2 boots); why is
-  not read.
-- **Built and not booted yet:** the translator build with the fix for `sandboxd`; recompiled
-  x86-64 builds of 27's `logd` and `logd_helper`, the last two macOS 26 programs in the login
-  boots, and of the user's icon-services agent, whose work the Dock waits on; and the platform
-  extension of the MIT-licensed project [Anathema](https://github.com/summythq/anathema),
-  adapted and linked against this project's kernel, meant to replace the nine extensions
-  borrowed from macOS 26.
-
-<details>
-<summary><strong>Earlier results</strong></summary>
-
 - **The Swift edit held in a second boot, and the Dock came after about 18 minutes.** The set-up
   of the first boot with the lab edit to Apple's Swift runtime file (two bullets down) was
   booted again, with readings for the late Dock added and, this time, no other guest on the
@@ -117,7 +174,7 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   their timing: the wait ended within a fraction of a second of one of them). The kept logs show
   about 1,100 to 1,200 such searches in each of those two, in the next one below, without the
   edit, and in the next three boots after them (in the last of these the count stops about 40
-  minutes into the boot; the newest is not counted), against 16 in the boot before them all. So
+  minutes into the boot; later boots are not counted), against 16 in the boot before them all. So
   the 49-minute Dock is not shown to come from the edit or from that start order; the first
   shared the host with another guest and this one did not, and whether that slowed the agent is
   not tested. No wallpaper was seen: from 5 minutes after the login the desktop was plain white
@@ -190,11 +247,11 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   program the kernel started ([AE](translator-patches.md)), `wifip2pd`, `searchpartyd`,
   `identityservicesd` and `imagent`, which had stopped at start in libmalloc, each ran as one
   process that had not exited when last read, late in the boot, and wrote no crash report. That
-  held in 10 login boots on overlays of the current default test base, one with that change
-  alone and nine with later builds (above and below); in all ten Apple's 27 `amfid` ran as one
-  process all boot with no crash report, and in all but the newest so did `sandboxd`. A program
-  the translator starts or re-launches itself still gets neither value: a test program started
-  that way under one of the daemons' names still stopped.
+  held in 12 login boots on overlays of the current default test base, one with that change
+  alone and eleven with later builds (above and below); in all twelve Apple's 27 `amfid` ran as
+  one process all boot with no crash report, and in all but one (AK as first built) so did
+  `sandboxd`. A program the translator starts or re-launches itself still gets neither value: a
+  test program started that way under one of the daemons' names still stopped.
 - **A combined translator build held every functional row the boot before had shown working.**
   That change, a change that can map a saved translation from its file instead of copying it
   ([AF](translator-patches.md); built in but off, so the mapping was not used; whether its
@@ -226,7 +283,7 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   after the test had used the desktop, so the Finder window there was opened from the keyboard;
   the load while the guest was used was 45 to 88 and 27 to 40.
 - **Swift timed waits on the continuous and suspending clocks can fire at once in translated
-  programs; with a lab edit `searchpartyd` logged none of its runaway retries (5 boots).**
+  programs; with a lab edit `searchpartyd` logged none of its runaway retries (7 boots).**
   Apple's arm64e Swift concurrency runtime converts a timer's deadline from nanoseconds to Apple
   silicon's clock ticks with a fixed factor (3/125, a 24 MHz tick) and never asks for the
   clock's rate, while on this route a translated program's clock is the x86 host's, taken to
@@ -240,7 +297,7 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   edit). Of the `launchd` jobs whose program 27.0.1 ships for arm64 only, 23 import a timed
   Swift wait by name. Changing the conversion's two sites in Apple's file on disk to what
   Apple's own x86-64 build of the same function does ended `searchpartyd`'s runaway retries in
-  five login boots, and in the three in which the spacing of its device-read tries was read they
+  seven login boots, and in the three in which the spacing of its device-read tries was read they
   backed off over real time (above). That edit has to be found again for each macOS build and
   covers this one conversion only; the other fix, the translator presenting Apple silicon's
   clock rate to translated code, would match Apple without editing its files and is being
@@ -249,7 +306,7 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
 - **The translator changes are public.** AE to AH, and a change that gives a translated program
   the environment it was started with, without the translator's own settings but for five it
   already passed on ([AI](translator-patches.md); meant for why `airportd` exits, below; booted
-  in eight login boots, above), are on a second public branch of the project's fork,
+  in ten login boots, above), are on a second public branch of the project's fork,
   [`engine-combined-integration-exec-time-environment-20261202-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-combined-integration-exec-time-environment-20261202-reviewed),
   69 commits on the first. A build of its tip passed the translator's whole test suite on an
   Apple silicon Mac; the booted builds were made before its comments were reworded, with the
@@ -278,9 +335,8 @@ The newest results (each boot here is n = 1; where two boots share a set-up, it 
   environment both ways. In two later boots, the value `launchd` gave such test jobs was in each
   translated job's exec area while the jobs still read *not managed*, so it is lost after the
   exec, inferred to be in the translator's own start-up. With a translator change meant for it
-  ([AI](translator-patches.md)), translated test jobs read *managed* and `airportd` ran as one
-  process all boot (8 boots, five of them with the Swift edit and four with the mapping of saved
-  translations switched on; above).
+  ([AI](translator-patches.md)), translated test jobs read *managed* in eight login boots, and
+  `airportd` ran as one process all boot in those eight and in two more (above).
 - **Booting without the borrowed APFS firmware driver.** One boot of the current default test
   base reached `launchd` with no APFS firmware driver loaded: `boot.efi`, its settings files
   and the kernel collection were read from a FAT partition of the boot loader's disk, and the
@@ -370,7 +426,7 @@ Separately, the current default test base is the previous base's
 standalone disk image with a later translator build as its default translator (adding the
 one root-owned store of slid shared-cache data, [R2](translator-patches.md), and fix Z)
 and an empty shared store; `amfid` is still macOS 26's x86-64 build (named by its crash reports
-in one login boot on it; eleven login boots on overlays of it ran Apple's 27 build, above), recompiled programs are not translated, and the registry-stall fix stays in its kernel collection. In its 2 test boots
+in one login boot on it; thirteen login boots on overlays of it ran Apple's 27 build, above), recompiled programs are not translated, and the registry-stall fix stays in its kernel collection. In its 2 test boots
 every required row passed (31 of 31 and 29 of 29), and no per-home copies of the slid data
 were found at any sample. Against a matched control boot of the previous base, free space
 fell by 1.54 GiB over about 20 minutes from early in the boot, against 5.23 GiB (1 boot
@@ -378,23 +434,23 @@ each). It is not yet where logins are tested; its login boots are described abov
 
 Blocked now:
 
-- **Drawing after the login is slow or incomplete.** The Dock was first seen between about
-  10 and 55 minutes after the login, and in 1 of 26 boots not at all; most icons stay
-  placeholders for minutes; Control Center opened with unnamed modules and no slider
+- **Drawing after a first login is slow or incomplete.** The Dock was first seen between about
+  10 and 55 minutes after it in most boots, after 85 and 94 on a busy host, and in 1 of 33 boots
+  not at all; most icons stay placeholders for minutes; a second login is quick (above); Control Center opened with unnamed modules and no slider
   tracks, and About This Mac showed the model and chip as Unknown (2 boots); old screen
   contents show through in places. On the default test base the load is read as what held
   the Dock back (above); on the display test overlays one measuring boot found the Dock
   waiting on a reply from the user's icon-services agent (above; [docs/gaps.md](gaps.md), B22).
 - **The default test base is not yet sound for login boots**: with the translator changes above
-  its load while the guest is used is lower than in its first login boots in all but the newest,
-  and above the diagnostic boot's in many of them; with the Swift edit and no other guest on the
+  its load while the guest is used is lower than in its first login boots on a host that is not
+  busy, and above the diagnostic boot's in many of them; with the Swift edit and no other guest on the
   host it was 5 to 9, 4 to 7 and 7 to 18 (1 boot each), without the edit 14 to 31 (1 boot), and
-  in the newest, with the edit and the host busy with other work, 145 to 649 (1 boot); the Dock
-  is still late, `searchpartyd` has logged hundreds of retries a second without the Swift edit,
+  in one with the edit and the host busy with other work, 145 to 649 (1 boot); the Dock
+  is still late at a first login, `searchpartyd` has logged hundreds of retries a second without the Swift edit,
   used more than a whole processor again in the latest boot without it, and logged no such retry
-  in the 5 with it (B27), `airportd` ran as one process only in the 8 boots with AI, and the
-  base's own `amfid` is still macOS 26's (eleven of its sixteen login boots put Apple's 27 build
-  back).
+  in the 7 with it (B27), `airportd` ran as one process only in the 10 boots with AI read for
+  it, and the base's own `amfid`, `logd` and `logd_helper` are still macOS 26's (thirteen of its
+  eighteen login boots read in full put Apple's 27 `amfid` back, and one the logging pair).
 
 Still open:
 
@@ -411,9 +467,9 @@ Still open:
 - **Which model identity the guest presents**: pending the owner (above).
 
 What does not work yet, plainly: there is no usable desktop (drawing is slow or incomplete:
-in the boots counted in the step table the Dock was drawn in 25 of 26, first seen about 10
-to 55 minutes after the login; one word has been typed into one app, and one more app has
-been opened) and no GPU acceleration; for most programs seen running, whether they do
+in the boots counted in the step table the Dock was drawn in 32 of 33, at a first login
+mostly about 10 to 55 minutes after it; TextEdit has taken a typed word, and Calculator has
+drawn its window) and no GPU acceleration; for most programs seen running, whether they do
 their job has not been tested; pieces of macOS 26 are still in the boot; and every way
 programs run here leans on Apple's x86-64 libraries, which a release after macOS 27 may
 drop. How close the first stage, and so the first guide, is, part by part:
@@ -445,7 +501,7 @@ Guest: **macOS 27.0.1 (build 26A434)**. Host: an ordinary x86_64 PC running Linu
 | Feature matrix: Network and remote access | 3 | 2 | 1 | 0 | &mdash; | [docs/components.md](components.md#network) |
 | Feature matrix: Graphics and desktop | 4 | 0 | 3 | 1 | &mdash; | [docs/components.md](components.md#graphics) |
 | Feature matrix: Translation tooling | 7 | 5 | 2 | 0 | &mdash; | [docs/components.md](components.md#tools) |
-| Boot-path programs | 31 | 11 | 20 | 0 | &mdash; | [docs/boot-programs.md](boot-programs.md) |
+| Boot-path programs | 32 | 11 | 21 | 0 | &mdash; | [docs/boot-programs.md](boot-programs.md) |
 | Translator patches | 38 | 23 | 13 | 0 | 2 superseded | [docs/translator-patches.md](translator-patches.md) |
 | Self-built kernel versions | 5 | 5 | 0 | 0 | &mdash; | [docs/translator-patches.md](translator-patches.md#self-built-kernel-versions) |
 | On-disk edits to Apple files | 9 | 8 | 1 | 0 | &mdash; | [docs/translator-patches.md](translator-patches.md#on-disk-edits-to-apple-files) |
@@ -462,7 +518,7 @@ Inventories, which are lists rather than progress trackers:
 | Kernel-collection entries | 196 | 185 apple-27-x86_64, 9 borrowed-tahoe-x86_64, 1 apple-27-lifted, 1 self-built-kernel | 2026-11-08 | [docs/kexts.md](kexts.md) |
 | launchd job labels, by origin | 421 | 299 apple-27-x86_64, 110 apple-27-arm64e-translated, 7 apple-27-lifted, 3 borrowed-tahoe-x86_64, 2 apple-27-flags-changed | 2026-11-08 | [docs/launchd-labels.md](launchd-labels.md) |
 | launchd job labels, by what happened in one boot | 421 | 103 ran, 15 ran but exited nonzero, 303 not started | 2026-11-08 | [docs/launchd-labels.md](launchd-labels.md) |
-| Accepted-risk records (a selection from a register of 128), by who decided | 78 | 6 accepted by the owner, 1 bug-for-bug compatible with Apple, 22 unfinished work, 11 project default, 17 pending the owner, 12 fixed, 9 retired | &mdash; | [docs/gaps.md](gaps.md#accepted-risk-records) |
+| Accepted-risk records (a selection from a register of 129), by who decided | 79 | 6 accepted by the owner, 1 bug-for-bug compatible with Apple, 23 unfinished work, 11 project default, 17 pending the owner, 12 fixed, 9 retired | &mdash; | [docs/gaps.md](gaps.md#accepted-risk-records) |
 
 <sub>Generated from `data/kexts.json`, `data/launchd-labels.json`, `data/gaps.json` by `scripts/render.py`. Data and generated tables: [CC0-1.0](../LICENSE-CC0) (public domain).</sub>
 <!-- generated:progress-inventories:end -->
@@ -484,7 +540,7 @@ times.
 - On that root, macOS 27's own launchd (pid 1) and xpcproxy run as x86_64 programs recompiled from Apple's arm64e builds by the project's lifter. *(measured, n = 3 boots for launchd and 2 for xpcproxy, one configuration each)*
 - macOS 27's own arm64e Sandbox kext, its 958 reachable functions (of 967) recompiled to x86_64, loads and enforces: file read, write and exec denies, a network deny and default-deny give the same results as native 27.0.1. *(measured, n = 2 boots on Apple's kernel image; on the self-built kernel, 2 boots agreeing on every probe row plus 1 on a later version)*
 - Root logins over ssh return sw_vers 27.0.1 on x86_64. *(measured, n = 3 of 3 logins in 8 of 9 boots of the furthest configuration with a 180 s login timeout, 1 of 3 in one; 0 with a 60 s timeout, explained in docs/components.md)*
-- On test overlays of the 27-only root, 27's own login window is drawn, a name and password typed at it are authorized, the user session starts, and the first-login User Account Updater completes. With a per-user marker that skips the first-login Setup Assistant, the Dock, Finder, SystemUIServer and Control Center then start and are running, once each, at the last reading (in one boot the Dock as a second process that replaced the first), and a menu bar and a wallpaper are drawn. With a translator fix (patch AB) WindowManager stays up, a Finder window opens, and TextEdit opens a window and takes typed text; clicks opened the Apple menu, About This Mac and Control Center. No usable desktop follows yet: drawing is slow or incomplete. *(measured, n = window and authorized login: 33 boots; session: 31; User Account Updater: 27; Dock, Finder, SystemUIServer and Control Center: 26; Dock drawn: 25 of 26; menu bar and wallpaper: 19; WindowManager staying up, and a Finder window: 22; TextEdit: 21; the Apple menu: 3; About This Mac and Control Center: 2; the counts of the step table on docs/progress.md)*
+- On test overlays of the 27-only root, 27's own login window is drawn, a name and password typed at it are authorized, the user session starts, and the first-login User Account Updater completes. With a per-user marker that skips the first-login Setup Assistant, the Dock, Finder, SystemUIServer and Control Center then start and are running, once each, at the last reading (in one boot the Dock as a second process that replaced the first), and a menu bar and a wallpaper are drawn. With a translator fix (patch AB) WindowManager stays up, a Finder window opens, and TextEdit opens a window and takes typed text; clicks opened the Apple menu, About This Mac and Control Center. No usable desktop follows yet: drawing is slow or incomplete. *(measured, n = window and authorized login: 40 boots; session: 38; User Account Updater: 29; Dock, Finder, SystemUIServer and Control Center: 28; Dock drawn: 32 of 33; menu bar and wallpaper: 19; WindowManager staying up: 24; a Finder window: 25; TextEdit: 23; the Apple menu: 3; About This Mac and Control Center: 2; the counts of the step table on docs/progress.md)*
 - The kernel the furthest configuration uses is built by the project from Apple's published xnu source (macOS 26.5's), plus the interfaces 27 needs, re-derived from 27's own x86_64 machine code. It is not Apple's kernel and reports version 25.5.0. *(measured, n = build reproduced for each version)*
 
 <sub>Generated from `data/status.json` by `scripts/render.py`. Data and generated tables: [CC0-1.0](../LICENSE-CC0) (public domain).</sub>
@@ -496,17 +552,18 @@ This list is the point of the page. It is kept at least as current as the one ab
 because a progress record that lists only the wins is not a record of anything.
 
 <!-- generated:progress-not-shown:start -->
-- No usable desktop on the 27-only root yet. On its test overlays, after the first login, the Dock, Finder, SystemUIServer and Control Center start (26 boots), a menu bar and a wallpaper are drawn (19 boots; in 4 more, a menu bar on a plain white desktop), WindowManager stays up with patch AB (22 boots; in the last 14 of them, that WindowManager ran with AB is inferred from the build it ran on), a Finder window opens (22 boots) and TextEdit opens a window and takes typed text (21 boots). But drawing is slow or incomplete: the Dock was first seen between about 10 and 55 minutes after the login, and was not drawn at all in 1 of 26 boots; most app icons in a Finder window stay placeholders for minutes; Control Center opened with unnamed modules and no slider tracks, and About This Mac shows the model and chip as Unknown (2 boots); old screen contents show through in places. These counts are those of the step table on docs/progress.md. On the display test overlays one measuring boot read what the Dock waits on: a reply owed to it by the user's icon-services agent, which was busy with its own work meanwhile (1 boot; docs/gaps.md, B22). On the current default test base the guest's load while it was used stayed 5 to 10 times higher in its first two login boots, and its cause is read: the translator's work for three network daemons that keep restarting. With a diagnostic setting that removed it, the Dock was drawn within 15 minutes (1 boot); with the translator change meant to fix it (patch AD) the load while used was 22 to 52 and 52 to 73, and the Dock came after about 38 and 43 minutes (2 boots; the second also had Apple's 27 amfid put back); in two later login boots there, with the changes after it, the load while used was 45 to 88 and 27 to 40 and the Dock came after about 42 and 27 minutes (1 boot each), and in one more, with the change for the environment a translated program gets at exec (patch AI) as well, the Dock came after about 27 minutes (1 boot; another guest shared the host, so its load and timings are not compared), and in one more again, with a lab edit to Apple's Swift runtime as well (docs/gaps.md, B27), after about 49 minutes (1 boot; the host was shared again, so not compared either); then after about 21 minutes with the translator's mapping of saved translations switched on instead (patch AF; 1 boot; the host shared through the login and the Dock), and after about 18 minutes with the lab edit again (1 boot; no other guest on the host, so not compared with the shared boots either); and in the four latest, with later translator builds (patches AJ and AK) and no other guest on the host, after about 24 minutes with neither the edit nor the mapping, about 11 and 14 with both, and about 38 with both while the host was busy with other work (1 boot each); the base is not yet where logins are tested. Setup Assistant is skipped on these overlays by a per-user marker the test places; in the 2 boots in which it ran, no pane of it appeared, and why is not read. The 27-only root's login window is drawn; the recovery window and the installer are drawn only on a hybrid image (macOS 26's recovery volume with 27's files placed over it), with a software compositor; Disk Utility was drawn there too, and once after a login on the 27-only root, where nothing in it was tried.
+- No usable desktop on the 27-only root yet. On its test overlays, after the first login, the Dock, Finder, SystemUIServer and Control Center start (28 boots), a menu bar and a wallpaper are drawn (19 boots; in 6 more, a menu bar on a plain white desktop), WindowManager stays up with patch AB (24 boots; in the last 16 of them, that WindowManager ran with AB is inferred from the build it ran on), a Finder window opens (25 boots) and TextEdit opens a window and takes typed text (23 boots). But drawing is slow or incomplete: at a first login the Dock was first seen between about 10 and 55 minutes after it in 26 boots, after about 85 and 94 in two on a busy host, and after about 4, with most of its icons empty, in one with a recompiled icon agent; it was not drawn at all in 1 of 33 boots; at a second login on the same disk it came within about 1 to 2 minutes (3 boots); most app icons in a Finder window stay placeholders for minutes; Control Center opened with unnamed modules and no slider tracks, and About This Mac shows the model and chip as Unknown (2 boots); old screen contents show through in places. These counts are those of the step table on docs/progress.md. On the display test overlays one measuring boot read what the Dock waits on: a reply owed to it by the user's icon-services agent, which was busy with its own work meanwhile (1 boot; docs/gaps.md, B22). On the current default test base the guest's load while it was used stayed 5 to 10 times higher in its first two login boots, and its cause is read: the translator's work for three network daemons that keep restarting. With a diagnostic setting that removed it, the Dock was drawn within 15 minutes (1 boot); with the translator change meant to fix it (patch AD) the load while used was 22 to 52 and 52 to 73, and the Dock came after about 38 and 43 minutes (2 boots; the second also had Apple's 27 amfid put back); in two later login boots there, with the changes after it, the load while used was 45 to 88 and 27 to 40 and the Dock came after about 42 and 27 minutes (1 boot each), and in one more, with the change for the environment a translated program gets at exec (patch AI) as well, the Dock came after about 27 minutes (1 boot; another guest shared the host, so its load and timings are not compared), and in one more again, with a lab edit to Apple's Swift runtime as well (docs/gaps.md, B27), after about 49 minutes (1 boot; the host was shared again, so not compared either); then after about 21 minutes with the translator's mapping of saved translations switched on instead (patch AF; 1 boot; the host shared through the login and the Dock), and after about 18 minutes with the lab edit again (1 boot; no other guest on the host, so not compared with the shared boots either); and in four more, with later translator builds (patches AJ and AK) and no other guest on the host, after about 24 minutes with neither the edit nor the mapping, about 11 and 14 with both, and about 38 with both while the host was busy with other work (1 boot each); and in three with AK's fix and both, on a busy host, after about 94, 85 and 21 minutes (1 boot each); the base is not yet where logins are tested. Setup Assistant is skipped on these overlays by a per-user marker the test places; in the 2 boots in which it ran, no pane of it appeared, and why is not read. The 27-only root's login window is drawn; the recovery window and the installer are drawn only on a hybrid image (macOS 26's recovery volume with 27's files placed over it), with a software compositor; Disk Utility was drawn there too, and once after a login on the 27-only root, where nothing in it was tried.
 - The kernel is self-built from Apple's macOS 26.5 source, not Apple's 27.0.1 kernel. Apple's own 27.0.1 x86_64 kernel also boots, but only with load-time patches. In one test the self-built kernel allowed a call that Apple's arm64 kernel refused on an Apple silicon Mac running macOS 27.0.1, under different security settings, and that Apple's published source allows only with a kernel-debugger setting the guest leaves off (docs/components.md, the kernel row).
 - No GPU acceleration: there is no Metal device.
-- Pieces of macOS 26 (Tahoe) are still in the boot: the x86 boot loader (boot.efi, which 27.0.1 does not ship), nine kexts, the tool that builds the kernel collection, and the APFS driver the boot loader uses (one boot went without that driver, with boot.efi and the kernel collection read from a FAT partition of the boot loader's disk; 1 boot, not adopted); some boot set-ups also add macOS 26's vmxnet3 network driver; and the current default test base still carries macOS 26's amfid (below), which the display test overlays used for login boots, and eleven login boots on overlays of that base, replaced with Apple's 27 build. 27's own logd and logd_helper replaced macOS 26's in three boots of the furthest configuration; the login boots still run macOS 26's.
+- Pieces of macOS 26 (Tahoe) are still in the boot: the x86 boot loader (boot.efi, which 27.0.1 does not ship), nine kexts, the tool that builds the kernel collection, and the APFS driver the boot loader uses (one boot went without that driver, with boot.efi and the kernel collection read from a FAT partition of the boot loader's disk; 1 boot, not adopted); some boot set-ups also add macOS 26's vmxnet3 network driver; and the current default test base still carries macOS 26's amfid (below), which the display test overlays used for login boots, and thirteen login boots on overlays of that base, replaced with Apple's 27 build. 27's own logd and logd_helper replaced macOS 26's in three boots of the furthest configuration, translated, and in one login boot, recompiled; the other login boots ran macOS 26's.
 - The ssh logins are to a debug sshd the test payload starts, not to launchd's own sshd job, and that sshd is 27's arm64e program under translation.
-- macOS 27's own amfid runs under translation and stays up (4 boots of the furthest configuration, and, with no crash report, 4 login boots on the display test overlays and 11 on overlays of the current default test base). In one boot it refused an ad hoc signed program carrying a restricted entitlement, as Apple's does; whether it answers every signature check correctly has not been tested, and an edited-signature test did not discriminate. The current default test base itself still carries macOS 26's x86_64 build, the one that crashed on the overlays after calling a method macOS 27's code-signing framework has renamed; its login boots with that build wrote 6, 6, 7, 5 and 7 amfid crash reports (those of the first name that build) (docs/gaps.md, B11).
-- sandboxd is shown staying up when launchd starts it on the display test overlays used for login boots: one process all boot, no crash report (4 login boots), named for a newer translator build. Before, on an older build without patch U, it was stopped at once there when its own sandbox profile refused run-time code (17 crash reports in each of 2 boots read). On overlays of the current default test base, named for each boot's default translator build, it also ran as one process all boot with no crash report (10 boots); in one more, on a later local translator build, it exited at every start (docs/gaps.md, B17). Whether all its answers are right has not been read, and which build runs it on the default test base was not read (docs/gaps.md, B17).
-- The 240-second registry stall early in boot is explained (docs/gaps.md, B18), and the project's default test bases carry one of its two fixes; most rows of this record predate them. Keyboard input reaches the login window, and after the login it reached TextEdit (21 boots). After a login, clicks have opened the Apple menu (3 boots), a Finder window from the Dock (7 boots), a folder in Finder (at least 8 boots), About This Mac and Control Center (2 boots); an earlier click, on a display test overlay, changed nothing on screen.
+- macOS 27's own amfid runs under translation and stays up (4 boots of the furthest configuration, and, with no crash report, 4 login boots on the display test overlays and 13 on overlays of the current default test base). In one boot it refused an ad hoc signed program carrying a restricted entitlement, as Apple's does; whether it answers every signature check correctly has not been tested, and an edited-signature test did not discriminate. The current default test base itself still carries macOS 26's x86_64 build, the one that crashed on the overlays after calling a method macOS 27's code-signing framework has renamed; its login boots with that build wrote 6, 6, 7, 5 and 7 amfid crash reports (those of the first name that build) (docs/gaps.md, B11).
+- sandboxd is shown staying up when launchd starts it on the display test overlays used for login boots: one process all boot, no crash report (4 login boots), named for a newer translator build. Before, on an older build without patch U, it was stopped at once there when its own sandbox profile refused run-time code (17 crash reports in each of 2 boots read). On overlays of the current default test base, named for each boot's default translator build, it also ran as one process all boot with no crash report (12 boots); in one more, on a local translator build since repaired, it exited at every start (docs/gaps.md, B17). Whether all its answers are right has not been read, and which build runs it on the default test base was not read (docs/gaps.md, B17).
+- The 240-second registry stall early in boot is explained (docs/gaps.md, B18), and the project's default test bases carry one of its two fixes; most rows of this record predate them. Keyboard input reaches the login window, and after the login it reached TextEdit (23 boots). On a very busy host typed text can miss the login window until it is clicked (1 boot; docs/gaps.md, B21). After a login, clicks have opened the Apple menu (3 boots), a Finder window from the Dock (7 boots), a folder in Finder (at least 8 boots), About This Mac and Control Center (2 boots); an earlier click, on a display test overlay, changed nothing on screen.
 - The translator copies the same slid shared-cache data into a store per home directory or sandbox container that uses it: in one boot 16 stores held about 9 GiB of cache files, mostly duplicated slid data, and the root's 51.5 GB container ran out of space. A fix keeps one root-owned shared copy (patch R2). In the login boots on the display test overlays, with it named for about 120 to 130 programs of the login session, the lowest free space in five of them was between 4.55 and 5.84 GiB, and in the measuring boot 5.52 GiB, with three per-home stores left in each. On the current default test base, which uses it for nearly every translated program, no per-home copies were found in its 2 test boots, which take no login; in its first three login boots the lowest free space was 6.24, 5.23 and 6.36 GiB and one per-home store of slid data remained in each (its writer not read), while the translator's other cached files were still kept per home. So disk use through a login with every program on the fix is still not shown (docs/gaps.md, B23).
 - Every way programs run here needs Apple's x86_64 libraries, which macOS 27 ships for Rosetta: Apple's own x86_64 programs, the recompiled ones, and the translator itself. Apple has said general-purpose Rosetta stays through macOS 27 and only a subset after it. What that means for the plan: docs/roadmap.md.
-- For most programs only 'running' was measured, not that they do their job. On Swift's continuous and suspending clocks, a translated program's timed wait can fire at once, depending on the requested delay and the guest's uptime, because Apple's arm64e Swift runtime assumes Apple silicon's clock rate; with a lab edit to that file on disk one daemon, searchpartyd, logged none of its runaway retries in five login boots, and in the three in which the spacing of its device-read tries was read they backed off over real time. Which fix stays, that edit or the translator presenting Apple silicon's clock rate, is undecided (docs/gaps.md, B27).
+- For most programs only 'running' was measured, not that they do their job. On Swift's continuous and suspending clocks, a translated program's timed wait can fire at once, depending on the requested delay and the guest's uptime, because Apple's arm64e Swift runtime assumes Apple silicon's clock rate; with a lab edit to that file on disk one daemon, searchpartyd, logged none of its runaway retries in seven login boots, and in the three in which the spacing of its device-read tries was read they backed off over real time. Which fix stays, that edit or the translator presenting Apple silicon's clock rate, is undecided (docs/gaps.md, B27).
+- Most of what the recompiling tools can now turn into x86_64 programs has never run in a boot. Of the 108 programs of one login boot that Apple ships for arm64 only, 98 pass every step of the tools that comes before Apple's linker (docs/components.md, the Lifter row); only the ones docs/boot-programs.md lists as lifted or recompiled have been booted.
 - Many results are one boot per configuration, often on a heavily loaded lab host. Behaviour past a 1-minute load average of about 100 has not been tested systematically; the first-run timings in docs/gaps.md (B15) were taken at a load of 130 to 198.
 - Lifted programs that must be platform binaries are signed with a lab key that Apple's developer trusted-key mechanism is told to trust. That is a lab arrangement, not something a user install could rely on.
 
@@ -570,13 +627,13 @@ Every row, with what runs there today: [docs/components.md](components.md).
 </details>
 
 <details open>
-<summary><strong>Boot-path programs</strong> &mdash; 11 done, 20 in progress, 0 not started</summary>
+<summary><strong>Boot-path programs</strong> &mdash; 11 done, 21 in progress, 0 not started</summary>
 
 | How it runs | Rows |
 |---|---|
 | Apple x86_64 | 4 |
 | lifted | 12 |
-| translated | 14 |
+| translated | 15 |
 | stand-in | 1 |
 
 Every program, with its note: [docs/boot-programs.md](boot-programs.md).
@@ -586,7 +643,7 @@ Every program, with its note: [docs/boot-programs.md](boot-programs.md).
 <details open>
 <summary><strong>Translator patches</strong> &mdash; 23 done, 13 in progress, 0 not started, 2 superseded</summary>
 
-The translator changes the project runs are kept on a public branch of its fork (queue/boot-tested-2026-11-24 on willmcginnis/maclator; UPSTREAMS.md). Each change that fits upstream is still offered there as a small, clean change framed around that project's own goals; patch J still needs splitting first. The upstream cut of patch G was merged (de04499f, pull request #12). Patch K (pull request #16), four more changes (#17, #18, #19 and #22) and two questions as issues (#20 and #21) were posted, and a commit was added to #22 (the runtime's own sysctl names stay usable in a forked child); all were open, with no reply from anyone else, at the latest read. The dates are in UPSTREAMS.md. The rest have not been posted. The fork's branch also carries R2, Z, AA, AB, patch AC with five changes from its reviews, AD, and some smaller fixes to the translation cache, the event imitation and their tests. A translator built from the branch before AD was booted on a display test overlay, in place of the local builds for every program they had been named for but the disk-image control, and every row for the programs it ran held (1 boot), while the Dock, which does not run on it, came late and two programs not on it newly crashed; the branch's tip, with AD, was booted on overlays of the current default test base (2 login boots); local builds carrying R2, Z, AA and AB had been booted before. A second public branch of the fork, engine-combined-integration-exec-time-environment-20261202-reviewed, adds 69 commits to the first: AE to AI. Builds of the same code as its first 9 commits (AE), its first 53 (AE to AH) and all 69 (AE to AI), made before its comments were reworded, were booted in login boots on overlays of the current default test base: one each for the first two, four for all 69. A third public branch, engine-invalidation-epoch-and-mach-message-routes-20261203-reviewed, adds 32 commits to the second: AJ. A build of it, made before its last commit (a comment), was booted in 3 login boots there. AK is a later local build, booted once and not public.
+The translator changes the project runs, up to AJ, are kept on three public branches of its fork (the first is queue/boot-tested-2026-11-24 on willmcginnis/maclator; UPSTREAMS.md). The login boots now use a later local build, AK with its fix. Each change that fits upstream is still offered there as a small, clean change framed around that project's own goals; patch J still needs splitting first. The upstream cut of patch G was merged (de04499f, pull request #12). Patch K (pull request #16), four more changes (#17, #18, #19 and #22) and two questions as issues (#20 and #21) were posted, and a commit was added to #22 (the runtime's own sysctl names stay usable in a forked child); all were open, with no reply from anyone else, at the latest read. The dates are in UPSTREAMS.md. The rest have not been posted. The first branch also carries R2, Z, AA, AB, patch AC with five changes from its reviews, AD, and some smaller fixes to the translation cache, the event imitation and their tests. A translator built from the branch before AD was booted on a display test overlay, in place of the local builds for every program they had been named for but the disk-image control, and every row for the programs it ran held (1 boot), while the Dock, which does not run on it, came late and two programs not on it newly crashed; the branch's tip, with AD, was booted on overlays of the current default test base (2 login boots); local builds carrying R2, Z, AA and AB had been booted before. A second public branch of the fork, engine-combined-integration-exec-time-environment-20261202-reviewed, adds 69 commits to the first: AE to AI. Builds of the same code as its first 9 commits (AE), its first 53 (AE to AH) and all 69 (AE to AI), made before its comments were reworded, were booted in login boots on overlays of the current default test base: one each for the first two, four for all 69. A third public branch, engine-invalidation-epoch-and-mach-message-routes-20261203-reviewed, adds 32 commits to the second: AJ. A build of it, made before its last commit (a comment), was booted in 5 login boots there, two of them short ones. AK is a later local build, not public: booted once as first built, and in five login boots with its fix, three of them short ones that took few readings.
 
 Every patch, what it fixes and how it was tested: [docs/translator-patches.md](translator-patches.md).
 

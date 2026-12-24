@@ -11,6 +11,42 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.8.0] &mdash; 2026-12-23
+
+Seven more login boots, five of them short ones: a second login on the same disk is quick,
+27's own logging daemons ran through a login boot, and the broken translator build is repaired.
+The recompiling tools now get through 98 of the 108 arm64-only programs of a login; most of the
+recompiled builds have not been booted.
+
+### Added
+
+- `docs/progress.md`: a second login on the same disk (3 boots, two of them on a busy host), with
+  the Dock within about 1 to 2 minutes of the password; two new rows in the step table, for
+  that and for 27's `logd` and `logd_helper`.
+- `docs/progress.md`: one login boot with 27's `logd` and `logd_helper`, recompiled, in place of
+  macOS 26's.
+- `docs/progress.md` and `docs/boot-programs.md`: one boot with a recompiled icon agent, whose
+  Dock came early with empty icons, and the cause.
+- `docs/components.md`: the recompiling tools run over 108 arm64-only programs, and their output
+  compiled with gcc; 4,059 functions tested against an emulator; exceptions and whole libraries,
+  shown on a Mac.
+- `docs/gaps.md`: G-79, errors in recompiled programs, and the login window losing the keyboard
+  on a very busy host (B21).
+- `UPSTREAMS.md`: Anathema, tried once in the lab.
+
+### Changed
+
+- The step table on `docs/progress.md`, and every page that quotes it: typed logins 40, sessions
+  38, User Account Updater 29, the four session programs 28, the Dock drawn in 32 of 33,
+  WindowManager up 24, a Finder window 25, TextEdit 23, and `sandboxd` with 27's `amfid` up in 16.
+- Patch AK: booted with its fix (5 boots, three of them short), and now the login boots' build.
+- Wall B27: the Swift readings taken held in seven boots with the lab edit.
+
+### Fixed
+
+- G-17 said that narrow results were harmless where they occur. One kind was not: it is what
+  emptied the icons.
+
 ## [4.7.0] &mdash; 2026-12-21
 
 Four more login boots, two more translator changes, the other projects re-read, and a longer

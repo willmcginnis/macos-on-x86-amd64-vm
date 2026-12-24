@@ -39,18 +39,19 @@ short: the login window is drawn, a typed login is authorized, the user session 
 the first-login User Account Updater completes. The first-login Setup Assistant showed no
 pane when it ran (2 boots); it is now skipped by a per-user marker the test places, so a
 first login through Setup Assistant is not shown. With it skipped, the Dock, Finder,
-SystemUIServer and Control Center start (26 boots), and a menu bar and a wallpaper are drawn
-(19 boots). With a translator fix (AB) WindowManager stays up (22 boots; in the last 14, AB's
+SystemUIServer and Control Center start (28 boots), and a menu bar and a wallpaper are drawn
+(19 boots). With a translator fix (AB) WindowManager stays up (24 boots; in the last 16, AB's
 presence is inferred from the build WindowManager ran on), a Finder window
-opens (22 boots) and TextEdit opens a window and takes a typed word (21 boots). Drawing is
-still slow or incomplete ([gaps.md](gaps.md), B22): the Dock was first seen between about
-10 and 55 minutes after the login, or not at all (1 of 26 boots). These boots run on display
+opens (25 boots) and TextEdit opens a window and takes a typed word (23 boots). Drawing is
+still slow or incomplete ([gaps.md](gaps.md), B22): at a first login the Dock was mostly seen
+between about 10 and 55 minutes after it, or not at all (1 of 33 boots). At a second login on
+the same disk it came within about 1 to 2 minutes (3 boots, two of them on a busy host). These boots run on display
 test overlays, except login boots on overlays of the default test base: the figures above
-include all sixteen of those. In the first two the Dock came only after 35 minutes, by about 50,
+include all 23 of those, five of them short ones that took few readings. In the first two the Dock came only after 35 minutes, by about 50,
 and the load was much higher. The load's cause is read, and with a diagnostic setting that
 removed it the Dock came within 15 minutes (1 boot); the translator change meant to fix
 it was booted there and lowered the load, but the Dock still came after about 38 and 43
-minutes (2 boots), and after about 42, 27, 27, 49, 21, 18, 24, 11, 14 and 38 with the changes after it (10 boots); one daemon there still aborts for want of a model identity, which is
+minutes (2 boots), and after about 42, 27, 27, 49, 21, 18, 24, 11, 14, 38, 94, 85 and 21 with the changes after it (13 boots; the host was busy with other work in the last four); one daemon there still aborts for want of a model identity, which is
 pending the owner, so the set-up has not been moved there. Disk use
 through a login with every program on the fix for the translator's shared-cache data is not
 shown (B23).
@@ -62,10 +63,10 @@ The boot counts below are those of the progress page's step table.
 
 | Part of the definition | State |
 |---|---|
-| From a cold boot of the default test base | **Not met.** No login boot of the default test base as it stands has done it: the login boots run on test overlays, of that base (16 login boots) or separate display test overlays. On overlays of that base the set-up drew a menu bar, a Dock and a Finder window and took text in TextEdit during the test's use of the desktop in 4 boots: one with a diagnostic setting for three daemons, and three on later translator builds with Apple's 27 `amfid` put back and the translator's mapping of saved translations switched on, two of them with the lab edit to Apple's Swift runtime file as well. In the others they did not all come together then: in most the Dock came after about 24 to 54 minutes, and in one, with the lab edit to Apple's Swift runtime file, it came after about 18, but in the frames read it is partly covered by a white area whenever the Finder window is in front |
-| A user logs in | **Met**: a typed login authorized in 33 boots (17 on the display test overlays, 16 on the default test base) and the session started in 31. Setup Assistant ran in 2 and showed no pane; the test set a per-user marker that skips it in the 26 boots that reached the desktop steps, so a first login through it is not shown |
+| From a cold boot of the default test base | **Not met.** No login boot of the default test base as it stands has done it: the login boots run on test overlays, of that base (23 login boots) or separate display test overlays. On overlays of that base the set-up drew a menu bar, a Dock and a Finder window and took text in TextEdit during the test's use of the desktop in 4 boots: one with a diagnostic setting for three daemons, and three on later translator builds with Apple's 27 `amfid` put back and the translator's mapping of saved translations switched on, two of them with the lab edit to Apple's Swift runtime file as well. In the others they did not all come together then: in most the Dock came after about 24 to 54 minutes, or later on a busy host, and in one, with the lab edit to Apple's Swift runtime file, it came after about 18, but in the frames read it is partly covered by a white area whenever the Finder window is in front |
+| A user logs in | **Met**: a typed login authorized in 40 boots (17 on the display test overlays, 23 on the default test base) and the session started in 38. A second login on the same disk worked in each of the 3 boots that tried it. Setup Assistant ran in 2 and showed no pane; the test set a per-user marker that skips it in the boots that reached the desktop steps, so a first login through it is not shown |
 | The menu bar, the Dock and Finder drawn | **Met in 10 boots**: a menu bar, a Dock and a Finder window all on screen during the test's use of the desktop; in the two earlier login boots on the default test base, frames after 35 minutes show the late Dock (in one, beside the Finder window). The Dock was late in others, and missing in 1 |
-| Open and use an app | **Partly.** TextEdit opened a window and took a typed word (21 boots), and Calculator opened (2 boots); nothing more was tried in either |
+| Open and use an app | **Partly.** TextEdit opened a window and took a typed word (23 boots), and Calculator opened (3 boots); nothing more was tried in either |
 | On more than one boot | **Met on the display test overlays**: a menu bar, a Dock, a Finder window and a word typed into TextEdit came together during the test's use of the desktop in 5 boots there; on the default test base, in 4, none in the base's default set-up (above), two of them with the same set-up |
 | Drawn without a GPU | **Met**: there is no Metal device in the guest |
 
@@ -80,9 +81,9 @@ where they do not compete:
    boot loader's APFS driver; some boot set-ups also still add macOS 26's `vmxnet3` network
    driver ([gaps.md](gaps.md), G-39); and the default test base still carries macOS 26's
    `amfid`; on the display test overlays used for login boots Apple's 27 build is back, named for a
-   translator build carrying patch S, and stays up (4 login boots, and 11 on overlays of the default test base; B11). The login boots also
-   still run macOS 26's `logd` and `logd_helper`; recompiled builds of 27's two are made and
-   not booted. What each of the others needs:
+   translator build carrying patch S, and stays up (4 login boots, and 13 on overlays of the default test base; B11). Recompiled builds of
+   27's `logd` and `logd_helper` replaced macOS 26's in one login boot (1 boot) and become the
+   login boots' default once a second boot shows the same. What each of the others needs:
    - the real-time clock kext: 27.0.1's Kernel Debug Kit has an x86-64 build of it, so this
      one is a swap;
    - the kernel-collection builder: a way to build an x86 kernel collection without macOS
@@ -169,10 +170,11 @@ would do (none has been met so far).
   requirement.
 - **A stage 1 blocker that turns out to need a stage 2 replacement first**: that replacement
   moves ahead.
-- **The upstreams.** The translator's changes are kept on a public branch of the project's
-  own fork, and each change that fits upstream is still offered there. How much lives
-  upstream follows how upstream review goes. QEMU stays the base unless the quarterly base
-  check in [UPSTREAMS.md](../UPSTREAMS.md#base-check) says otherwise.
+- **The upstreams.** The translator's changes through AJ are kept on three public
+  branches of the project's own fork; the login boots use a later local build, AK with
+  its fix. Each change that fits upstream is still offered there. How much lives
+  upstream follows how upstream review goes. QEMU stays the base unless the quarterly
+  base check in [UPSTREAMS.md](../UPSTREAMS.md#base-check) says otherwise.
 - **The owner's decisions**: when the translator work of stage 2 starts, and the order
   itself.
 

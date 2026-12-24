@@ -13,7 +13,8 @@ commit counts were read through GitHub's comparison of the two repositories:
 | The activity tables | 2026-12-22, 07:05 to 07:20 UTC (11:05 to 11:20 PM on 2026-12-21, US Pacific) |
 | What Anathema, Anthem, WSM, reims-vgpu, Liberator, hao, hao-runtime and x86sim say they do (their own pages) | 2026-12-21 |
 | What the other projects say they do (their own READMEs) | 2026-11-24 |
-| The state of our own open items, Maclator's main branch, and the fork branches' commit counts | 2026-12-21 |
+| The state of our own open items, and Maclator's main branch | 2026-12-23 |
+| The fork branches' commit counts | 2026-12-21 |
 
 ## How each column was read
 
@@ -63,8 +64,9 @@ five pull requests still merged cleanly, and Maclator's main branch had no commi
 `2d2f5b3e`. The repository's earlier merged pull requests were merged between 6 hours and
 19 days after they were opened.
 
-The translator changes this project runs, including ones not offered upstream yet, are on a
-public branch of its fork:
+The translator changes this project runs, up to patch AJ and including ones not offered
+upstream yet, are on three public branches of its fork; the login boots now use a later local
+build (AK). The first branch:
 [willmcginnis/maclator, branch `queue/boot-tested-2026-11-24`](https://github.com/willmcginnis/maclator/tree/queue/boot-tested-2026-11-24)
 (64 commits on Maclator's current main, with internal comments removed:
 the changes behind the project's default test bases, among them one root-owned store of
@@ -90,7 +92,7 @@ and when: [docs/translator-patches.md](docs/translator-patches.md#where-the-patc
 ## Others working on something close
 
 What each project says it does is from its own pages: by its own account, not measured here.
-This project has run two of them, Liberator and hao-runtime (below).
+This project has run three of them, Liberator, hao-runtime and Anathema (below).
 
 | Project | What it says it does | Commits 30 / 90 / 365 d | Committers, last year | Releases (latest) | Response sample | Licence | Source |
 |---|---|---|---|---|---|---|---|
@@ -119,7 +121,7 @@ This project has run two of them, Liberator and hao-runtime (below).
 
 ### Anathema, the closest to this project
 
-What follows is what its own pages say; this project has not run it.
+What follows is what its own pages say. This project has tried it once ([below](#tried-in-this-projects-lab)).
 
 - **How far it is.** It targets the final macOS 27.3 (26C62). The pull request that added its
   graphical installer records a whole installation in a QEMU and KVM guest in 13 minutes 34
@@ -149,7 +151,7 @@ What follows is what its own pages say; this project has not run it.
 ### Tried in this project's lab
 
 Each was tried for comparison, in throwaway guests: hao-runtime in one boot, Liberator in one
-installation over several boots. One try says what can work in that set-up; it says nothing
+installation over several boots, Anathema in one installation and three starts. One try says what can work in that set-up; it says nothing
 about how well a project works where it is meant to run.
 
 - **Liberator**, Beta 6, in a KVM guest of macOS 26.7.3 under OpenCore. Its preflight
@@ -164,6 +166,12 @@ about how well a project works where it is meant to run.
   correctly, and kept one of Apple's daemons running for the 120 s it was watched (n = 1).
   Its built-in tables are for macOS 27.2.1, and it said so when run on 27.0.1.
   Daemons started by `launchd`, logins and the desktop were not tried.
+- **Anathema**, its unmodified installer in one KVM guest. The installation finished at the
+  first try, and the macOS 27.3 it installed reached a desktop in both starts that used the
+  host's own processor model: Finder, TextEdit, System Settings and Safari were seen drawn, and
+  the second start brought the open windows back (n = 1 for each start). A start with the
+  processor model this project's guests use stopped early in the kernel; that model was this
+  project's choice, not Anathema's.
 
 ## Design references
 
