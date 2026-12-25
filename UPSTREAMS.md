@@ -13,7 +13,7 @@ commit counts were read through GitHub's comparison of the two repositories:
 | The activity tables | 2026-12-22, 07:05 to 07:20 UTC (11:05 to 11:20 PM on 2026-12-21, US Pacific) |
 | What Anathema, Anthem, WSM, reims-vgpu, Liberator, hao, hao-runtime and x86sim say they do (their own pages) | 2026-12-21 |
 | What the other projects say they do (their own READMEs) | 2026-11-24 |
-| The state of our own open items, and Maclator's main branch | 2026-12-23 |
+| The state of our own open items, and Maclator's main branch | 2026-12-25 |
 | The fork branches' commit counts | 2026-12-21 |
 
 ## How each column was read
@@ -64,20 +64,20 @@ five pull requests still merged cleanly, and Maclator's main branch had no commi
 `2d2f5b3e`. The repository's earlier merged pull requests were merged between 6 hours and
 19 days after they were opened.
 
-The translator changes this project runs, up to patch AJ and including ones not offered
-upstream yet, are on three public branches of its fork; the login boots now use a later local
-build (AK). The first branch:
-[willmcginnis/maclator, branch `queue/boot-tested-2026-11-24`](https://github.com/willmcginnis/maclator/tree/queue/boot-tested-2026-11-24)
-(64 commits on Maclator's current main, with internal comments removed:
-the changes behind the project's default test bases, among them one root-owned store of
-slid shared-cache data for every user (R2) and the fix for guest memory (Z), which are in
-the current default test base; the fix for app-sandboxed programs (AA); the fix that keeps WindowManager up (AB); the change that lets the kernel start a
-translated program's arm64-only children as themselves (AC, with five changes from its
-reviews; all five in [docs/translator-patches.md](docs/translator-patches.md)); the change
-that builds each program image's saved translation at most once, one builder at a time for
-each store (AD); and some smaller fixes to the translation cache, the translator's imitation
-of kernel events and their tests).
-A second public branch,
+The translator changes this project runs, up to patch AJ and including ones not offered upstream
+yet, are on three public branches of its fork; the login boots now use a later local build (AK).
+The first branch: [willmcginnis/maclator, branch
+`queue/boot-tested-2026-11-24`](https://github.com/willmcginnis/maclator/tree/queue/boot-tested-2026-11-24)
+(64 commits on Maclator's current main, with internal comments removed: the changes behind the
+project's default test bases, among them one root-owned store of slid shared-cache data for
+every user (R2) and the fix for guest memory (Z), which are in the previous default test base;
+the fix for app-sandboxed programs (AA); the fix that keeps WindowManager up (AB); the change
+that lets the kernel start a translated program's arm64-only children as themselves (AC, with
+five changes from its reviews; all five in
+[docs/translator-patches.md](docs/translator-patches.md)); the change that builds each program
+image's saved translation at most once, one builder at a time for each store (AD); and some
+smaller fixes to the translation cache, the translator's imitation of kernel events and their
+tests). A second public branch,
 [`engine-combined-integration-exec-time-environment-20261202-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-combined-integration-exec-time-environment-20261202-reviewed),
 adds 69 commits to that one (133 on Maclator's current main): the change that passes the
 kernel's code-signing values on to translated programs (AE), mapping saved translations from
@@ -85,9 +85,9 @@ their files (AF), registers of translated threads for inspection tools (AG), fiv
 (AH) and the environment a translated program gets at exec (AI). A third,
 [`engine-invalidation-epoch-and-mach-message-routes-20261203-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-invalidation-epoch-and-mach-message-routes-20261203-reviewed),
 adds 32 commits to the second (165 on Maclator's current main): dropping a program's old
-translations when its code changes (AJ). None of this is offered upstream yet.
-Builds of the branches have been booted on test overlays of the 27-only root; which, where
-and when: [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
+translations when its code changes (AJ). None of this is offered upstream yet. Builds of the
+branches have been booted on test overlays of the 27-only root; which, where and when:
+[docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
 
 ## Others working on something close
 
@@ -125,24 +125,26 @@ What follows is what its own pages say. This project has tried it once ([below](
 
 - **How far it is.** It targets the final macOS 27.3 (26C62). The pull request that added its
   graphical installer records a whole installation in a QEMU and KVM guest in 13 minutes 34
-  seconds, the desktop 235 seconds after the installed disk's first start, and 142 seconds
-  after the second ([#364](https://github.com/summythq/anathema/pull/364)). Its progress page
-  also lists real PCs: a Dell that reached the desktop on this release, a second Dell that
-  reached the desktop login, and a Ryzen PC that reached the desktop on the release candidate.
-  Its README says a complete install and reboot on a PC is still unverified. This project's guest
-  is slower by far: counted from its start, and with the test's own wait at the login window in
-  it, the Dock came after about 18 to 19 and 22 to 23 minutes in two boots of one set-up, and
-  after about 53 with the host busy ([docs/progress.md](docs/progress.md)).
+  seconds, the desktop 235 seconds after the installed disk's first start, and 142 seconds after
+  the second ([#364](https://github.com/summythq/anathema/pull/364)). Its progress page also
+  lists real PCs: a Dell that reached the desktop on this release, a second Dell that reached
+  the desktop login, and a Ryzen PC that reached the desktop on the release candidate. Its
+  README says a complete install and reboot on a PC is still unverified. Here the Dock appeared
+  about 14 to 15 minutes after the guest was started, in two boots on a nearly idle host; that
+  includes the test's own wait at the login window. The two projects timed different things on
+  different hosts.
 - **What it does the same way.** It uses Apple's x86-64 frameworks and library cache where
   macOS 27 still ships them, and recompiles arm64e programs to x86-64: about 1,000 of them.
-  Here most arm64e programs are translated while they run, and only a few are recompiled.
+  Here most arm64e programs are translated while they run, and about 30 are recompiled.
 - **What it does differently.** It starts Apple's own 27.3 kernel with its own loader; this
   project uses OpenCore and a kernel it builds from Apple's macOS 26.5 source. It has replaced
-  or dropped the extensions this project borrows from macOS 26, and says its guest needs no
-  macOS 26 file. Its README says signature, entitlement and sandbox checks remain relaxed and
-  asks for disposable accounts and passwords only. Here Apple's 27 Sandbox extension,
-  recompiled, enforces, and Apple's `amfid` runs, though its checks are only partly tested and
-  the lab guests trust the lab's own signing key.
+  or dropped the extensions this project borrows from macOS 26 (a build of its platform
+  extension was booted here in their place, and the trial was not passed;
+  [docs/components.md](docs/components.md#kexts)), and says its guest needs no macOS 26 file.
+  Its README says signature, entitlement and sandbox checks remain relaxed and asks for
+  disposable accounts and passwords only. Here Apple's 27 Sandbox extension, recompiled,
+  enforces, and Apple's `amfid` runs, though its checks are only partly tested and the lab
+  guests trust the lab's own signing key.
 - **Where the two have met.** Both found that macOS 27 waits for ever on QEMU's modern virtio
   devices, because of the order in which QEMU lists a device's PCI capabilities. Anathema
   documents a change to QEMU for it; the one-byte change this project tested in its guest (1

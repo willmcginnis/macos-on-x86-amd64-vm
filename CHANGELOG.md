@@ -11,6 +11,47 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.9.0] &mdash; 2026-12-25
+
+The first stage is reached, by the project's own definition: in two boots of an automated test a
+typed login reached the desktop, and TextEdit was used to write a note, save it, and open it
+again after TextEdit had been quit. A test script running as root made the user account and
+opened a log file the menu bar's program needs; Setup Assistant was skipped; Finder could not
+open the saved file; drawing is slow and faulty; and the kernel is the project's own build, with
+some parts from macOS 26 and many programs translated or recompiled. Eighteen more login boots
+are counted.
+
+### Added
+
+- Milestone S1, the first stage, with its pass condition.
+- `docs/gaps.md`: B28, Finder finds no program for a document, with the cause.
+- `docs/progress.md`: two new rows in the step table (a note saved and opened again; Safari).
+- `docs/components.md`: a row for sound; one boot of an open-source driver in place of the nine
+  macOS 26 kexts, whose trial was not passed.
+- `docs/boot-programs.md`: Safari, ten more recompiled programs, one boot with a recompiled
+  `loginwindow`, and one with a recompiled Dock that did not work.
+
+### Changed
+
+- "The default test base" is now the login boots' new base, which holds the whole set-up. The one
+  these pages called current before is the previous default test base.
+- The roadmap's part-by-part table for the first stage: every part met.
+- The step table and every page that quotes it: typed logins 58, sessions 56, User Account
+  Updater 32, the four session programs 31, the Dock drawn in 50 of 51, menu bar and wallpaper
+  20, WindowManager up 27, a Finder window 42, TextEdit 34, `sandboxd` with 27's `amfid` up in 19.
+- Wall B22 is about slow and faulty drawing, with the causes read so far. Its long account of the
+  older set-ups is gone from the wall; the readings are under Earlier results on the progress page.
+- `iconservicesagent`, `logd` and `logd_helper` run recompiled in the default test base.
+- The recompiling tools: 106 of the 108 arm64-only programs of a login, and 66,492 functions
+  tested.
+
+### Fixed
+
+- B27 and G-68 said that the choice between the two fixes for Swift's timers waits for the owner.
+  It does not: the lab edit stays for now, as unfinished work.
+- The missing menu bar in the short boots, and the Finder window that did not come at a second
+  login, were faults of the test.
+
 ## [4.8.0] &mdash; 2026-12-23
 
 Seven more login boots, five of them short ones: a second login on the same disk is quick,

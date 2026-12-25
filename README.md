@@ -16,7 +16,7 @@ and rendered into the tables and charts on the pages listed below.
 <!-- generated:chart-milestones:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/milestones-dark.svg">
-  <img alt="Milestone chart: tiles show each of the 26 milestones in the order set, by its state now (20 met); a step line counts milestones by the date each was first met (20 so far). Every milestone is also in the table of docs/milestones.md." src="docs/charts/milestones-light.svg" width="880">
+  <img alt="Milestone chart: tiles show each of the 27 milestones in the order set, by its state now (21 met); a step line counts milestones by the date each was first met (21 so far). Every milestone is also in the table of docs/milestones.md." src="docs/charts/milestones-light.svg" width="880">
 </picture>
 <!-- generated:chart-milestones:end -->
 
@@ -40,15 +40,32 @@ account, with how many boot-path programs ship without an x86-64 slice:
 
 ## Where it stands
 
+The work runs in two stages ([docs/roadmap.md](docs/roadmap.md)): first something that works,
+built on whatever works today, including x86 code of Apple's that the project means to stop
+depending on later; then the longer tail of replacing it. **The first stage is reached, by the
+project's own definition**: in two boots of an automated test a typed login reached a desktop
+with the menu bar, the Dock and a Finder window, and TextEdit was used to write a note, save it,
+and, after TextEdit had been quit and started again, open it from its file and read it back.
+
+Two limits to read beside that:
+
+- **Nothing here is a usable macOS install.** An automated test did the typing and clicking
+  in those two boots, and a script running as root made the user account and opened a log
+  file that the menu bar's program needs. Setup Assistant was skipped. Opening the saved
+  file by a double click in Finder does not work yet. Drawing is slow, has visible faults
+  and has no graphics acceleration. The kernel is built by the project from Apple's source,
+  some parts come from macOS 26, and many programs run translated or recompiled. Nobody
+  should read this as a route to running macOS 27 on their own PC.
+- **"Runs" mostly means "was running".** For most programs the measurement is that the
+  process existed and did not die. Whether it actually did its job was measured for only
+  a handful of them, and the tables say which.
+
 <!-- generated:readme-milestones:start -->
-**20 of the 26 milestones** set so far are met.
+**21 of the 27 milestones** set so far are met.
 
-The most recently met, all first met on the same day:
+The most recently met:
 
-- **L6**: A menu bar and a wallpaper drawn after the login
-- **L7**: A click reaches a control
-- **L8**: A Finder window drawn after the login
-- **L9**: An app opens a window and takes typed text
+- **S1**: Stage 1, by the project's definition and in an automated test: a login, the desktop, and an app used (Finder cannot open the saved file yet; the other limits are in docs/milestones.md)
 
 Not met yet:
 
@@ -64,10 +81,6 @@ Pass conditions and dates: [docs/milestones.md](docs/milestones.md).
 <sub>Generated from `data/milestones.json` by `scripts/render.py`. Data and generated tables: [CC0-1.0](LICENSE-CC0) (public domain).</sub>
 <!-- generated:readme-milestones:end -->
 
-The work runs in two stages ([docs/roadmap.md](docs/roadmap.md)): first something that
-works, built on whatever works today, including x86 code of Apple's that the project
-means to stop depending on later; then the longer tail of replacing it.
-
 **The current figures are on [docs/progress.md](docs/progress.md)**: each step of the
 first stage with its date and the number of boots behind it, what has been measured, and
 what is not shown yet. That page and the charts take each routine update; this page
@@ -79,16 +92,6 @@ changes only at a major milestone.
   <img alt="Bar chart: for each progress table, the share of its rows that are done, in progress, not started or superseded. The same counts are in the status table of docs/progress.md." src="docs/charts/status-overview-light.svg" width="880">
 </picture>
 <!-- generated:chart-status-overview:end -->
-
-Two further limits worth stating plainly, because no single row carries them:
-
-- **Nothing here is a usable macOS install.** There is no usable desktop on the 27-only root,
-  no graphics acceleration, and the parts that work do so in a lab configuration
-  assembled by hand for each boot. Nobody should read this as a route to running macOS 27
-  on their own PC.
-- **"Runs" mostly means "was running".** For most programs the measurement is that the
-  process existed and did not die. Whether it actually did its job was measured for only
-  a handful of them, and the tables say which.
 
 ## The pages
 
