@@ -11,6 +11,41 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.10.0] &mdash; 2026-12-26
+
+A double click in Finder opens a document, and the login boots start from a disk that has been
+logged in to once, where the login window comes after 147 seconds and the Dock about a minute
+after the password (1 boot). A recompiled Dock ran for nearly two hours after a login, with a
+white "forbidden" sign over 18 icons. The translator could give a wrong result without any error, in the
+instruction `RBIT` and in seven rarer cases; that is mended in local builds, not yet on the public
+branch or in the default test base. Eleven more login boots are
+counted; in one, a second login, the desktop never came.
+
+### Added
+
+- `docs/reading-guide.md`: the test bases, numbered 1 to 4, and what each holds. Test base 4 is new
+  and the default.
+- `docs/gaps.md`: B29, Apple's push daemon keeps ending and other programs wait for it, inferred to
+  be behind four apps without content and the hung second login.
+- `docs/translator-patches.md`: patches AL, AM and AN.
+- `docs/progress.md`: a row in the step table for a document opened by a double click.
+- `docs/boot-programs.md`: a row for `lsd`.
+
+### Changed
+
+- B28 is closed: Apple's own arm64e `lsd` runs under the translator.
+- The step table and every page that quotes it: typed logins 69, sessions 67, User Account Updater
+  35, the four session programs 34, the Dock drawn in 60 of 62, menu bar and wallpaper 25,
+  WindowManager up 28, a Finder window 52, TextEdit 44, `sandboxd` with 27's `amfid` up in 22.
+- The wallpaper, the mouse pointer and the title bars are mended in test base 4, but for a grey
+  block over Finder's side bar (B22).
+- `loginwindow` runs recompiled in test base 4.
+- G-73: eight of Apple's apps tried with a signed library; iPhone Mirroring is out of reach.
+- The recompiling tools: 256,344 functions tested; 92 of 111 programs and libraries built, loaded on
+  a Mac and through the function tests, outside a boot.
+- The open-source driver in place of the nine macOS 26 kexts: 48 of 50 checks, not passed.
+- The project's public translator branch holds AE to AL now; `UPSTREAMS.md` describes one branch.
+
 ## [4.9.0] &mdash; 2026-12-25
 
 The first stage is reached, by the project's own definition: in two boots of an automated test a

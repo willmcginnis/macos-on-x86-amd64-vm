@@ -607,7 +607,8 @@ def block_milestones_table(depth: int) -> list[str]:
 def block_readme_milestones(depth: int) -> list[str]:
     """The README's milestone block: how many milestones are met of how many set,
     the most recently met (id and title), and those not met yet (id and title). Their
-    dates are in docs/milestones.md, not here. The README changes exactly when one of those shown fields changes."""
+    dates are in docs/milestones.md, not here. The README changes exactly when one of those shown fields changes.
+    A milestone's `readme_title`, where there is one, is what the README shows until the next major milestone."""
     milestones = load("milestones")["milestones"]
     met = [m for m in milestones if m["state"] == "done"]
     open_ = [m for m in milestones if m["state"] not in ("done", "superseded")]
@@ -620,7 +621,7 @@ def block_readme_milestones(depth: int) -> list[str]:
         lead = ("The most recently met, all first met on the same day:" if len(latest_met) > 1
                 else "The most recently met:")
         out.extend(["", lead, ""])
-        out.extend(f"- **{m['id']}**: {m['title']}" for m in met if m["date"] == latest)
+        out.extend(f"- **{m['id']}**: {m.get('readme_title', m['title'])}" for m in met if m["date"] == latest)
     if open_:
         out.extend(["", "Not met yet:", ""])
         out.extend(f"- **{m['id']}**: {m['title']}" for m in open_)

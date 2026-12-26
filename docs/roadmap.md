@@ -21,8 +21,8 @@ in one of five ways:
 | Way | What runs | Example |
 |---|---|---|
 | Apple's x86-64 build, natively | Apple's own 27.0.1 program, unchanged. Of 27.0.1's 911 `launchd` job files, 604 name a program that still ships an x86-64 build (measured) | `accountsd`, `notifyd`, `configd` |
-| Translated | Apple's arm64e program, unchanged, run through the open-source Maclator translator by an exec route in the project's kernel | `loginwindow`, `WindowServer`'s launcher, `amfid` |
-| Lifted | Apple's arm64e program recompiled ahead of time to an x86-64 program that calls Apple's x86-64 libraries | `launchd` (pid 1), `xpcproxy` |
+| Translated | Apple's arm64e program, unchanged, run through the open-source Maclator translator by an exec route in the project's kernel | the Dock, Finder, `WindowServer`'s launcher, `amfid` |
+| Lifted | Apple's arm64e program recompiled ahead of time to an x86-64 program that calls Apple's x86-64 libraries | `launchd` (pid 1), `xpcproxy`, `loginwindow` |
 | Borrowed from macOS 26 | An x86-64 build from macOS 26 (Tahoe), where 27.0.1 has none or the swap to 27's is still pending | nine kexts, the boot loader's APFS driver, the tool that builds the kernel collection |
 | Built by the project | The kernel, from Apple's published xnu source (macOS 26.5's), and a few small pieces | the kernel; a small stand-in for `mount` |
 
@@ -37,34 +37,38 @@ GPU (software rendering), as bring-up was always meant to be.
 **Where it stands: reached, by this definition.** In two cold boots a typed login reached the
 desktop, and TextEdit was used for a small task: a note was typed, saved and closed, and after
 TextEdit had been quit and started again it was opened from its file and read back. Each boot
-started from a fresh copy of the default test base, a prepared disk image, with no file added
-for the boot.
+started from a fresh copy of a prepared disk image, test base 3 ([what each test base
+holds](reading-guide.md#the-test-bases)), with no file added for the boot.
 
 The definition does not ask for everything a reader may expect from the words:
 
 - An automated test did the typing and clicking.
-- A test script running as root made the user account and opened a log file the menu bar's
-  program needs. The test base alone does not reach this desktop.
-- Setup Assistant is skipped by a marker file that the test base already holds, so a first login
-  through it is not shown.
+- In those two boots a test script running as root made the user account and opened a log file
+  the menu bar's program needs. From test base 4, the default now, the desktop came with no help
+  from inside the guest (1 boot); the account on it was made by the test in the boot that
+  prepared it.
+- Setup Assistant is skipped by a marker file on the disk, so a first login through it is not
+  shown.
 - Three earlier boots with this task did not finish it. In one the test stopped by its own
   fault. In two the note was saved, and the test then asked Finder to open it, which failed
   ([gaps.md](gaps.md), B28); after that the step was changed to TextEdit's own File > Open. In
-  both successful boots a double click in Finder still found no program to open the file.
+  both successful boots a double click in Finder still found no program to open the file. That
+  is mended since, and a double click opened a text file in 3 later boots.
 - Drawing is slow and has visible faults ([gaps.md](gaps.md), B22).
 - The kernel is the project's own build, some parts come from macOS 26, and many programs run
   translated or recompiled. Replacing those is stage 2.
-- Nothing is said about hours of running, a restart, or other apps.
+- Nothing is said about hours of running, or other apps. A second login on the same disk reached
+  the desktop in 5 of 6 boots ([gaps.md](gaps.md), B29).
 
 Each part of the definition (measured, `n` as given; the counts are those of the progress
 page's [step table](progress.md#where-it-stands)):
 
 | Part of the definition | State |
 |---|---|
-| From a cold boot of the default test base | **Met**, with no file placed for the boot (9 login boots, the two above among them) |
-| A user logs in | **Met**: a typed login authorized in 58 boots, and the session started in 56. The account is made by the test's script, and Setup Assistant is skipped |
-| The menu bar, the Dock and Finder drawn | **Met**: all three on screen together in 22 boots, the two above among them |
-| Open and use an app | **Met** in the two boots above: a note typed, saved, closed and opened again in TextEdit. It is one app and one small task. In 34 boots TextEdit took typed text |
+| From a cold boot of the default test base | **Met**, with no file placed for the boot (9 login boots from test base 3, the two above among them, and 1 from test base 4) |
+| A user logs in | **Met**: a typed login authorized in 69 boots, and the session started in 67. The account is made by the test, and Setup Assistant is skipped |
+| The menu bar, the Dock and Finder drawn | **Met**: all three on screen together in 32 boots, the two above among them |
+| Open and use an app | **Met** in the two boots above: a note typed, saved, closed and opened again in TextEdit. It is one app and one small task. In 44 boots TextEdit took typed text |
 | On more than one boot | **Met**: the whole sequence in 2 of the 2 boots that tried it in this form |
 | Drawn without a GPU | **Met**: there is no Metal device in the guest |
 
@@ -75,10 +79,11 @@ pieces nor Apple's x86-64 user space. In this order of priority; parts can run i
 where they do not compete:
 
 1. **The remaining macOS 26 pieces.** A known list: the x86 boot loader (`boot.efi`, which
-   27.0.1 does not ship), nine kexts, the tool that builds the kernel collection, and the
-   boot loader's APFS driver; some boot set-ups also still add macOS 26's `vmxnet3` network
-   driver ([gaps.md](gaps.md), G-39). Apple's 27 `amfid`, `logd` and `logd_helper` have taken the
-   place of macOS 26's in the default test base. What each of the others needs:
+   27.0.1 does not ship), nine kexts, the tool that builds the kernel collection, and the boot
+   loader's APFS driver; some boot set-ups also still add macOS 26's `vmxnet3` network driver
+   ([gaps.md](gaps.md), G-39). Apple's 27 `amfid`, `logd` and `logd_helper` have taken the place
+   of macOS 26's in test bases 3 and 4. Test base 4 also holds macOS 26's copy of one data file,
+   the mouse pointer pictures. What each of the others needs:
    - the real-time clock kext: 27.0.1's Kernel Debug Kit has an x86-64 build of it, so this
      one is a swap;
    - the kernel-collection builder: a way to build an x86 kernel collection without macOS
@@ -86,12 +91,13 @@ where they do not compete:
    - the APFS driver: 27's APFS container carries no x86 EFI driver; one boot reached
      `launchd` with none, reading `boot.efi` and the kernel collection from a FAT partition
      of the boot loader's disk (1 boot, with a control; not adopted);
-   - the other eight kexts have no 27 x86-64 build, and the ACPI, APIC, HPET and EFI runtime ones
-     have no arm64e counterpart to translate either. One way now exists outside this project:
-     Anathema ([UPSTREAMS.md](../UPSTREAMS.md)) has written an MIT-licensed platform extension
-     for the ACPI, interrupt, clock and NVRAM work, and does without the rest. A build of it
-     with small changes was booted here in place of all nine kexts: it reached `launchd` without a
-     panic, and its trial was not passed (1 boot; [components.md](components.md#kexts)).
+   - the other eight kexts have no 27 x86-64 build, and the ACPI, APIC, HPET and EFI runtime
+     ones have no arm64e counterpart to translate either. One way now exists outside this
+     project: Anathema ([UPSTREAMS.md](../UPSTREAMS.md)) has written an MIT-licensed platform
+     extension for the ACPI, interrupt, clock and NVRAM work, and does without the rest. A build
+     of it with changes of this project's was booted here in place of all nine kexts: 48 of 50
+     checks passed in the latest boot, so its trial is not passed yet (1 boot;
+     [components.md](components.md#kexts)).
 
 2. **The dependence on Apple's x86-64 libraries.** [gaps.md](gaps.md), G-52, which is
    *pending the owner*. Below.
@@ -162,11 +168,10 @@ would do (none has been met so far).
   noticed.
 - **Apple's post-27 subset keeps the whole cache**: that work becomes insurance rather than a
   requirement.
-- **The upstreams.** The translator's changes through AJ are kept on three public
-  branches of the project's own fork; the login boots use a later local build, AK with
-  its fix. Each change that fits upstream is still offered there. How much lives
-  upstream follows how upstream review goes. QEMU stays the base unless the quarterly
-  base check in [UPSTREAMS.md](../UPSTREAMS.md#base-check) says otherwise.
+- **The upstreams.** The translator's changes through AL are kept on a public branch of the
+  project's own fork; AM and AN are local. Each change that fits upstream is still offered
+  there. How much lives upstream follows how upstream review goes. QEMU stays the base unless
+  the quarterly base check in [UPSTREAMS.md](../UPSTREAMS.md#base-check) says otherwise.
 - **The owner's decisions**: when the translator work of stage 2 starts, and the order
   itself.
 

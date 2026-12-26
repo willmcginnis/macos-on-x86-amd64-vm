@@ -4,17 +4,17 @@ The projects this work builds on, the projects working on something close to it,
 project's open items with them. Every number is a reading, with the date it was read; none
 of it is a judgement of a project or of the people who run it.
 
-The activity tables and the state of our items were read through GitHub's public API,
-read-only (QEMU's commits from its GitHub mirror, its issues from GitLab); the fork branches'
-commit counts were read through GitHub's comparison of the two repositories:
+The activity tables and the state of our items were read through GitHub's public API, read-only
+(QEMU's commits from its GitHub mirror, its issues from GitLab); the fork branch's commit count
+was read through GitHub's comparison of the two repositories:
 
 | Reading | Read on |
 |---|---|
 | The activity tables | 2026-12-22, 07:05 to 07:20 UTC (11:05 to 11:20 PM on 2026-12-21, US Pacific) |
 | What Anathema, Anthem, WSM, reims-vgpu, Liberator, hao, hao-runtime and x86sim say they do (their own pages) | 2026-12-21 |
 | What the other projects say they do (their own READMEs) | 2026-11-24 |
-| The state of our own open items, and Maclator's main branch | 2026-12-25 |
-| The fork branches' commit counts | 2026-12-21 |
+| The state of our own open items, and Maclator's main branch | 2026-12-26 |
+| The fork branch's commit count | 2026-12-26 |
 
 ## How each column was read
 
@@ -64,29 +64,21 @@ five pull requests still merged cleanly, and Maclator's main branch had no commi
 `2d2f5b3e`. The repository's earlier merged pull requests were merged between 6 hours and
 19 days after they were opened.
 
-The translator changes this project runs, up to patch AJ and including ones not offered upstream
-yet, are on three public branches of its fork; the login boots now use a later local build (AK).
-The first branch: [willmcginnis/maclator, branch
+The translator changes this project runs, up to patch AL and including ones not offered upstream
+yet, are on one public branch of its fork: [willmcginnis/maclator, branch
 `queue/boot-tested-2026-11-24`](https://github.com/willmcginnis/maclator/tree/queue/boot-tested-2026-11-24)
-(64 commits on Maclator's current main, with internal comments removed: the changes behind the
-project's default test bases, among them one root-owned store of slid shared-cache data for
-every user (R2) and the fix for guest memory (Z), which are in the previous default test base;
-the fix for app-sandboxed programs (AA); the fix that keeps WindowManager up (AB); the change
-that lets the kernel start a translated program's arm64-only children as themselves (AC, with
-five changes from its reviews; all five in
-[docs/translator-patches.md](docs/translator-patches.md)); the change that builds each program
-image's saved translation at most once, one builder at a time for each store (AD); and some
-smaller fixes to the translation cache, the translator's imitation of kernel events and their
-tests). A second public branch,
-[`engine-combined-integration-exec-time-environment-20261202-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-combined-integration-exec-time-environment-20261202-reviewed),
-adds 69 commits to that one (133 on Maclator's current main): the change that passes the
-kernel's code-signing values on to translated programs (AE), mapping saved translations from
-their files (AF), registers of translated threads for inspection tools (AG), five small fixes
-(AH) and the environment a translated program gets at exec (AI). A third,
-[`engine-invalidation-epoch-and-mach-message-routes-20261203-reviewed`](https://github.com/willmcginnis/maclator/tree/engine-invalidation-epoch-and-mach-message-routes-20261203-reviewed),
-adds 32 commits to the second (165 on Maclator's current main): dropping a program's old
-translations when its code changes (AJ). None of this is offered upstream yet. Builds of the
-branches have been booted on test overlays of the 27-only root; which, where and when:
+(247 commits on Maclator's current main, with internal comments removed). Among them are one
+root-owned store of slid shared-cache data for every user (R2); the fixes for app-sandboxed
+programs (AA) and for WindowManager (AB); starting a translated program's arm64-only children as
+themselves (AC); building each program image's saved translation once (AD) and mapping it from its
+file (AF); passing the kernel's code-signing values and environment on to translated programs (AE,
+AI); dropping a program's old translations when its code changes (AJ); and giving memory back
+that a program sends away (AL). Two later patches, AM and AN, are local. AM matters to anyone who
+uses the branch: without it one instruction, the 16-byte form of `RBIT`, gives a wrong result with
+no error. Maclator's main has the same fault, and pull request
+[#24](https://github.com/linuxkid473/maclator/pull/24), by another contributor and open at the
+latest read, mends it. Apart from the pull requests above, none of this is offered upstream yet.
+What was booted, where and when:
 [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
 
 ## Others working on something close
@@ -129,17 +121,18 @@ What follows is what its own pages say. This project has tried it once ([below](
   the second ([#364](https://github.com/summythq/anathema/pull/364)). Its progress page also
   lists real PCs: a Dell that reached the desktop on this release, a second Dell that reached
   the desktop login, and a Ryzen PC that reached the desktop on the release candidate. Its
-  README says a complete install and reboot on a PC is still unverified. Here the Dock appeared
-  about 14 to 15 minutes after the guest was started, in two boots on a nearly idle host; that
-  includes the test's own wait at the login window. The two projects timed different things on
-  different hosts.
+  README says a complete install and reboot on a PC is still unverified. Here, on a disk that
+  had been logged in to once, the login window appeared 147 seconds after the kernel's start and
+  the Dock about a minute after the password (1 boot); at a first login it took about 14 to 15
+  minutes from the guest's start to the Dock, with the test's own wait at the login window, in
+  two boots on a nearly idle host. The two projects timed different things on different hosts.
 - **What it does the same way.** It uses Apple's x86-64 frameworks and library cache where
   macOS 27 still ships them, and recompiles arm64e programs to x86-64: about 1,000 of them.
   Here most arm64e programs are translated while they run, and about 30 are recompiled.
 - **What it does differently.** It starts Apple's own 27.3 kernel with its own loader; this
   project uses OpenCore and a kernel it builds from Apple's macOS 26.5 source. It has replaced
-  or dropped the extensions this project borrows from macOS 26 (a build of its platform
-  extension was booted here in their place, and the trial was not passed;
+  or dropped the extensions this project borrows from macOS 26 (a changed build of its platform
+  extension is being tried here in their place, with 48 of 50 checks passed in the latest boot;
   [docs/components.md](docs/components.md#kexts)), and says its guest needs no macOS 26 file.
   Its README says signature, entitlement and sandbox checks remain relaxed and asks for
   disposable accounts and passwords only. Here Apple's 27 Sandbox extension, recompiled,

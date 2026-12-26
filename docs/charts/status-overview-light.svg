@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="512" viewBox="0 0 880 512" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Where each progress table stands</title>
-<desc>Milestones: 27 rows, 21 done, 3 in progress, 3 not started; Host, firmware and boot loader: 5 rows, 3 done, 2 in progress; Kernel: 5 rows, 4 done, 1 in progress; Kernel extensions: 5 rows, 1 done, 4 in progress; Boot-path userland: 9 rows, 4 done, 5 in progress; Network and remote access: 3 rows, 2 done, 1 in progress; Graphics and desktop: 5 rows, 4 in progress, 1 not started; Translation tooling: 7 rows, 5 done, 2 in progress; Boot-path programs: 34 rows, 12 done, 22 in progress; Translator patches: 38 rows, 23 done, 13 in progress, 2 superseded; Self-built kernel versions: 5 rows, 5 done; On-disk edits to Apple files: 9 rows, 8 done, 1 in progress; Open walls: 28 rows, 11 done, 13 in progress, 4 not started.</desc>
+<desc>Milestones: 27 rows, 21 done, 3 in progress, 3 not started; Host, firmware and boot loader: 5 rows, 3 done, 2 in progress; Kernel: 5 rows, 4 done, 1 in progress; Kernel extensions: 5 rows, 1 done, 4 in progress; Boot-path userland: 9 rows, 4 done, 5 in progress; Network and remote access: 3 rows, 2 done, 1 in progress; Graphics and desktop: 5 rows, 4 in progress, 1 not started; Translation tooling: 7 rows, 5 done, 2 in progress; Boot-path programs: 35 rows, 12 done, 23 in progress; Translator patches: 41 rows, 23 done, 16 in progress, 2 superseded; Self-built kernel versions: 5 rows, 5 done; On-disk edits to Apple files: 9 rows, 8 done, 1 in progress; Open walls: 29 rows, 12 done, 13 in progress, 4 not started.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="512.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">Where each progress table stands</text>
 <text x="16.0" y="46.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">Share of each table&#x27;s rows by state; the number in a bar is a count of rows.</text>
@@ -64,19 +64,19 @@
 <text x="639.7" y="340.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">2</text>
 <text x="794.0" y="340.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">5 of 7 done</text>
 <text x="16.0" y="369.0" fill="#1f2328" font-size="12" font-weight="normal" text-anchor="start">Boot-path programs</text>
-<rect x="256.0" y="356.0" width="185.6" height="20.0" rx="3" fill="#008a17"/>
+<rect x="256.0" y="356.0" width="180.3" height="20.0" rx="3" fill="#008a17"/>
 <text x="262.0" y="370.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">12</text>
-<rect x="443.6" y="356.0" width="340.4" height="20.0" rx="3" fill="#257de0"/>
-<text x="449.6" y="370.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">22</text>
-<text x="794.0" y="370.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">12 of 34 done</text>
+<rect x="438.3" y="356.0" width="345.7" height="20.0" rx="3" fill="#257de0"/>
+<text x="444.3" y="370.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">23</text>
+<text x="794.0" y="370.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">12 of 35 done</text>
 <text x="16.0" y="399.0" fill="#1f2328" font-size="12" font-weight="normal" text-anchor="start">Translator patches</text>
-<rect x="256.0" y="386.0" width="317.2" height="20.0" rx="3" fill="#008a17"/>
+<rect x="256.0" y="386.0" width="294.0" height="20.0" rx="3" fill="#008a17"/>
 <text x="262.0" y="400.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">23</text>
-<rect x="575.2" y="386.0" width="179.3" height="20.0" rx="3" fill="#257de0"/>
-<text x="581.2" y="400.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">13</text>
-<rect x="756.4" y="386.0" width="27.6" height="20.0" rx="3" fill="#c4c4c4"/>
-<text x="762.4" y="400.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">2</text>
-<text x="794.0" y="400.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">23 of 38 done</text>
+<rect x="552.0" y="386.0" width="204.5" height="20.0" rx="3" fill="#257de0"/>
+<text x="558.0" y="400.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">16</text>
+<rect x="758.4" y="386.0" width="25.6" height="20.0" rx="3" fill="#c4c4c4"/>
+<text x="764.4" y="400.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">2</text>
+<text x="794.0" y="400.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">23 of 41 done</text>
 <text x="16.0" y="429.0" fill="#1f2328" font-size="12" font-weight="normal" text-anchor="start">Self-built kernel versions</text>
 <rect x="256.0" y="416.0" width="528.0" height="20.0" rx="3" fill="#008a17"/>
 <text x="262.0" y="430.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">5</text>
@@ -88,11 +88,11 @@
 <text x="731.6" y="460.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">1</text>
 <text x="794.0" y="460.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">8 of 9 done</text>
 <text x="16.0" y="489.0" fill="#1f2328" font-size="12" font-weight="normal" text-anchor="start">Open walls</text>
-<rect x="256.0" y="476.0" width="205.9" height="20.0" rx="3" fill="#008a17"/>
-<text x="262.0" y="490.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">11</text>
-<rect x="463.9" y="476.0" width="243.3" height="20.0" rx="3" fill="#257de0"/>
-<text x="469.9" y="490.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">13</text>
-<rect x="709.1" y="476.0" width="74.9" height="20.0" rx="3" fill="#9c9c9c"/>
-<text x="715.1" y="490.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">4</text>
-<text x="794.0" y="490.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">11 of 28 done</text>
+<rect x="256.0" y="476.0" width="216.8" height="20.0" rx="3" fill="#008a17"/>
+<text x="262.0" y="490.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">12</text>
+<rect x="474.8" y="476.0" width="234.9" height="20.0" rx="3" fill="#257de0"/>
+<text x="480.8" y="490.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">13</text>
+<rect x="711.7" y="476.0" width="72.3" height="20.0" rx="3" fill="#9c9c9c"/>
+<text x="717.7" y="490.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">4</text>
+<text x="794.0" y="490.0" fill="#59636e" font-size="11" font-weight="normal" text-anchor="start">12 of 29 done</text>
 </svg>
