@@ -30,8 +30,17 @@ x86-64 kernel. What is missing is the boot path. The project closes that gap thr
 1. **Apple's own x86-64 code**, where 27.0.1 still ships it.
 2. **Recompiling** Apple's arm64e build to x86-64, function by function, and linking it
    against 27's own x86-64 libraries. The project calls this *lifting*.
-3. **Translation**: running Apple's arm64e program as itself, through an exec route added
-   to a self-built kernel, with an open-source user-space translator as the engine.
+3. **Translation**: running Apple's arm64e program as itself. The project's own kernel hands
+   such a program to an open-source translator when it is started.
+
+The aim is the second way: **recompilation**, in the manner of
+[N64Recomp](https://github.com/N64Recomp/N64Recomp), which turns Nintendo 64 games into
+native programs. Translation carries what is not recompiled yet. So this is not an
+emulator, since no Apple silicon machine is imitated and the guest's kernel is an x86-64
+one; and it is not Wine or Darling, since Apple's own system runs and its libraries are
+not rewritten. How far it is: about 30 programs are recompiled in the disk image in use,
+and most of Apple's arm64-only programs still run translated ([the
+counts](docs/progress.md#how-the-programs-run-today)).
 
 Where a piece has none of the three yet, a part from macOS 26 (Tahoe) stands in, or a
 small script does, and that is recorded as *in progress* rather than done. The full
@@ -51,11 +60,12 @@ Two limits to read beside that:
 
 - **Nothing here is a usable macOS install.** An automated test did the typing and clicking
   in those two boots, and a script running as root made the user account and opened a log
-  file that the menu bar's program needs. Setup Assistant was skipped. Opening the saved
-  file by a double click in Finder does not work yet. Drawing is slow, has visible faults
-  and has no graphics acceleration. The kernel is built by the project from Apple's source,
-  some parts come from macOS 26, and many programs run translated or recompiled. Nobody
-  should read this as a route to running macOS 27 on their own PC.
+  file that the menu bar's program needs. Setup Assistant was skipped. A double click in
+  Finder did not open the saved file in those two boots; from the disk image used since, it
+  opens a document. Drawing is slow, has visible faults and has no graphics acceleration.
+  The kernel is built by the project from Apple's source, some parts come from macOS 26, and
+  many programs run translated or recompiled. Nobody should read this as a route to running
+  macOS 27 on their own PC.
 - **"Runs" mostly means "was running".** For most programs the measurement is that the
   process existed and did not die. Whether it actually did its job was measured for only
   a handful of them, and the tables say which.
@@ -65,7 +75,7 @@ Two limits to read beside that:
 
 The most recently met:
 
-- **S1**: Stage 1, by the project's definition and in an automated test: a login, the desktop, and an app used (Finder cannot open the saved file yet; the other limits are in docs/milestones.md)
+- **S1**: Stage 1, by the project's definition and in an automated test: a login, the desktop, and an app used (with limits: docs/milestones.md)
 
 Not met yet:
 
@@ -81,10 +91,9 @@ Pass conditions and dates: [docs/milestones.md](docs/milestones.md).
 <sub>Generated from `data/milestones.json` by `scripts/render.py`. Data and generated tables: [CC0-1.0](LICENSE-CC0) (public domain).</sub>
 <!-- generated:readme-milestones:end -->
 
-**The current figures are on [docs/progress.md](docs/progress.md)**: each step of the
-first stage with its date and the number of boots behind it, what has been measured, and
-what is not shown yet. That page and the charts take each routine update; this page
-changes only at a major milestone.
+**The current figures are on [docs/progress.md](docs/progress.md)**: each step of the first
+stage with its date and the number of boots behind it, what has been measured, and what is not
+shown yet. That page and the charts take each routine update; this page changes rarely.
 
 <!-- generated:chart-status-overview:start -->
 <picture>
@@ -103,7 +112,7 @@ changes only at a major milestone.
 | [docs/boot-programs.md](docs/boot-programs.md) | Boot-path programs (a few rows group several), with what is and is not known | each snapshot |
 | [docs/launchd-labels.md](docs/launchd-labels.md) | The `launchd` job labels on the furthest booted root whose program paths are on 27.0.1's system volume or its Data-volume template | when a new inventory is taken |
 | [docs/kexts.md](docs/kexts.md) | Every entry of the kernel collection that root booted with | when a new inventory is taken |
-| [docs/translator-patches.md](docs/translator-patches.md) | Translator patches, kernel versions, and the on-disk edits to Apple files | each snapshot |
+| [docs/translator-patches.md](docs/translator-patches.md) | Translator patches, kernel versions, and the edits to Apple's files | each snapshot |
 | [docs/gaps.md](docs/gaps.md) | Open walls, and the record of risks that were accepted rather than fixed | each snapshot |
 | [docs/roadmap.md](docs/roadmap.md) | The two stages, what done means for the first, and the dependence on Apple's x86-64 libraries | each snapshot |
 | [UPSTREAMS.md](UPSTREAMS.md) | The projects this builds on and others close to it, with measured activity, and the open items with them | each snapshot |

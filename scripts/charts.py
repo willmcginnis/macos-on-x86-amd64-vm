@@ -486,7 +486,7 @@ def chart_specs(load: Callable[[str], dict]) -> dict[str, tuple[str, Callable]]:
         ("", [("Boot-path programs", boot["programs"]),
               ("Translator patches", translator["maclator_patches"]),
               ("Self-built kernel versions", translator["kernel_versions"]),
-              ("On-disk edits to Apple files", translator["apple_file_edits"]),
+              ("Edits to Apple's files", translator["apple_file_edits"]),
               ("Open walls", gaps["blockers"])]),
     ]
     origin_bars = [

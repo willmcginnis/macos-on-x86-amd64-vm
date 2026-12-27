@@ -19,8 +19,8 @@ existing rows, a corrected wording. It touches only:
 - [CHANGELOG.md](../CHANGELOG.md) and the version and date in
   [CITATION.cff](../CITATION.cff).
 
-It does **not** touch `README.md`. Check before committing: `git diff --stat` should not
-list it, and `python3 scripts/render.py --check` must pass.
+It leaves `README.md` alone, except to correct a sentence that is no longer true or to say more
+plainly what the project is. `python3 scripts/render.py --check` must pass.
 
 Pages say what is true now. When something changed, and what a page said before, is in
 the git history and the [CHANGELOG](../CHANGELOG.md), not in dated notes on the page: no
@@ -31,15 +31,15 @@ path.
 
 ## A major milestone
 
-The README changes only at a major milestone. Its generated block shows how many
-milestones are met out of how many set, the ones most recently met with their titles, and
-the ones not met yet with their titles; the README changes exactly when one of
-those shown fields changes in `data/milestones.json` (in practice: a milestone first met,
-a new one set, one superseded, or a shown title corrected), and `render.py --check` fails
-until it is re-rendered, which is the signal. A milestone moving from *not started* to *in progress*,
-or a change to its notes, leaves the README as it is. Edit the README's hand-written text at the same time only where the milestone
-makes it untrue. A new boot count, a new row in another table or a new result is not a
-major milestone; it belongs on the progress page.
+Otherwise the README changes only at a major milestone. Its generated block shows how many
+milestones are met out of how many set, the ones most recently met with their titles, and the
+ones not met yet with their titles; that block changes exactly when one of those shown fields
+changes in `data/milestones.json` (in practice: a milestone first met, a new one set, one
+superseded, or a shown title corrected), and `render.py --check` fails until it is re-rendered,
+which is the signal. A milestone moving from *not started* to *in progress*, or a change to its
+notes, leaves the README as it is. Edit the README's hand-written text at the same time only
+where the milestone makes it untrue. A new boot count, a new row in another table or a new
+result is not a major milestone; it belongs on the progress page.
 
 The charts are files of their own, so the README's charts change at every update without
 `README.md` itself changing. Their descriptions (the alternative text) are generated too;

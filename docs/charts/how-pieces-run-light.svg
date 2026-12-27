@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="348" viewBox="0 0 880 348" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>How the pieces run</title>
-<desc>Boot-path program rows, by how each runs, 35: 5 Apple x86_64, 17 lifted, 12 translated, 1 stand-in; Listed launchd job labels on the furthest root, by where the program comes from, 421: 299 apple-27-x86_64, 7 apple-27-lifted, 110 apple-27-arm64e-translated, 3 borrowed-tahoe-x86_64, 2 apple-27-flags-changed; Kernel-collection entries, by where each comes from, 196: 185 apple-27-x86_64, 1 apple-27-lifted, 9 borrowed-tahoe-x86_64, 1 self-built-kernel.</desc>
+<desc>Boot-path program rows, by how each runs, 36: 5 Apple x86_64, 18 lifted, 12 translated, 1 stand-in; Listed launchd job labels on the furthest root, by where the program comes from, 421: 299 apple-27-x86_64, 7 apple-27-lifted, 110 apple-27-arm64e-translated, 3 borrowed-tahoe-x86_64, 2 apple-27-flags-changed; Kernel-collection entries, by where each comes from, 196: 185 apple-27-x86_64, 1 apple-27-lifted, 9 borrowed-tahoe-x86_64, 1 self-built-kernel.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="348.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">How the pieces run</text>
 <text x="16.0" y="46.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">Where each piece&#x27;s code comes from, as a share of each list. Measurement dates: docs/progress.md.</text>
-<text x="16.0" y="76.0" fill="#1f2328" font-size="12" font-weight="600" text-anchor="start">Boot-path program rows, by how each runs (35)</text>
-<rect x="16.0" y="84.0" width="120.3" height="28.0" rx="3" fill="#6a4ce2"/>
+<text x="16.0" y="76.0" fill="#1f2328" font-size="12" font-weight="600" text-anchor="start">Boot-path program rows, by how each runs (36)</text>
+<rect x="16.0" y="84.0" width="116.9" height="28.0" rx="3" fill="#6a4ce2"/>
 <text x="22.0" y="102.0" fill="#ffffff" font-size="12" font-weight="600" text-anchor="start">5</text>
-<rect x="138.3" y="84.0" width="409.0" height="28.0" rx="3" fill="#f47230"/>
-<text x="144.3" y="102.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">17</text>
-<rect x="549.3" y="84.0" width="288.7" height="28.0" rx="3" fill="#00b894"/>
-<text x="555.3" y="102.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">12</text>
-<rect x="839.9" y="84.0" width="24.1" height="28.0" rx="3" fill="#ee7fac"/>
-<text x="845.9" y="102.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">1</text>
+<rect x="134.9" y="84.0" width="421.0" height="28.0" rx="3" fill="#f47230"/>
+<text x="140.9" y="102.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">18</text>
+<rect x="557.9" y="84.0" width="280.7" height="28.0" rx="3" fill="#00b894"/>
+<text x="563.9" y="102.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">12</text>
+<rect x="840.6" y="84.0" width="23.4" height="28.0" rx="3" fill="#ee7fac"/>
+<text x="846.6" y="102.0" fill="#0b0b0b" font-size="12" font-weight="600" text-anchor="start">1</text>
 <rect x="16.0" y="123.0" width="10.0" height="10.0" rx="2" fill="#6a4ce2"/>
 <text x="32.0" y="132.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">Apple x86_64 (5)</text>
 <rect x="161.4" y="123.0" width="10.0" height="10.0" rx="2" fill="#f47230"/>
-<text x="177.4" y="132.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">lifted (17)</text>
+<text x="177.4" y="132.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">lifted (18)</text>
 <rect x="271.9" y="123.0" width="10.0" height="10.0" rx="2" fill="#00b894"/>
 <text x="287.9" y="132.0" fill="#59636e" font-size="12" font-weight="normal" text-anchor="start">translated (12)</text>
 <rect x="410.3" y="123.0" width="10.0" height="10.0" rx="2" fill="#ee7fac"/>

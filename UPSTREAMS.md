@@ -10,7 +10,9 @@ was read through GitHub's comparison of the two repositories:
 
 | Reading | Read on |
 |---|---|
-| The activity tables | 2026-12-22, 07:05 to 07:20 UTC (11:05 to 11:20 PM on 2026-12-21, US Pacific) |
+| The activity tables, but for the next line | 2026-12-22, 07:05 to 07:20 UTC (11:05 to 11:20 PM on 2026-12-21, US Pacific) |
+| The activity of the eleven projects under [macOS 27 on other roads](#macos-27-on-other-roads) | 2026-12-27, 03:18 to 03:20 UTC (7:18 to 7:20 PM on 2026-12-26, US Pacific) |
+| What those eleven say they do (their own pages, and in places their code) | 2026-12-26 |
 | What Anathema, Anthem, WSM, reims-vgpu, Liberator, hao, hao-runtime and x86sim say they do (their own pages) | 2026-12-21 |
 | What the other projects say they do (their own READMEs) | 2026-11-24 |
 | The state of our own open items, and Maclator's main branch | 2026-12-26 |
@@ -64,27 +66,31 @@ five pull requests still merged cleanly, and Maclator's main branch had no commi
 `2d2f5b3e`. The repository's earlier merged pull requests were merged between 6 hours and
 19 days after they were opened.
 
-The translator changes this project runs, up to patch AL and including ones not offered upstream
+The translator changes this project runs, up to patch AN and including ones not offered upstream
 yet, are on one public branch of its fork: [willmcginnis/maclator, branch
 `queue/boot-tested-2026-11-24`](https://github.com/willmcginnis/maclator/tree/queue/boot-tested-2026-11-24)
-(247 commits on Maclator's current main, with internal comments removed). Among them are one
+(271 commits on Maclator's current main, with internal comments removed). Among them are one
 root-owned store of slid shared-cache data for every user (R2); the fixes for app-sandboxed
 programs (AA) and for WindowManager (AB); starting a translated program's arm64-only children as
-themselves (AC); building each program image's saved translation once (AD) and mapping it from its
-file (AF); passing the kernel's code-signing values and environment on to translated programs (AE,
-AI); dropping a program's old translations when its code changes (AJ); and giving memory back
-that a program sends away (AL). Two later patches, AM and AN, are local. AM matters to anyone who
-uses the branch: without it one instruction, the 16-byte form of `RBIT`, gives a wrong result with
-no error. Maclator's main has the same fault, and pull request
+themselves (AC); building each program image's saved translation once (AD) and mapping it from
+its file (AF); passing the kernel's code-signing values and environment on to translated
+programs (AE, AI); dropping a program's old translations when its code changes (AJ); giving
+memory back that a program sends away (AL); and results that were wrong without any error, with
+26 instructions of an M1 that were missing (AM, AN). One of those faults, in the 16-byte form of
+the instruction `RBIT`, stands in Maclator's main too, and pull request
 [#24](https://github.com/linuxkid473/maclator/pull/24), by another contributor and open at the
-latest read, mends it. Apart from the pull requests above, none of this is offered upstream yet.
+latest read, mends it; the branch has that commit. Six later patches, AO to AT, are local and
+have not been booted. Apart from the pull requests above, none of this is offered upstream yet.
 What was booted, where and when:
 [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
 
 ## Others working on something close
 
 What each project says it does is from its own pages: by its own account, not measured here.
-This project has run three of them, Liberator, hao-runtime and Anathema (below).
+Three of them have been tried here, Liberator, hao-runtime and Anathema (below); a trial of VMIA
+is not finished. They take different roads: recompiling Apple's arm64 programs ahead of time, as
+this project and Anathema do; translating them while they run; imitating a whole Apple silicon
+machine; or running Apple's arm64 system on a computer that has an ARM processor already.
 
 | Project | What it says it does | Commits 30 / 90 / 365 d | Committers, last year | Releases (latest) | Response sample | Licence | Source |
 |---|---|---|---|---|---|---|---|
@@ -111,6 +117,63 @@ This project has run three of them, Liberator, hao-runtime and Anathema (below).
 | vphone-cli | tooling for Apple virtual devices | 531 / 2,072 / 2,491 (created 2026-02-26) | 90 | 94 (3.2.0, 2026-12-21) | not sampled | MIT | [github.com/Lakr233/vphone-cli](https://github.com/Lakr233/vphone-cli) |
 | darwin-vm | Darwin virtual machine research | 0 / 4 / 14 (created 2026-08-27) | 1 | 0 | not sampled | MIT | [github.com/jprx/darwin-vm](https://github.com/jprx/darwin-vm) |
 
+### macOS 27 on other roads
+
+Eleven projects that run a recent macOS where Apple does not. Nearly all are weeks old, so the
+numbers say how they began and not how they will last. The response sample is over 2 to 120
+days.
+
+| Project | What it says it does | Commits 30 / 90 / 365 d | Committers, last year | Releases (latest) | Response sample | Licence | Source |
+|---|---|---|---|---|---|---|---|
+| VMIA | runs whole systems as ordinary programs on Linux, with no virtual machine, answering the system's kernel calls itself; Linux programs first. Its notes say that Apple's arm64 macOS 26 reaches Finder and the Dock on x86-64 Linux, without Apple's x86-64 libraries | 4,172 / 4,172 / 4,172 (created 2026-12-12) | 2 | 1 prerelease (nightly, 2026-12-25) | 0 of 10 | MIT | [github.com/beordle/vmia](https://github.com/beordle/vmia) |
+| Stambha | runs the unmodified Apple silicon macOS 27.2, kernel included, on Intel and AMD PCs by translating it as it runs; goes on from the code of Stela | 844 / 9,620 / 9,620 (created 2026-11-22; its history begins earlier) | 38 | 12 (v0.6.7, 2026-12-24) | 0 of 10 | GPL-2.0 | [github.com/garvitsurana271/stambha](https://github.com/garvitsurana271/stambha) |
+| Blade Native 27 | macOS 27.2.1 and 27.3.1 on two exact laptops, a Surface Laptop Studio and a Razer Blade 15: a kernel built from the same Apple source as this project's, started by a loader of its own, with no OpenCore and no virtual machine | 89 / 89 / 89 (created 2026-12-20) | 1 | 1 prerelease (2026-12-23) | none in the window | its own terms, parts MIT | [github.com/Dippy1234/blade-native27](https://github.com/Dippy1234/blade-native27) |
+| xnulinux | macOS's kernel, built from Apple's source, as a module inside arm64 Linux; macOS 27.2.1 to the desktop, with or without a graphics chip. Others are porting it to x86-64 | 107 / 412 / 412 (created 2026-11-20) | 15 | 7 (v2026.12.8, 2026-12-26) | 0 of 10 | several, by part | [github.com/AFK-surf/xnulinux](https://github.com/AFK-surf/xnulinux) |
+| agent-sim | iOS simulators for software agents on x86-64 Linux, built on x86sim (below), and a macOS 26 virtual machine without a graphics chip for the same use | 152 / 276 / 276 (created 2026-11-21) | 6 | 7 (v0.4.1, 2026-12-25) | 0 of 10 | Apache-2.0 | [github.com/Developing-Gamer/agent-sim](https://github.com/Developing-Gamer/agent-sim) |
+| darwin-pi5 | macOS 27.2.1 on a Raspberry Pi 5, on a kernel built from the same Apple source as this project's, with 230 patches in the open and Apple's sandbox and signature checks on | 34 / 34 / 34 (created 2026-12-19) | 2 | 0 | none in the window | MIT; kernel patches under Apple's source licence | [github.com/elkir0/darwin-pi5](https://github.com/elkir0/darwin-pi5) |
+| Pectin | macOS 27.2.1 directly on a Raspberry Pi 5, on Apple's own arm64 kernel adapted for its processor, with the Pi's graphics chip drawing | 309 / 309 / 309 (created 2026-12-16) | 8 | 0 | 9 of 10, median 3.3 h | MIT | [github.com/Cosmo/pectin](https://github.com/Cosmo/pectin) |
+| Project Malum | macOS 27.2.1 directly on a Raspberry Pi 5, on Apple's own arm64 kernel adapted for its processor, with a Metal driver for its graphics chip; sister project of Pectin | 852 / 853 / 853 (created 2026-11-16) | 8 | 6 (v0.3.3, a prerelease, 2026-12-25) | 9 of 10, median 1.4 h | MIT | [github.com/Cam396/ProjectMalum](https://github.com/Cam396/ProjectMalum) |
+| macos-on-ampere | macOS 27 on a 128-core Ampere ARM machine, built on Project Malum; the processor draws the desktop, or an AMD card does | 873 / 873 / 873 (created 2026-12-16) | 3 | 0 | 1 of 10, 3.6 h | GPL-3.0, its Malum part MIT | [github.com/geerlingguy/macos-on-ampere](https://github.com/geerlingguy/macos-on-ampere) |
+| Snapdragon-Hackintosh | macOS 27.3 directly on a Snapdragon X Elite laptop, on a kernel built from the same Apple source as this project's | 121 / 121 / 121 (created 2026-12-12) | 8 | 0 | 1 of 10, 48 h | MIT; kernel patches under Apple's source licence | [github.com/sqlsec/Snapdragon-Hackintosh](https://github.com/sqlsec/Snapdragon-Hackintosh) |
+| iDroid | Apple's arm64 systems, iOS first and macOS as an experiment, inside an ordinary Android app, with a small program in the place of Apple's kernel | 1,885 / 1,885 / 1,885 (created 2026-12-09) | 178 | 13 (beta, a prerelease, 2026-12-14) | 9 of 10, median 3.9 h | GPL-3.0 | [github.com/tiann/iDroid](https://github.com/tiann/iDroid) |
+
+What this project has learned from them, by reading, with thanks. Nothing of theirs is in use
+here unless it says so:
+
+- **A desktop on a PC without Apple's x86-64 libraries can be done.** VMIA and Stambha each say
+  so, in two very different ways. This project still leans on those libraries, and means to stop
+  ([docs/roadmap.md](docs/roadmap.md)).
+- **What Apple's arm64 window server asks of a display.** VMIA, xnulinux, Project Malum and
+  Pectin have each written answers that work for them. They are the worked examples to read
+  before this project tries that window server.
+- **A start without Apple's `boot.efi`.** Blade Native 27 starts a kernel from the same source
+  with a loader of its own. Here macOS 26's is still borrowed.
+- **Memory addresses a real x86 processor refuses.** Apple's x86-64 libraries of macOS 27 are
+  made for Rosetta. Anathema, hao and Blade Native 27 let their kernels carry such an access
+  out, and Maps is a program that needed it ([docs/gaps.md](docs/gaps.md), G-87).
+- **A network rule that would hit every program.** xnulinux and Snapdragon-Hackintosh met it on
+  macOS 27.2 and 27.3 and mended it. On 27.0.1 it was not seen here; a change for later versions
+  is written ([docs/gaps.md](docs/gaps.md), G-86).
+- **A test of Apple's protections.** darwin-pi5 has one with 59 checks that compares two Macs
+  line by line, which would be worth running here.
+- **A key store that keeps Apple's own driver.** Pectin runs it with two small changes, and
+  supplies the encryption service and the small store it needs beneath it.
+- **A running macOS can be saved and started again from the file.** agent-sim does it with macOS
+  26; here it has been tried with Linux guests only.
+- **What macOS programs ask of a kernel**, seen from the side of one written anew: iDroid.
+
+### What macOS 27 asks of Apple's published kernel source
+
+The newest kernel source Apple has published is macOS 26.5's (`xnu-12377.121.6`). This project,
+darwin-pi5, Blade Native 27 and Snapdragon-Hackintosh all build from it, so what macOS 27 needs
+beyond it is worth keeping in one place:
+
+| macOS 27 asks for | State in this project's kernel | How it was checked |
+|---|---|---|
+| eight new system calls: `pipe2` (148), `dup3` (149), `fchflagsat` (214), `getumask` (215), `aio_readv` (246), `aio_writev` (247), `fsctlat` (249), `guarded_ftruncate_np` (352) | all eight | a test program of 19 checks, on these calls and one content-protection setting, gives the same answers on Apple's own 27.0.1 kernels, arm64 and x86-64, and on this one, on an earlier version of it; a build without them answers that there is no such call ([docs/components.md](docs/components.md#kernel)) |
+| the names, numbers and argument counts of the whole system-call table | equal to Apple's 27.0.1 x86-64 kernel, 558 of 558 rows | compared by a tool |
+| from 27.2 on: network rules that name a program only by the name in its signature | as in Apple's 27.0.1 kernel, which does not look at the name either; a change after Apple's 27.2 kernel is written, not booted | read in Apple's kernels; that 27.2 writes such rules is the other projects' word ([docs/gaps.md](docs/gaps.md), G-86) |
+
 ### Anathema, the closest to this project
 
 What follows is what its own pages say. This project has tried it once ([below](#tried-in-this-projects-lab)).
@@ -126,18 +189,19 @@ What follows is what its own pages say. This project has tried it once ([below](
   the Dock about a minute after the password (1 boot); at a first login it took about 14 to 15
   minutes from the guest's start to the Dock, with the test's own wait at the login window, in
   two boots on a nearly idle host. The two projects timed different things on different hosts.
-- **What it does the same way.** It uses Apple's x86-64 frameworks and library cache where
-  macOS 27 still ships them, and recompiles arm64e programs to x86-64: about 1,000 of them.
-  Here most arm64e programs are translated while they run, and about 30 are recompiled.
+- **What it does the same way.** It uses Apple's x86-64 frameworks and library cache where macOS
+  27 still ships them, and recompiles arm64e programs to x86-64: about 1,000 of them. Here most
+  arm64e programs are still translated while they run; 30 are recompiled in the default test
+  base, and 27 more have passed a boot.
 - **What it does differently.** It starts Apple's own 27.3 kernel with its own loader; this
   project uses OpenCore and a kernel it builds from Apple's macOS 26.5 source. It has replaced
   or dropped the extensions this project borrows from macOS 26 (a changed build of its platform
-  extension is being tried here in their place, with 48 of 50 checks passed in the latest boot;
-  [docs/components.md](docs/components.md#kexts)), and says its guest needs no macOS 26 file.
-  Its README says signature, entitlement and sandbox checks remain relaxed and asks for
-  disposable accounts and passwords only. Here Apple's 27 Sandbox extension, recompiled,
-  enforces, and Apple's `amfid` runs, though its checks are only partly tested and the lab
-  guests trust the lab's own signing key.
+  extension is being tried here in their place; a login, a restart and a second login have
+  worked with it, 1 start; [docs/components.md](docs/components.md#kexts)), and says its guest
+  needs no macOS 26 file. Its README says signature, entitlement and sandbox checks remain
+  relaxed and asks for disposable accounts and passwords only. Here Apple's 27 Sandbox
+  extension, recompiled, enforces, and Apple's `amfid` runs, though its checks are only partly
+  tested and the lab guests trust the lab's own signing key.
 - **Where the two have met.** Both found that macOS 27 waits for ever on QEMU's modern virtio
   devices, because of the order in which QEMU lists a device's PCI capabilities. Anathema
   documents a change to QEMU for it; the one-byte change this project tested in its guest (1
@@ -194,11 +258,12 @@ history.
 |---|---|
 | 2026-11-24 | 2027-02-16 |
 
-Not yet done as a review of its own. What was read for it: QEMU's activity, in the table
-above. The other projects above that run macOS 27 in a virtual machine on x86 use QEMU too:
+Not yet done as a review of its own. What was read for it: QEMU's activity, in the table above.
+Of the other projects above, those that run macOS 27 in a virtual machine on x86 use QEMU too:
 Anathema and Anthem with KVM and an x86-64 kernel, WSM on Windows, and GoldenGate-VM and
-hackmate-goldengate by emulating an Apple-silicon machine with the arm64 kernel. No
-hypervisor other than QEMU was evaluated. QEMU stays the base.
+hackmate-goldengate by emulating an Apple-silicon machine with the arm64 kernel. Stambha brings
+a machine and a translator of its own, and VMIA uses no virtual machine. No hypervisor other
+than QEMU was evaluated. QEMU stays the base.
 
 ## How this page is kept
 

@@ -11,6 +11,47 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.11.0] &mdash; 2026-12-27
+
+A login, a restart and a second login worked with none of the nine macOS 26 kernel extensions, with
+one open-source driver in their place (1 start). 27 more recompiled programs passed a login boot.
+It is now shown that Apple's push daemon holds up other programs, and the login that hung. The
+kernel collection is built without macOS 26's `kmutil`. The pages say more plainly what this
+project is, a recompilation project, and how much is recompiled so far. Seven more login boots are
+counted.
+
+### Added
+
+- `README.md` and `docs/approach.md`: what kind of project this is, and what it is not.
+- `docs/progress.md`: how the programs of one login run, by number.
+- `UPSTREAMS.md`: eleven more projects, what was learned from them, and a table of what macOS 27
+  asks of Apple's published kernel source.
+- `docs/components.md`: the eight system calls macOS 27 adds, compared with Apple's two kernels.
+- `docs/boot-programs.md`: a row for the 27 programs.
+- `docs/translator-patches.md`: patches AO to AT, built and tested, not booted; and the edit to
+  Launch Services.
+- `docs/gaps.md`: G-80 to G-87.
+
+### Changed
+
+- The step table and every page that quotes it: typed logins 76, sessions 74, User Account Updater
+  36, the four session programs 35, the Dock drawn in 66 of 69, later logins 10 of 12, menu bar and
+  wallpaper 31, WindowManager up 29, a Finder window 57, TextEdit 48, a document by a double click
+  6, `sandboxd` with 27's `amfid` up in 24, `logd` and `logd_helper` 8.
+- B9 is closed: the collection builder is replaced, by another route than 27's own tools.
+- B29: from inferred to shown. The guest is to present Apple's own virtual Mac.
+- The public translator branch holds AM and AN now, and with them the mend for `RBIT`.
+- The roadmap: the finished system is to need nothing Apple made for Intel.
+
+### Fixed
+
+- `README.md` still said that Finder cannot open a saved file. It opens documents since 4.10.0.
+- `boot.efi` was listed as edited on disk. The boot loader before it changes it in memory at each
+  start.
+- B29 named the wrong asker for the login that hung: the user's own copy of `mdmclient` waits for
+  the push daemon itself.
+- B22 gave one cause for Preview's white window. There are at least two.
+
 ## [4.10.0] &mdash; 2026-12-26
 
 A double click in Finder opens a document, and the login boots start from a disk that has been

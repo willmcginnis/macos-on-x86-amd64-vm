@@ -228,8 +228,8 @@ def block_progress_status(depth: int) -> list[str]:
         page("docs/translator-patches.md", depth))
     add("Self-built kernel versions", translator["kernel_versions"],
         page("docs/translator-patches.md", depth, "self-built-kernel-versions"))
-    add("On-disk edits to Apple files", translator["apple_file_edits"],
-        page("docs/translator-patches.md", depth, "on-disk-edits-to-apple-files"))
+    add("Edits to Apple's files", translator["apple_file_edits"],
+        page("docs/translator-patches.md", depth, "apple-file-edits"))
     add("Open walls", gaps["blockers"], page("docs/gaps.md", depth))
 
     out = [
@@ -369,7 +369,7 @@ def block_data_index(depth: int) -> list[str]:
          ("launchd job labels on the furthest root whose program paths are on 27.0.1's system "
          "volume or its Data-volume template")),
         ("kexts.json", "kexts", "kexts", "Every kernel-collection entry"),
-        ("translator.json", "translator", None, "Translator patches, kernel versions, on-disk edits"),
+        ("translator.json", "translator", None, "Translator patches, kernel versions, edits to Apple's files"),
         ("gaps.json", "gaps", None, "Open walls and the accepted-risk records"),
     ]
     rows: list[list[object]] = []
@@ -538,7 +538,7 @@ def block_translator_tables(depth: int) -> list[str]:
                       for v in translator["kernel_versions"]]))
     out.append("")
 
-    out.append('<h2 id="on-disk-edits-to-apple-files">On-disk edits to Apple files</h2>')
+    out.append('<h2 id="apple-file-edits">The edits, one by one</h2>')
     out.append("")
     out.extend(table(["Edit", "Why", "Applied", "State", "Evidence", "n", "Notes"],
                      [[e["edit"], e["why"], e["applied"], e["state"], e["evidence"],
@@ -607,8 +607,7 @@ def block_milestones_table(depth: int) -> list[str]:
 def block_readme_milestones(depth: int) -> list[str]:
     """The README's milestone block: how many milestones are met of how many set,
     the most recently met (id and title), and those not met yet (id and title). Their
-    dates are in docs/milestones.md, not here. The README changes exactly when one of those shown fields changes.
-    A milestone's `readme_title`, where there is one, is what the README shows until the next major milestone."""
+    dates are in docs/milestones.md, not here. The README changes exactly when one of those shown fields changes."""
     milestones = load("milestones")["milestones"]
     met = [m for m in milestones if m["state"] == "done"]
     open_ = [m for m in milestones if m["state"] not in ("done", "superseded")]
@@ -621,7 +620,7 @@ def block_readme_milestones(depth: int) -> list[str]:
         lead = ("The most recently met, all first met on the same day:" if len(latest_met) > 1
                 else "The most recently met:")
         out.extend(["", lead, ""])
-        out.extend(f"- **{m['id']}**: {m.get('readme_title', m['title'])}" for m in met if m["date"] == latest)
+        out.extend(f"- **{m['id']}**: {m['title']}" for m in met if m["date"] == latest)
     if open_:
         out.extend(["", "Not met yet:", ""])
         out.extend(f"- **{m['id']}**: {m['title']}" for m in open_)
