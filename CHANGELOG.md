@@ -11,6 +11,17 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [4.12.0] &mdash; 2026-12-28
+
+Two more differences between Apple's published kernel source and macOS 27, both found by
+darwin-pi5, and what was read about them in Apple's kernels.
+
+### Added
+
+- `UPSTREAMS.md`: three rows in the table of what macOS 27 asks of Apple's published kernel source:
+  the privilege of `work_interval_ctl`, three more of its operations, and the close-on-fork mark in
+  `fcntl`.
+
 ## [4.11.0] &mdash; 2026-12-27
 
 A login, a restart and a second login worked with none of the nine macOS 26 kernel extensions, with
