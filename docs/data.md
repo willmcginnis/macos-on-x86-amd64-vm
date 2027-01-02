@@ -13,12 +13,12 @@ library.
 |---|---|---|
 | `data/status.json` | 6 | Headline claims and what is not shown yet |
 | `data/milestones.json` | 28 | Milestones, in the order they were set |
-| `data/components.json` | 41 | The feature matrix, by layer |
-| `data/boot-programs.json` | 37 | Boot-path programs; a few rows group several |
+| `data/components.json` | 42 | The feature matrix, by layer |
+| `data/boot-programs.json` | 38 | Boot-path programs; a few rows group several |
 | `data/launchd-labels.json` | 421 | launchd job labels on the furthest root whose program paths are on 27.0.1's system volume or its Data-volume template |
 | `data/kexts.json` | 196 | Every kernel-collection entry |
-| `data/translator.json` | 63 | Translator patches, kernel versions, edits to Apple's files |
-| `data/gaps.json` | 116 | Open walls and the accepted-risk records |
+| `data/translator.json` | 67 | Translator patches, kernel versions, edits to Apple's files |
+| `data/gaps.json` | 117 | Open walls and the accepted-risk records |
 
 <sub>Generated from `data/status.json`, `data/milestones.json`, `data/components.json`, `data/boot-programs.json`, `data/launchd-labels.json`, `data/kexts.json`, `data/translator.json`, `data/gaps.json` by `scripts/render.py`. Data and generated tables: [CC0-1.0](../LICENSE-CC0) (public domain).</sub>
 <!-- generated:data-index:end -->

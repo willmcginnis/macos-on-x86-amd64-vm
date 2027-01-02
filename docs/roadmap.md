@@ -53,22 +53,25 @@ The definition does not ask for everything a reader may expect from the words:
   fault. In two the note was saved, and the test then asked Finder to open it, which failed
   ([gaps.md](gaps.md), B28); after that the step was changed to TextEdit's own File > Open. In
   both successful boots a double click in Finder still found no program to open the file. That
-  is mended since, and a double click opened a text file in 6 later boots.
+  is mended since, and a double click opened a text file in 21 later boots.
 - Drawing is slow and has visible faults ([gaps.md](gaps.md), B22).
 - The kernel is the project's own build, some parts came from macOS 26 in those two boots, and
   many programs run translated or recompiled. Replacing those is stage 2.
 - Nothing is said about hours of use, or other apps. A later login on the same disk reached the
-  desktop in 10 of 12 boots ([gaps.md](gaps.md), B29).
+  desktop in 68 of 70 boots ([gaps.md](gaps.md), B29).
+- macOS's own protection of system files is open in the default test base. A guest started
+  another way refused root in the protected folder that was tried, but one of two tries ended in
+  a stopped kernel ([gaps.md](gaps.md), G-88).
 
 Each part of the definition (measured, `n` as given; the counts are those of the progress
 page's [step table](progress.md#where-it-stands)):
 
 | Part of the definition | State |
 |---|---|
-| From a cold boot of the default test base | **Met**, with no file placed for the boot (9 login boots from test base 3, the two above among them, and 1 from test base 4; the other boots from test base 4 had something put in for a test) |
-| A user logs in | **Met**: a typed login authorized in 76 boots, and the session started in 74. The account is made by the test, and Setup Assistant is skipped |
-| The menu bar, the Dock and Finder drawn | **Met**: all three on screen together in 37 boots, the two above among them |
-| Open and use an app | **Met** in the two boots above: a note typed, saved, closed and opened again in TextEdit. It is one app and one small task. In 48 boots TextEdit took typed text |
+| From a cold boot of the default test base | **Met**, with no file placed for the boot (9 login boots from test base 3, the two above among them, and 1 from test base 4; most other boots had something put in for a test). Test base 7, the default now, started so in its first start too, but for the test's own files |
+| A user logs in | **Met**: a typed login authorized in 134 boots, and the session started in 132. The account is made by the test, and Setup Assistant is skipped |
+| The menu bar, the Dock and Finder drawn | **Met**: all three on screen together in 37 boots up to test base 4, the two above among them |
+| Open and use an app | **Met** in the two boots above: a note typed, saved, closed and opened again in TextEdit. It is one app and one small task. In 48 boots up to test base 4 TextEdit took typed text |
 | On more than one boot | **Met**: the whole sequence in 2 of the 2 boots that tried it in this form |
 | Drawn without a GPU | **Met**: there was no Metal device in the guest |
 
@@ -139,10 +142,11 @@ The planned answer, in order:
    moved aside, every program translated;
 3. a boot that translates even the programs that still ship an x86-64 build.
 
-Two trials point the way. Apple's window server for Apple silicon drew a whole desktop in place
-of Apple's x86-64 drawing code (1 boot), and 48 of 50 of macOS's background
-programs passed a trial of their Apple silicon halves at the login window (1 start;
-[progress.md](progress.md#the-newest-results)). Neither is in a test base.
+Two steps point the way. The default test base selects the Apple
+silicon half for 48 of macOS's background programs that ship for both processors; in its first
+login 26 of them started. And in a trial Apple's window server
+for Apple silicon drew two whole logins in place of Apple's x86-64 drawing code (1 start); that
+is in no test base ([progress.md](progress.md#the-newest-results)).
 
 Recompiling goes on beside it, since it is what the project is for ([approach.md](approach.md)).
 A recompiled program calls Apple's x86-64 libraries as built today, so it does not shorten this
@@ -161,7 +165,7 @@ would do (none has been met so far).
 | Practice | State |
 |---|---|
 | Every lifted program stays runnable under the translator, checked by a boot with only translated programs, in which each program has to do its job, not only start | **Not in place.** The default test base keeps Apple's originals of `launchd` and `xpcproxy` beside the lifted ones. No translated-only test boot has run. In a side test of one login boot, the Apple originals of three lifted programs (`launchctl`, `cc_fips_test`, `dirs_cleaner`) ran under the translator with the same results as the lifted builds (1 boot) |
-| At each new macOS release or beta, before it is adopted, read what it still ships for x86: the programs' x86-64 builds, the x86-64 library cache and its count, `dyld`'s x86-64 build, whether every library the lifted programs import is still there (an unchanged count can hide a missing one), the Kernel Debug Kit's x86 kernels and kexts, and the x86 xnu source | **Run on 27.3 (26C62), which is not adopted.** It still ships what this project leans on: an x86-64 library cache of 3,964 libraries (12 of the private ones in 27.0.1 are gone), `dyld`'s x86-64 build, 605 of 916 `launchd` job files with an x86-64 program, the same libraries for the 16 lifted programs as 27.0.1 (one of them, for one program, is missing in both; single functions were not checked), and the Kernel Debug Kit's x86 kernel and 333 x86 extensions. The kit no longer has `AppleRTC`'s x86-64 build, so that one has to come from 27.0.1's. Apple has published no xnu source for 27 yet. Of the on-disk edits, the finders for the two display edits still work; the one for the Swift edit refuses, as Apple has moved that library into another file |
+| At each new macOS release or beta, before it is adopted, read what it still ships for x86: the programs' x86-64 builds, the x86-64 library cache and its count, `dyld`'s x86-64 build, whether every library the lifted programs import is still there (an unchanged count can hide a missing one), the Kernel Debug Kit's x86 kernels and kexts, and the x86 xnu source | **Run on 27.3 (26C62), which is not adopted; first steps toward 27.3.1 are on [progress.md](progress.md#the-newest-results).** It still ships what this project leans on: an x86-64 library cache of 3,964 libraries (12 of the private ones in 27.0.1 are gone), `dyld`'s x86-64 build, 605 of 916 `launchd` job files with an x86-64 program, the same libraries for the 16 lifted programs as 27.0.1 (one of them, for one program, is missing in both; single functions were not checked), and the Kernel Debug Kit's x86 kernel and 333 x86 extensions. The kit no longer has `AppleRTC`'s x86-64 build, so that one has to come from 27.0.1's. Apple has published no xnu source for 27 yet. Of the on-disk edits, the finders for the two display edits still work; the one for the Swift edit refuses, as Apple has moved that library into another file |
 | A translator with no x86-64 user space (stage 2, step 1) | **Not started.** It is decided that it will be built |
 
 ## What would change this plan
@@ -173,7 +177,7 @@ would do (none has been met so far).
 - **Apple's post-27 subset keeps the whole cache**: that work becomes less urgent. The finished
   system is to do without it all the same.
 - **The upstreams.** The translator's changes through AN are kept on a public branch of the
-  project's own fork; AO to AT are local. Each change that fits upstream is still offered there.
+  project's own fork; AO to AW are local. Each change that fits upstream is still offered there.
   How much lives upstream follows how upstream review goes. QEMU stays the base unless the
   quarterly base check in [UPSTREAMS.md](../UPSTREAMS.md#base-check) says otherwise.
 - **The owner's decisions**: the order itself, and what counts as good enough on the way.

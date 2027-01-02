@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="534" viewBox="0 0 880 534" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="562" viewBox="0 0 880 562" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>The feature matrix, part by part</title>
-<desc>Feature matrix. Host, firmware and boot loader: Hypervisor (done); Firmware (done); Boot loader (in progress); APFS driver for the boot loader (done); boot.efi (in progress) | Kernel: Apple&#x27;s 27.0.1 x86_64 kernel (done); Self-built kernel (done); The eight system calls macOS 27 adds (done); Kernel soak (done); DEVELOPMENT build of the self-built kernel (in progress); Running arm64e programs as themselves (done) | Kernel extensions: Kernel collection contents (in progress); Kernel collection builder (done); Sandbox kext (done); Platform and clock kexts, formerly macOS 26&#x27;s (in progress); Real-time clock kext (in progress) | Boot-path userland: dyld and the shared cache (done); Boot volume (done); pid 1 (launchd) and xpcproxy (done); Boot tasks (done); Daemons (in progress); Unified logging (in progress); Code-signing daemon (amfid) (in progress); sandboxd (in progress); Kernel extension management (in progress) | Network and remote access: Network interface (done); DHCP (done); ssh (in progress) | Graphics and desktop: WindowServer, hybrid image (in progress); WindowServer, 27-only root (in progress); Metal device (in progress); WindowServer for Apple silicon (in progress); Desktop (loginwindow, Dock, Finder, SystemUIServer) (in progress); Sound (in progress) | Translation tooling: Lifter (arm64/arm64e function to C) (done); User-space differential test (done); Link tools (done); Kext adapter generator (done); Kernel-side differential test (in progress); Third-party user-space translator (in progress); Mutation tests of the tools&#x27; self-tests (done)</desc>
-<rect x="0.0" y="0.0" width="880.0" height="534.0" rx="0" fill="#0d1117"/>
+<desc>Feature matrix. Host, firmware and boot loader: Hypervisor (done); Firmware (done); Boot loader (in progress); APFS driver for the boot loader (done); boot.efi (in progress) | Kernel: Apple&#x27;s 27.0.1 x86_64 kernel (done); Self-built kernel (done); The eight system calls macOS 27 adds (done); Kernel soak (done); DEVELOPMENT build of the self-built kernel (in progress); Running arm64e programs as themselves (done); Choosing the Apple silicon half of a program that has both (in progress) | Kernel extensions: Kernel collection contents (in progress); Kernel collection builder (done); Sandbox kext (done); Platform and clock kexts, formerly macOS 26&#x27;s (in progress); Real-time clock kext (in progress) | Boot-path userland: dyld and the shared cache (done); Boot volume (done); pid 1 (launchd) and xpcproxy (done); Boot tasks (done); Daemons (in progress); Unified logging (in progress); Code-signing daemon (amfid) (in progress); sandboxd (in progress); Kernel extension management (in progress) | Network and remote access: Network interface (done); DHCP (done); ssh (in progress) | Graphics and desktop: WindowServer, hybrid image (in progress); WindowServer, 27-only root (in progress); Metal device (in progress); WindowServer for Apple silicon (in progress); Desktop (loginwindow, Dock, Finder, SystemUIServer) (in progress); Sound (in progress) | Translation tooling: Lifter (arm64/arm64e function to C) (done); User-space differential test (done); Link tools (done); Kext adapter generator (done); Kernel-side differential test (in progress); Third-party user-space translator (in progress); Mutation tests of the tools&#x27; self-tests (done)</desc>
+<rect x="0.0" y="0.0" width="880.0" height="562.0" rx="0" fill="#0d1117"/>
 <text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="start">The feature matrix, part by part</text>
 <text x="16.0" y="46.0" fill="#9198a1" font-size="12" font-weight="normal" text-anchor="start">One tile per row of docs/components.md, a column per area.</text>
 <circle cx="21.0" cy="68.0" r="4.5" fill="#0aac23"/>
@@ -36,7 +36,7 @@
 <circle cx="121.3" cy="292.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M121.3,287.5 A4.5,4.5 0 0 1 121.3,296.5 Z" fill="#338ced"/>
 <text x="26.0" y="299.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">boot.efi</text>
 <text x="138.3" y="96.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">Kernel</text>
-<text x="138.3" y="124.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">5 of 6 done</text>
+<text x="138.3" y="124.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">5 of 7 done</text>
 <rect x="138.3" y="134.0" width="114.3" height="54.0" rx="4" fill="#0aac23" fill-opacity="0.14"/>
 <rect x="138.3" y="134.0" width="4.0" height="54.0" rx="2" fill="#0aac23"/>
 <circle cx="243.6" cy="144.0" r="4.5" fill="#0aac23"/>
@@ -72,6 +72,14 @@
 <text x="148.3" y="427.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">arm64e</text>
 <text x="148.3" y="441.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">programs as</text>
 <text x="148.3" y="455.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">themselves</text>
+<rect x="138.3" y="468.0" width="114.3" height="82.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
+<rect x="138.3" y="468.0" width="4.0" height="82.0" rx="2" fill="#338ced"/>
+<circle cx="243.6" cy="478.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M243.6,473.5 A4.5,4.5 0 0 1 243.6,482.5 Z" fill="#338ced"/>
+<text x="148.3" y="485.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Choosing the</text>
+<text x="148.3" y="499.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Apple silicon</text>
+<text x="148.3" y="513.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">half of a</text>
+<text x="148.3" y="527.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">program that</text>
+<text x="148.3" y="541.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">has both</text>
 <text x="260.6" y="96.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">Kernel</text>
 <text x="260.6" y="110.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">extensions</text>
 <text x="260.6" y="124.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">2 of 5 done</text>

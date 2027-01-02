@@ -11,6 +11,37 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [5.1.0] &mdash; 2027-01-02
+
+New on record: macOS's own protection of system files is open in the test guests. Test base 7 is
+the default. It selects the Apple silicon build for 48 background programs; in its first login 26
+started, and all 19 seen running used that build. Apple's window server for Apple silicon drew
+everything through two logins. The login boots are counted anew.
+
+### Added
+
+- `docs/gaps.md`: G-88, System Integrity Protection is open although macOS reports it as on. A
+  guest started another way refused root in the protected folder that was tried, but in one of
+  two tries its kernel stopped, in the recompiled Sandbox extension. It is among the limits on
+  `README.md` and `docs/progress.md` too.
+- `docs/reading-guide.md`: test base 7, and the login boots from test bases 5 to 7.
+- `docs/components.md`: the kernel's choice of a program's Apple silicon half.
+- `docs/boot-programs.md`: TextEdit translated and recompiled, compared.
+- `docs/translator-patches.md`: patches AU to AW, and kernel version 1.7.0.
+- `docs/progress.md`: the first steps toward macOS 27.3.1.
+- `UPSTREAMS.md`: xpatch, with two merged pull requests; darwin-pi5's six kernel tests.
+
+### Changed
+
+- The step table. Eight rows count all scored login boots through the first start of test base
+  7: the login window and the typed login 134, sessions 132, the Dock drawn in 124 of 127, later
+  logins 68 of 70, the Apple menu 3 and 32 more, a Finder window 77, a document by a double
+  click 21. The other rows stop at test base 4.
+- The rows for the window server and the Metal device: a second start, with what is drawn wrong.
+- The wrong guess about a queue's owner: this project's kernel behaves as Apple's does and loses a
+  request by it. darwin-pi5 found it first, and its test shows it here (2 starts).
+- Patches AO to AT, the boot loader, the platform kexts and kernel 1.6.3: more starts.
+
 ## [5.0.0] &mdash; 2027-01-01
 
 Apple's own window server for Apple silicon drew a whole desktop after a login, on a Metal device

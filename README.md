@@ -69,19 +69,25 @@ Limits of the first stage, to read beside it:
   loader and nine kernel extensions came from macOS 26; the disk image in use now does without
   them. Nobody should read this as a route to running
   macOS 27 on their own PC.
+- **The guests are less protected than a Mac.** macOS's own protection of system files, System
+  Integrity Protection, is open in them, although macOS reports it as on. A program running as
+  root can change files that a real Mac would not let it touch. A guest started another way
+  refused it in both of two tries, but in one of them the kernel stopped after a restart, in the
+  recompiled Sandbox extension. Until that is mended the disk image in use stays open
+  ([docs/gaps.md](docs/gaps.md), G-88).
 - **"Runs" mostly means "was running".** For most programs the measurement is that the
   process existed and did not die. Whether it actually did its job was measured for only
   a handful of them, and the tables say which.
 
-**The newest step: Apple's own window server for Apple silicon drew the whole desktop** in one
-boot, after a typed login, on the guest's own screen: wallpaper, menu bar, Dock and a Finder
-window. In the disk image in use Apple's x86-64 code does that work, which the finished system
-is to do without. The Apple silicon window server drew through a Metal layer that is not
-Apple's: [Anathema](https://github.com/summythq/anathema)'s, with changes of this project's, and
-below it Mesa's lavapipe and LLVM. The processor does the drawing. It was a trial, one start,
-and is not in the disk image in use. The test opened a Finder window and went no further in an
-app, and how fast it would be in use was not tested
-([docs/progress.md](docs/progress.md#the-newest-results)).
+**The newest step: Apple's own window server for Apple silicon draws the desktop.** After a
+first trial it was the guest's only window server in one boot, from the start to the power-off:
+a typed login, a Finder window, TextEdit, a restart and a second login. In the disk image in use
+Apple's x86-64 code does that work, which the finished system is to do without. The Apple
+silicon window server draws through a Metal layer that is not Apple's:
+[Anathema](https://github.com/summythq/anathema)'s, with changes of this project's, and below it
+Mesa's lavapipe and LLVM. The processor does the drawing. Three things were drawn wrong,
+TextEdit's page for one, which was grey. It is not in the disk image in use, and how fast it
+would be there was not tested ([docs/progress.md](docs/progress.md#the-newest-results)).
 
 <!-- generated:readme-milestones:start -->
 **22 of the 28 milestones** set so far are met.

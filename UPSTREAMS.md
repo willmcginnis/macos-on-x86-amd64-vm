@@ -18,6 +18,7 @@ was read through GitHub's comparison of the two repositories:
 | The state of our own open items, and Maclator's main branch | 2026-12-26 |
 | The fork branch's commit count | 2026-12-26 |
 | darwin-pi5's page on the queue hint, and its discussion 19 | 2027-01-01 |
+| xpatch, and our two items there | 2027-01-02 |
 
 ## How each column was read
 
@@ -61,6 +62,8 @@ table: it is published as source drops, not developed in the open.
 | Maclator | [issue #20](https://github.com/linuxkid473/maclator/issues/20): each translated launch keeps its own slid copy of the shared cache; would sharing it be welcome? | 2026-11-23 | open |
 | Maclator | [issue #21](https://github.com/linuxkid473/maclator/issues/21): store-release ordering on x86; would a small fence fix be welcome? | 2026-11-23 | open |
 | Anathema | [issue #182](https://github.com/summythq/anathema/issues/182): its modern virtio devices need a patched QEMU; a one-byte change to Apple's PCI driver did the same job on a stock one in this project's guest (1 boot) | 2026-12-15 | open |
+| xpatch | [pull request #1](https://github.com/OpenXNU/xpatch/pull/1): large half-precision values converted to unsigned fixed point | 2027-01-01 | merged 2027-01-01 |
+| xpatch | [pull request #2](https://github.com/OpenXNU/xpatch/pull/2): reading the length of a jump table that clang writes in a second way | 2027-01-02 | merged 2027-01-02 |
 
 At the latest read none of the eight open items had a review or comment from anyone else, the
 five pull requests still merged cleanly, and Maclator's main branch had no commit after
@@ -80,7 +83,7 @@ memory back that a program sends away (AL); and results that were wrong without 
 26 instructions of an M1 that were missing (AM, AN). One of those faults, in the 16-byte form of
 the instruction `RBIT`, stands in Maclator's main too, and pull request
 [#24](https://github.com/linuxkid473/maclator/pull/24), by another contributor and open at the
-latest read, mends it; the branch has that commit. Six later patches, AO to AT, are
+latest read, mends it; the branch has that commit. Nine later patches, AO to AW, are
 local; the default test base carries them. Apart from the pull requests above, none of this is offered upstream yet.
 What was booted, where and when:
 [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
@@ -146,7 +149,7 @@ here unless it says so:
   ([docs/roadmap.md](docs/roadmap.md)).
 - **What Apple's arm64 window server asks of a display.** VMIA, xnulinux, Project Malum and
   Pectin have each written answers that work for them, and they were the worked examples to read
-  before this project ran that window server itself (1 boot with a login;
+  before this project ran that window server itself (2 starts with a login;
   [docs/progress.md](docs/progress.md#the-newest-results)).
 - **A start without Apple's `boot.efi`.** Blade Native 27 starts a kernel from the same source
   with a loader of its own. Here a loader of this project's own does it now, in a virtual
@@ -157,6 +160,11 @@ here unless it says so:
 - **A network rule that would hit every program.** xnulinux and Snapdragon-Hackintosh met it on
   macOS 27.2 and 27.3 and mended it. On 27.0.1 it was not seen here; a change for later versions
   is written ([docs/gaps.md](docs/gaps.md), G-86).
+- **Six small tests of a kernel.** darwin-pi5 publishes the programs it checks its kernel with.
+  Built for x86-64 and run on this project's kernel 1.7.0, four answer as darwin-pi5 publishes
+  for a Mac. A fifth brings about the fault of a wrong guess (below) on purpose, and shows it
+  here as darwin-pi5 describes it for Apple's kernel. The sixth, on drawing intervals, differs
+  in two lines, where Apple's own x86-64 kernel, by its code, gives no number either (2 starts).
 - **A test of Apple's protections.** darwin-pi5 has one with 59 checks that compares two Macs
   line by line, which would be worth running here.
 - **A key store that keeps Apple's own driver.** Pectin runs it with two small changes, and
@@ -178,8 +186,8 @@ beyond it is worth keeping in one place:
 | `work_interval_ctl`: no privilege for an application's own drawing (`CA_CLIENT`), nor for three kinds of grouped interval with the flag `WORK_INTERVAL_FLAG_UNRESTRICTED`. The published source wants one for every kind, and AppKit ends an application at its first live scroll when it is refused. Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5) (its patch 0251) | in the kernel in use (version 1.6.3). In a boot, scrolling by wheel and by scroll bar worked in Finder, in TextEdit and in a program built for macOS 14 (1 boot) | read in Apple's 27.0.1 kernels, arm64 and x86-64; the changed function was run on Linux, with a stand-in for the part that makes the interval, and gives the 19 answers darwin-pi5 measured on a Mac with 27.0.1; in the guest 217 of 217 questions about these intervals were answered as wanted |
 | three more operations of the same call, by which a round of the work begins, changes and ends (6, 7, 8). The published source answers "not supported", and AppKit's `_run_monitor_thread` ends the application if beginning a round fails. By its code this is normally the path of applications linked against an SDK from before 2025 and not started by SwiftUI | in the kernel in use | read in Apple's 27.0.1 x86-64 kernel and in AppKit; the questions of the row above include them |
 | `fcntl`: the close-on-fork mark (`FD_CLOFORK`) in `F_GETFD` and `F_SETFD`, and `F_DUPFD_CLOFORK` (115). Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5) (its patch 0250). Beside it a command 116, advice to read ahead in up to 64 places at once | in the kernel in use | read in Apple's 27.0.1 and 27.2 kernels; 26.7.2 has neither 115 nor 116; in the guest 21 of 21 questions about these were answered as wanted |
-| a hint in the events that `dispatch_sync` waits with (bit `0x200`): a guess about which thread owns the queue, and not a wake-up. The published source does not know the bit and takes it for a wake-up, so a waiting thread goes on before its turn. [darwin-pi5](https://github.com/elkir0/darwin-pi5) has described the same cause, and its mend, [on a page of its own](https://github.com/elkir0/darwin-pi5/blob/main/docs/articles/a-pi-found-a-bug-in-macos.md) | in the kernel in use: the guess names an owner and wakes nobody, as in Apple's kernel | a test program asks eleven questions; the kernel before the mend answered differently from Apple's, and the mended one answers as Apple's (5 starts). Under load some 28,000 waits, none back too early (4 starts) |
-| beside that hint, what becomes of a guess that is wrong: with Apple's own kernel it can leave a group of threads stuck. Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5), which adds one more condition in its own kernel (its patch 0257) | as in Apple's kernel, so the same is to be expected; not tested on it yet | seen on an Apple silicon Mac with macOS 27.3.1, by a test written here from darwin-pi5's description: 14 of 81 groups of threads stopped with the guess sent, and 0 of 36 with it filtered out. One more ordinary job for each queue changed nothing within 3 seconds; a job of higher priority let each of the 14 go on. What the kernel holds at that moment was not seen. The numbers: [discussion 19](https://github.com/elkir0/darwin-pi5/discussions/19) there |
+| a hint in the events that `dispatch_sync` waits with (bit `0x200`): a guess about which thread owns the queue, and not a wake-up. The published source does not know the bit and takes it for a wake-up, so a waiting thread goes on before its turn. [darwin-pi5](https://github.com/elkir0/darwin-pi5) has described the same cause, and its mend, [on a page of its own](https://github.com/elkir0/darwin-pi5/blob/main/docs/articles/a-pi-found-a-bug-in-macos.md) | in the kernel in use: the guess names an owner and wakes nobody, as in Apple's kernel | a test program asks eleven questions; the kernel before the mend answered differently from Apple's, and the mended one answers as Apple's in every start that asked. Under load no wait came back too early |
+| beside that hint, what becomes of a guess that is wrong: with Apple's own kernel it can leave a group of threads stuck. Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5), which adds one more condition in its own kernel (its patch 0257) | the same behaviour as Apple's. darwin-pi5's own test for it, which brings it about on purpose, loses its request on kernel 1.7.0 too, in both starts that asked. The test with groups of threads, which waits for it to happen by chance, did not meet it: 0 of 18 groups on kernel 1.6.3, nine in each of two guests, with 4 virtual processors | seen on an Apple silicon Mac with macOS 27.3.1, by a test written here from darwin-pi5's description: 14 of 81 groups of threads stopped with the guess sent, and 0 of 36 with it filtered out. One more ordinary job for each queue changed nothing within 3 seconds; a job of higher priority let each of the 14 go on. What the kernel holds at that moment was not seen. The numbers for the Mac: [discussion 19](https://github.com/elkir0/darwin-pi5/discussions/19) there |
 | from 27.2 on: network rules that name a program only by the name in its signature | in the kernel in use, after Apple's 27.2 kernel: such a rule first counts for no program, and after certain refusals the names are compared. This project's kernel before it, like the published source and Apple's 27.0.1 kernel, counted it for every program. No such rule has been tried in the guest | read in Apple's kernels; that 27.2 writes such rules is the other projects' word ([docs/gaps.md](docs/gaps.md), G-86) |
 
 ### Anathema, the closest to this project
@@ -206,12 +214,15 @@ What follows is what its own pages say. This project has tried it once ([below](
   Anathema says its guest needs no macOS 26 file. Its README says signature, entitlement and sandbox checks remain
   relaxed and asks for disposable accounts and passwords only. Here Apple's 27 Sandbox
   extension, recompiled, enforces, and Apple's `amfid` runs, though its checks are only partly
-  tested and the lab guests trust the lab's own signing key.
+  tested, the lab guests trust the lab's own signing key, and macOS's own protection of system
+  files is open in the disk image in use ([docs/gaps.md](docs/gaps.md), G-88).
 - **What this project uses of it, with thanks.** Two pieces, both under its MIT licence and both
   with changes made here. Its platform extension stands in for nine macOS 26 kexts in the
   default test base ([docs/components.md](docs/components.md#kexts)). Its Metal layer is what
-  Apple's window server for Apple silicon drew a desktop on, in a trial (1 boot;
-  [docs/components.md](docs/components.md#graphics)).
+  Apple's window server for Apple silicon drew its desktops on, in trials (2 starts;
+  [docs/components.md](docs/components.md#graphics)). A third was tried: its converter recompiled
+  TextEdit, and the result worked in the guest as well as this project's own (1 boot;
+  [docs/boot-programs.md](docs/boot-programs.md)).
 - **Where the two have met.** Both found that macOS 27 waits for ever on QEMU's modern virtio
   devices, because of the order in which QEMU lists a device's PCI capabilities. Anathema
   documents a change to QEMU for it; the one-byte change this project tested in its guest (1
@@ -255,6 +266,7 @@ in the opposite direction.
 | Unicorn | a CPU emulator library; this project's lifter tests run against it | 0 / 0 / 2 (its dev branch: 0 / 19 / 50) | 2 | 29 (2.1.4, 2025-09-09) | 0 of 10 | GPL-2.0 | [github.com/unicorn-engine/unicorn](https://github.com/unicorn-engine/unicorn) |
 | touchHLE | runs old iPhone OS apps on other systems, with an ARM-to-x86 JIT | 0 / 18 / 542 | 12 | 8 (v0.3.0, 2026-10-01) | 7 of 10, median 1.1 h | MPL-2.0 | [github.com/touchHLE/touchHLE](https://github.com/touchHLE/touchHLE) |
 | x86sim | Apple's iOS, iPadOS, watchOS, tvOS and visionOS simulators on x86-64 Linux, their arm64 code translated | 2,508 / 3,260 / 3,260 (created 2026-10-28) | 31 | 60 (v0.18.0, 2026-12-19) | 1 of 10, median 8.5 h | GPL-3.0 or later | [github.com/x86sim/x86sim](https://github.com/x86sim/x86sim) |
+| xpatch | translates Apple's arm64 libraries to x86-64 ahead of time; tests from C programs were run with it here, none yet with a program of Apple's | 91 / 91 / 91 (created 2026-12-31) | 2 | 0 | not sampled | MIT | [github.com/OpenXNU/xpatch](https://github.com/OpenXNU/xpatch) |
 | ipsw | Apple firmware and Mach-O research tool | 249 / 582 / 1,521 | 25 | 1,033 (v3.1.763, 2026-12-16) | 10 of 10, median 6.3 h | MIT | [github.com/blacktop/ipsw](https://github.com/blacktop/ipsw) |
 | Asahi Linux documentation | Apple platform internals | 1 / 21 / 75 | 26 | 0 | not sampled | not read (GitHub reports none it recognises) | [github.com/AsahiLinux/docs](https://github.com/AsahiLinux/docs) |
 
