@@ -9,7 +9,7 @@ read the state and evidence words: [docs/reading-guide.md](reading-guide.md).
 <!-- generated:chart-milestones:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/milestones-dark.svg">
-  <img alt="Milestone chart: tiles show each of the 27 milestones in the order set, by its state now (21 met); a step line counts milestones by the date each was first met (21 so far). Every milestone is also in the table of docs/milestones.md." src="charts/milestones-light.svg" width="880">
+  <img alt="Milestone chart: tiles show each of the 28 milestones in the order set, by its state now (22 met); a step line counts milestones by the date each was first met (22 so far). Every milestone is also in the table of docs/milestones.md." src="charts/milestones-light.svg" width="880">
 </picture>
 <!-- generated:chart-milestones:end -->
 
@@ -35,16 +35,20 @@ What has to be known beside it:
 - In those two boots a double click in Finder found no program for the saved file. From the disk
   image used now a double click opens a document (below).
 - Drawing is slow and has visible faults ([gaps.md](gaps.md), B22).
-- The kernel is the project's own build from Apple's source, some parts come from macOS 26, and
-  many programs run translated or recompiled ([how many](#how-the-programs-run-today)).
+- The kernel is the project's own build from Apple's source, and many programs run translated or
+  recompiled ([how many](#how-the-programs-run-today)). In those two boots some parts came from
+  macOS 26; most of them are replaced in the disk image used now (below).
 - It is one app, one note of two lines, and two boots. A restart with the note still there and
   hours of ordinary use have not been tried.
 
-The boots start from fresh copies of prepared disk images. Four of them are named on these pages,
-*test base 1* to *test base 4*, and test base 4 is the default ([what each
+The boots start from fresh copies of prepared disk images. Six of them are named on these pages,
+*test base 1* to *test base 6*, and test base 6 is the default ([what each
 holds](reading-guide.md#the-test-bases)). The two boots above started from test base 3. All are
 built from macOS 27.0.1's own system volume (the *27-only root*). [The roadmap](roadmap.md) lists
 the borrowed parts.
+
+The counts in the table stop at test base 4. The boots from test bases 5 and 6, and the newest
+trials, are told under [The newest results](#the-newest-results) and are not added in yet.
 
 | Step | First reached | Boots |
 |---|---|---|
@@ -86,33 +90,80 @@ made test base 4, 516 running processes were read 73 minutes after the kernel's 
 | a small stand-in of the project's for one start program | 1 |
 
 That disk holds 30 recompiled programs, some of which do a short job and end, so they are not
-all in the count. 27 more have passed a login boot since and are accepted for the next disk
-(below). So by number most of the arm64-only programs of a login still run translated, the Dock,
+all in the count. The bases after it
+took in 25 more, some of them new builds of those 30 (below). So by number most of the arm64-only programs of a login still run translated, the Dock,
 Finder and TextEdit among them, and all three kinds lean on Apple's x86-64 libraries.
 
 ### The newest results
 
-- **A login works with none of the nine kernel extensions (kexts) borrowed from macOS 26 (1
-  start, not taken into use yet).** In their place stood one open-source driver, the platform
-  extension of the MIT-licensed project [Anathema](https://github.com/summythq/anathema) with
-  changes of this project's. The login window, the Dock, Finder, TextEdit, a document opened by
-  a double click, system sounds, a restart from the Apple menu, a second login and a shutdown
-  all came, at about the pace of the same disk with the old kexts. No disk or network error was
-  counted. The test's own verdict missed one check, because it asked for two names that its
-  command never prints; corrected, the same records pass. `locationd` ended once and was started
-  again; the kernel had reported the same kind of fault in three older boots with the old kexts.
-  The Dock ended while the guest was going down. Neither is put down to the driver (inferred).
-  What is lost: a setting that macOS keeps in the machine's firmware is gone after a restart,
-  the power button does nothing, and Sleep cannot work. The same start is to be repeated before
-  the driver is taken into use ([components.md](components.md#kexts)).
-- **27 more recompiled programs are accepted after a login boot (1 boot).** 42 were put on the
-  disk; 36 of them started, and six were asked for by nobody. Among the 27 are 27's own `amfid`,
-  `sandboxd` and `diskarbitrationd`, which ran translated until now. For the programs seen in
-  both boots, but for `loginwindow` and the two put back during the test, the processor times
-  add up to 73 seconds, against 250 under the translator, though this boot ran nine minutes
-  longer; the host was busy in both. The Dock came no sooner. Four went back to the translator,
-  for three faults of the tools; those are mended, and the programs built anew have not been
-  booted ([boot-programs.md](boot-programs.md)).
+- **Apple's own window server for Apple silicon drew a whole desktop (1 boot).** After a login
+  typed by the test, the wallpaper, the menu bar with its clock, the Dock, a Finder window and
+  alerts with their glass stood on the guest's own screen. The program is 27's arm64e window
+  server, run through the translator, in place of the x86-64 code of Apple's that draws in the
+  test bases. One process drew everything, from the login window to the end. What it draws on is
+  a Metal device that is not Apple's: the Metal layer of the MIT-licensed project
+  [Anathema](https://github.com/summythq/anathema), to which the credit goes first, with changes
+  of this project's; below it Mesa's software Vulkan driver lavapipe, which compiles with LLVM.
+  No graphics chip is used: the processor draws, and the window server used 217 seconds of its
+  time in about eight and a half minutes. In a boot before it the same window server had drawn
+  the login window, where nobody could see it, since nothing copied its pages to the screen.
+- **What that boot does not show.** An app in use, a click in an app, typing in TextEdit, a
+  second login, or a start in which it is the only window server: the boot began with the usual
+  one and the test put this one in its place. Four words of Apple's code were changed in the
+  program's memory for the trial, which is not how it is to stay. The translator copied each
+  finished page to the screen, and the keyboard's plug-in was put together from two halves of
+  different origin. Two alerts about unreadable disks (scratch disks of the test) and macOS's
+  keyboard assistant covered part of the desktop. It is in no test base
+  ([components.md](components.md#graphics)).
+- **The default disk starts without macOS 26's boot loader and kernel extensions (1 start with
+  two logins; 2 like it on older bases).** A start-up loader of the project's own takes the
+  place of OpenCore, of macOS 26's `boot.efi` and of its APFS driver. Anathema's platform
+  extension, with changes of this project's, takes the place of the nine borrowed kexts. This
+  disk is test base 6. In its first start the login window came 113 seconds after the kernel's
+  start and the Dock 41 seconds after the password; a document opened by a double click, and a
+  restart from the Apple menu, a second login and a shutdown worked. The test's own verdict
+  missed one check, because a line of macOS's had cut one of the test's lines in two; read by
+  hand, it holds. What this costs: a setting that macOS keeps in the machine's firmware is gone
+  after a restart, the power button does nothing, and the machine cannot sleep. The display can:
+  one key woke it, twice of two (1 start). What is left of macOS 26 is its copy of the mouse
+  pointer pictures, and files nothing is known to use.
+- **A fault of the project's own kernel is found and mended.** Apple's published kernel source
+  does not know a hint that macOS 27's libraries give, a guess about who owns a queue. This
+  project's kernel took the hint for a wake-up, so a waiting thread could go on before its turn.
+  That it is also why
+  `locationd` ended in some starts is inferred. Since the
+  mend a test of eleven questions gives Apple's own answers (5 starts), and in some 28,000 waits
+  under load none came back early (4 starts). darwin-pi5, which builds from the same source, has described the same cause and its own
+  mend, and goes one step further: it found that
+  a wrong guess can leave a group of threads stuck, on Apple's own kernel too. A test written here
+  saw that on an Apple silicon Mac, and every stuck group went on when it was given work of
+  higher priority
+  ([UPSTREAMS.md](../UPSTREAMS.md#what-macos-27-asks-of-apples-published-kernel-source)).
+- **48 of 50 of macOS's own background programs passed a trial of their Apple silicon halves (1
+  start, at the login window, nobody logged in).** Apple ships these programs for both
+  processors, and the test bases run the x86-64 half. For 22 of the 48 the work itself was seen;
+  the other 26 only ran, one of them on its Apple silicon half by inference. Of the last two,
+  one failed by a fault of the translator, mended since and not booted; the other was never
+  started, by the test's own fault. No test base uses these halves, and a login with them has
+  not been run ([boot-programs.md](boot-programs.md)).
+- **The graphics side needs less of Apple's Intel system library, shown on a real Mac only.**
+  The driver, the shader translator and the crossing between arm64 and x86-64 code are one file
+  now, where 15 files of the project's were loaded before, and seven of Apple's libraries with
+  them. A second form of the file also holds the project's own functions in place of most of
+  those it calls in Apple's `libSystem`; 25 names are still Apple's. On an M1 Mac with macOS
+  27.3.1, under Rosetta 2, nine checks of that second form came out right (1 run). In two of
+  them Apple's arm64 QuartzCore drew a rectangle and a test scene through it, and each picture
+  was byte for byte the one that the separate files give. It has not been tried in the guest, on
+  an Intel processor or in a window server ([components.md](components.md#graphics)).
+- **27 more recompiled programs passed a login boot (1 boot).** 42 were put on the disk; 36 of
+  them started, and six were asked for by nobody. Among the 27 are 27's own `amfid`, `sandboxd`
+  and `diskarbitrationd`, which ran translated until then. For the programs seen in both boots,
+  but for `loginwindow` and the two put back during the test, the processor times add up to 73
+  seconds, against 250 under the translator, though this boot ran nine minutes longer; the host
+  was busy in both. The Dock came no sooner. Four went back to the translator, for three faults
+  of the tools, since mended. Test bases 5 and 6 took in 25 programs, new or built anew; in the
+  first start of test base 6 23 of them were running when looked at
+  ([boot-programs.md](boot-programs.md)).
 - **It is Apple's push daemon that other programs wait for (3 boots).** The daemon ends itself
   at every start because the guest has no model name, and a program that asks it a question
   meanwhile can wait without a limit. Taking the daemon away in a running guest freed four
@@ -127,31 +178,39 @@ Finder and TextEdit among them, and all three kinds lean on Apple's x86-64 libra
   from one judgement in Apple's x86-64 library: on an Intel machine a program without an x86-64
   half cannot run. With four bytes changed there, Apple's x86-64 `lsd` also kept the same number
   of entries as its arm64e build. Two other places in Apple's code judge a program in their own
-  way and are not reached. The change is accepted for the next disk ([the edits to Apple's
+  way and are not reached. Test bases 5 and 6 hold the change ([the edits to Apple's
   files](translator-patches.md#edits-to-apples-files)). The recompiled Dock itself is still not
   in use: a window it was asked to minimise was not seen to go, while TextEdit stood still for
   two minutes at that moment.
 - **The file that holds the kernel and its extensions is built without macOS 26's tool for it,
   `kmutil`.** This kernel collection is made on Linux in seconds, by the library whose source
-  Apple publishes and a small caller of the project's own. The one the default disk boots came
+  Apple publishes and a small caller of the project's own. The one test base 4 boots came
   out the same as `kmutil`'s, byte for byte, and so did eight others
   ([components.md](components.md#kexts)).
-- **Five of Apple's apps led to faults of the translator, each mended and not booted yet.**
-  FaceTime ended 20 seconds after its start, because one answer was read twice and another
-  never. Maps ended at a short loop the translator could not handle. Contacts kept a processor
-  busy because a thread that wants to stop itself could not. Books ended because Apple's
-  JavaScript engine could not stop and inspect its threads. And Messages could not show Apple's
-  sign-in, because `launchd` did not learn of the helper that draws it (inferred). The mends
-  passed their tests on an Apple silicon Mac, where FaceTime's fault was also shown with Apple's
-  own libraries, in a small program. None of the apps has been tried with them
+- **Five of Apple's apps led to faults of the translator, each mended; three of the mends are
+  seen to hold (2 boots).** FaceTime used to end 20 seconds after its start, because one answer
+  was read twice and another never; now it opens, shows its sign-in window and stays. Contacts
+  kept a processor busy because a thread that wants to stop itself could not; now it takes a
+  name and keeps it. Books ended because Apple's JavaScript engine could not stop and inspect
+  its threads, and Maps at a short loop the translator could not handle. Both
+  now stay and draw, but Books stops at its welcome sheet and Maps behind a notification sheet,
+  each with a button that is not drawn; the guest has no way to the internet either. Messages, which could not show
+  Apple's sign-in because `launchd` did not learn of the helper that draws it (inferred), still
+  shows no window. Of the other apps tried in the same two boots, Home and Podcasts opened and
+  closed, News drew a first page that
+  says it has no internet connection, Stocks one that names a possible server or network problem,
+  and Weather ended by itself. In another boot Maps showed a search
+  result and ended during a second search, probably because
+  no graphics device was available
   ([translator-patches.md](translator-patches.md), AP to AT).
 - **Preview's white window has a second cause.** Without a graphics device its drawing library
   gives it nothing to draw with, unless it is asked expressly for software drawing. A small
   addition that asks so did its work inside Preview, and the window stayed white all the same (1
   boot; [gaps.md](gaps.md), G-80).
 - **The project's public translator branch has the mend for a silent wrong result**, in an
-  instruction that reverses bits (`RBIT`), and seven smaller ones with it. The default disk
-  still carries the build before it ([AM](translator-patches.md)).
+  instruction that reverses bits (`RBIT`), and seven smaller ones with it. Test bases 5 and 6 have it
+  too, in later local builds; test base 4 carries the build before it
+  ([AM](translator-patches.md)).
 
 <details>
 <summary><strong>Earlier results</strong></summary>
@@ -166,8 +225,7 @@ Finder and TextEdit among them, and all three kinds lean on Apple's x86-64 libra
   in, the Dock came within 109 seconds. Still seen: the desktop is black for a while before the
   wallpaper, and two boxes say that a disk is not readable (scratch disks of the test). The
   first boot missed two of its own checks: one picture was taken while the desktop was still
-  black, and a second Finder window showed the grey block over its side bar. The project made
-  this disk the default all the same, because the later pictures were right and the grey block
+  black, and a second Finder window showed the grey block over its side bar. The project made this disk the default of its time all the same, because the later pictures were right and the grey block
   was known. The account itself was made by the test, in the boot that prepared the disk.
 - **A double click in Finder opens a document (3 boots).** TextEdit came up with the text 34 to
   40 seconds after the click. Before, Finder found no program for the saved text file, nor for
@@ -201,8 +259,7 @@ Finder and TextEdit among them, and all three kinds lean on Apple's x86-64 libra
   seven more of its kind, and runs 26 instructions of an M1 that ended a program before ([AM and
   AN](translator-patches.md)). In its one boot every check held but one: a widget of Podcasts
   wrote two crash reports. Those were read to come from an older fault (G-73), which the version
-  before has too, so the project took the version into use on that reading. It is the one new
-  boots are prepared with.
+  before has too, so the project took the version into use on that reading. New boots were prepared with it until a later build took its place.
 - **Eight of Apple's own apps were given five minutes each (1 boot).** Passwords and Photos drew
   their first page. Freeform drew a welcome sheet, black at the bottom and without a button, and
   Home only its background picture. Messages, Maps and News opened no window. Books stopped
@@ -491,8 +548,9 @@ Finder and TextEdit among them, and all three kinds lean on Apple's x86-64 libra
 - **Booting without the borrowed APFS firmware driver.** One boot of test base 2 reached
   `launchd` with no APFS firmware driver loaded: `boot.efi`, its settings files and the kernel
   collection were read from a FAT partition of the boot loader's disk, and the root was then
-  mounted by 27's own APFS kext, as in the control boot with the driver (1 boot each). It is not
-  adopted as the layout; `boot.efi` is still macOS 26's.
+  mounted by 27's own APFS kext, as in the control boot with the driver (1 boot each). That layout was
+  not adopted; the default test base now starts without `boot.efi` and without the driver
+  (above).
 - **What the Dock waits on.** A measuring boot on a display test overlay, the set-up of an
   earlier boot repeated with nothing placed differently in the image, but with the icon-services
   agent traced and some of the test's logging dropped, found the Dock's main thread waiting
@@ -577,8 +635,7 @@ Finder and TextEdit among them, and all three kinds lean on Apple's x86-64 libra
 Blocked now:
 
 - **Apple's push daemon keeps ending, and other programs wait for it**: Messages, Maps and News
-  opened no window in the boot that gave them five minutes each, and Contacts none in another;
-  and on a disk with a settings profile a second login can stop before the desktop
+  opened no window in the boot that gave them five minutes each; and on a disk with a settings profile a second login can stop before the desktop
   ([docs/gaps.md](gaps.md), B29). The daemon needs a model name. The name is chosen, Apple's own
   virtual Mac, and the test bases do not carry it yet.
 - **Speed and faults of the drawing** after a login: what is slow, what is drawn wrong and what is
@@ -601,11 +658,12 @@ Still open:
   on the fix is not shown yet (B23).
 
 What does not work yet, plainly: nothing beyond the small task above has been shown to work in
-daily use; a picture opened from Finder stays white; Messages has shown no window, and Maps,
-News and Contacts at most a first one; FaceTime ended soon after its start (1 boot); drawing is
-slow and faulty, with no GPU acceleration; for most programs seen running, whether they do their
-job has not been tested; pieces of macOS 26 are still in the boot; and every way programs run
-here leans on Apple's x86-64 libraries, which a release after macOS 27 may drop. The full list
+daily use; in the test bases a picture opened from Finder stays white; Messages has shown no
+window, News and Books no more
+than a first page, and Maps one search before it ended; drawing is slow and faulty, with no
+graphics acceleration; for most programs seen running, whether they do their job has not been
+tested; the machine cannot sleep, and forgets its firmware settings at a restart; and every way
+programs run here leans on Apple's x86-64 libraries, which a release after macOS 27 may drop. The full list
 is [What is not shown yet](#what-is-not-shown-yet), below.
 
 The projects this work builds on, their measured activity, and this project's open items
@@ -625,17 +683,17 @@ Guest: **macOS 27.0.1 (build 26A434)**. Host: an ordinary x86_64 PC running Linu
 
 | What | Rows | done | in progress | not started | Other | Detail |
 |---|---|---|---|---|---|---|
-| Milestones | 27 | 21 | 3 | 3 | &mdash; | [docs/milestones.md](milestones.md) |
+| Milestones | 28 | 22 | 3 | 3 | &mdash; | [docs/milestones.md](milestones.md) |
 | Feature matrix: Host, firmware and boot loader | 5 | 3 | 2 | 0 | &mdash; | [docs/components.md](components.md#host) |
 | Feature matrix: Kernel | 6 | 5 | 1 | 0 | &mdash; | [docs/components.md](components.md#kernel) |
 | Feature matrix: Kernel extensions | 5 | 2 | 3 | 0 | &mdash; | [docs/components.md](components.md#kexts) |
 | Feature matrix: Boot-path userland | 9 | 4 | 5 | 0 | &mdash; | [docs/components.md](components.md#userland) |
 | Feature matrix: Network and remote access | 3 | 2 | 1 | 0 | &mdash; | [docs/components.md](components.md#network) |
-| Feature matrix: Graphics and desktop | 5 | 0 | 4 | 1 | &mdash; | [docs/components.md](components.md#graphics) |
+| Feature matrix: Graphics and desktop | 6 | 0 | 6 | 0 | &mdash; | [docs/components.md](components.md#graphics) |
 | Feature matrix: Translation tooling | 7 | 5 | 2 | 0 | &mdash; | [docs/components.md](components.md#tools) |
-| Boot-path programs | 36 | 12 | 24 | 0 | &mdash; | [docs/boot-programs.md](boot-programs.md) |
+| Boot-path programs | 37 | 12 | 25 | 0 | &mdash; | [docs/boot-programs.md](boot-programs.md) |
 | Translator patches | 47 | 23 | 22 | 0 | 2 superseded | [docs/translator-patches.md](translator-patches.md) |
-| Self-built kernel versions | 5 | 5 | 0 | 0 | &mdash; | [docs/translator-patches.md](translator-patches.md#self-built-kernel-versions) |
+| Self-built kernel versions | 6 | 6 | 0 | 0 | &mdash; | [docs/translator-patches.md](translator-patches.md#self-built-kernel-versions) |
 | Edits to Apple's files | 10 | 8 | 2 | 0 | &mdash; | [docs/translator-patches.md](translator-patches.md#apple-file-edits) |
 | Open walls | 29 | 13 | 12 | 4 | &mdash; | [docs/gaps.md](gaps.md) |
 
@@ -684,10 +742,10 @@ This list is the point of the page. It is kept at least as current as the one ab
 because a progress record that lists only the wins is not a record of anything.
 
 <!-- generated:progress-not-shown:start -->
-- Everyday use. What was done after a login is one app and one two-line note, by an automated test, over about 6 minutes in each of two boots. Not tried or not shown: a person using it, a restart with the note still there, hours of ordinary use, logging out, copying files, changing a setting in System Settings, printing, and most of Apple's apps. What is known not to work: Preview shows a white window for a picture (docs/gaps.md, G-80); Messages and Maps ended soon after their start; with a lab signature that keeps them open they and News opened no window in one boot, and Contacts opened none in another (with Apple's push daemon taken away News and Maps drew, and Maps then ended; docs/gaps.md, G-73 and B29); FaceTime ended 20 seconds after its start (1 boot; docs/gaps.md, G-64); Books stopped 59 seconds after its start when it was given that long (1 boot), and Weather within a minute (1 boot); iPhone Mirroring refuses this kind of Mac by Apple's own rule; a second login on a disk with a settings profile can stop before the desktop (2 of 2 on the one such disk tried; docs/gaps.md, B29); search inside apps probably finds nothing (docs/gaps.md, G-77). Drawing is slow and has visible faults (docs/gaps.md, B22). The user account on the default test base was made by a test script. A first login through Setup Assistant is not shown: a marker file skips it, and in the 2 boots in which it ran, no pane of it appeared. The recovery window and the installer are drawn only on a hybrid image (macOS 26's recovery volume with 27's files placed over it).
+- Everyday use. What was done after a login is one app and one two-line note, by an automated test, over about 6 minutes in each of two boots. Not tried or not shown: a person using it, a restart with the note still there, hours of ordinary use, logging out, copying files, changing a setting in System Settings, printing, and most of Apple's apps. What is known not to work: in the test bases Preview shows a white window for a picture (docs/gaps.md, G-80); Messages and Maps ended soon after their start; with a lab signature that keeps them open they and News opened no window in one boot (docs/gaps.md, G-73 and B29); with the translator now in use News draws a first page that says it has no internet connection, Stocks one that names a possible server or network problem, Books and Maps stop at a sheet with a button that is not drawn (in another boot Maps showed one search result and ended during the next search), Messages still shows no window, and Weather ends by itself (2 boots); iPhone Mirroring refuses this kind of Mac by Apple's own rule; a second login on a disk with a settings profile can stop before the desktop (2 of 2 on the one such disk tried; docs/gaps.md, B29); search inside apps probably finds nothing (docs/gaps.md, G-77). Drawing is slow and has visible faults (docs/gaps.md, B22). The user account on the default test base was made by a test script. A first login through Setup Assistant is not shown: a marker file skips it, and in the 2 boots in which it ran, no pane of it appeared. The recovery window and the installer are drawn only on a hybrid image (macOS 26's recovery volume with 27's files placed over it).
 - The kernel is self-built from Apple's macOS 26.5 source, not Apple's 27.0.1 kernel. Apple's own 27.0.1 x86_64 kernel also boots, but only with load-time patches. In one test the self-built kernel allowed a call that Apple's arm64 kernel refused on an Apple silicon Mac running macOS 27.0.1, under different security settings, and that Apple's published source allows only with a kernel-debugger setting the guest leaves off (docs/components.md, the kernel row).
-- No GPU acceleration: there is no Metal device.
-- Pieces of macOS 26 (Tahoe) are still in the boot: the x86 boot loader (boot.efi, which 27.0.1 does not ship), nine kexts, and the APFS driver the boot loader uses (one boot went without that driver, with boot.efi and the kernel collection read from a FAT partition of the boot loader's disk; 1 boot, not adopted); some boot set-ups also add macOS 26's vmxnet3 network driver. Test bases 3 and 4 carry Apple's 27 amfid, logd and logd_helper where the bases before them had macOS 26's; test base 4 has macOS 26's copy of the mouse pointer pictures. macOS 26's kmutil is no longer needed to build the kernel collection. With an open-source replacement for the nine kexts, a login, a restart and a second login worked (1 start); a repeat is owed before it is taken into use (docs/components.md, the platform kexts row).
+- No graphics acceleration. In the test bases there is no Metal device. In trials there is one, and the processor does its drawing: on it Apple's window server for Apple silicon drew a login window and a whole desktop (1 boot with a login; docs/components.md, the graphics rows). Not shown with it: an app in use, a second login, a start in which it is the only window server, and how fast it would be in use.
+- Pieces of macOS 26 (Tahoe): in the default test base the boot loader (boot.efi), its APFS driver and the nine kexts are no longer used, and Apple's 27 amfid, logd and logd_helper run where older bases had macOS 26's. What is left there is its copy of the mouse pointer pictures, and files on the disk that nothing is known to use. The replacements have limits of their own: a setting that macOS keeps in the machine's firmware is gone after a restart, the power button does nothing, and the machine cannot sleep (docs/components.md, the platform kexts row). Some older boot set-ups still add macOS 26's vmxnet3 network driver. The kernel and the tool that builds its collection come from source Apple published for macOS 26.
 - The ssh logins are to a debug sshd the test payload starts, not to launchd's own sshd job, and that sshd is 27's arm64e program under translation.
 - macOS 27's own amfid runs under translation and stays up (4 boots of the furthest configuration, and, with no crash report, 4 login boots on the display test overlays, 13 on overlays of test base 2 and 7 on test base 3). In one boot it refused an ad hoc signed program carrying a restricted entitlement, as Apple's does; whether it answers every signature check correctly has not been tested, and an edited-signature test did not discriminate. Test base 2 itself carries macOS 26's x86_64 build, the one that crashed on the overlays after calling a method macOS 27's code-signing framework has renamed; its login boots with that build wrote 6, 6, 7, 5 and 7 amfid crash reports (those of the first name that build) (docs/gaps.md, B11).
 - sandboxd is shown staying up when launchd starts it on the display test overlays used for login boots: one process all boot, no crash report (4 login boots), named for a newer translator build. Before, on an older build without patch U, it was stopped at once there when its own sandbox profile refused run-time code (17 crash reports in each of 2 boots read). On overlays of test base 2, named for each boot's default translator build, it also ran as one process all boot with no crash report (12 boots), and so it did on test base 3 (7 boots); in one more, on a local translator build since repaired, it exited at every start (docs/gaps.md, B17). Whether all its answers are right has not been read, and which build ran it on test base 2 was not read (docs/gaps.md, B17).
@@ -695,8 +753,9 @@ because a progress record that lists only the wins is not a record of anything.
 - The translator copies the same slid shared-cache data into a store per home directory or sandbox container that uses it: in one boot 16 stores held about 9 GiB of cache files, mostly duplicated slid data, and the root's 51.5 GB container ran out of space. A fix keeps one root-owned shared copy (patch R2). In the login boots on the display test overlays, with it named for about 120 to 130 programs of the login session, the lowest free space in five of them was between 4.55 and 5.84 GiB, and in the measuring boot 5.52 GiB, with three per-home stores left in each. On test base 2, which uses it for nearly every translated program, no per-home copies were found in its 2 test boots, which take no login; in its first three login boots the lowest free space was 6.24, 5.23 and 6.36 GiB and one per-home store of slid data remained in each (its writer not read), while the translator's other cached files were still kept per home. So disk use through a login with every program on the fix is still not shown (docs/gaps.md, B23).
 - Every way programs run here needs Apple's x86_64 libraries, which macOS 27 ships for Rosetta: Apple's own x86_64 programs, the recompiled ones, and the translator itself. Apple has said general-purpose Rosetta stays through macOS 27 and only a subset after it. What that means for the plan: docs/roadmap.md.
 - For most programs only 'running' was measured, not that they do their job. On Swift's continuous and suspending clocks, a translated program's timed wait can fire at once, depending on the requested delay and the guest's uptime, because Apple's arm64e Swift runtime assumes Apple silicon's clock rate; with a lab edit to that file on disk one daemon, searchpartyd, logged none of its runaway retries in the ten login boots read for it, and in the three in which the spacing of its device-read tries was read they backed off over real time. The edit stays for now, as unfinished work (docs/gaps.md, B27).
-- Some translated results can still be wrong without any error. One such fault, in the 16-byte form of the RBIT instruction, and seven smaller ones are mended on the project's public translator branch and still stand in the default test base (docs/translator-patches.md, AM). Rounding modes and the flags of floating-point work are mended, but for small remainders, in local builds that have not been booted (AO, AR). The comparisons that found them do not cover more than two threads.
-- For most recompiled programs that have been in a boot, only that they ran is known, not that they did their whole job. Of 108 programs of a login that Apple ships for arm64 only, 106 pass every step of the tools before Apple's linker (docs/components.md, the Lifter row), and 92 of 111 programs and libraries were built, loaded on a Mac and tested function by function outside a boot. The default test base holds 30 recompiled programs. Of 42 more put on a copy of it, 36 started in one login boot and 27 are accepted for the next one; docs/boot-programs.md names many of them.
+- Some translated results can still be wrong without any error. One such fault, in the 16-byte form of the RBIT instruction, and seven smaller ones are mended on the project's public translator branch and in the default test base (docs/translator-patches.md, AM). Rounding modes and the flags of floating-point work are mended, but for small remainders, in the local build the default test base carries (AO, AR). The comparisons that found them do not cover more than two threads.
+- For most recompiled programs that have been in a boot, only that they ran is known, not that they did their whole job. Of 108 programs of a login that Apple ships for arm64 only, 106 pass every step of the tools before Apple's linker (docs/components.md, the Lifter row), and 92 of 111 programs and libraries were built, loaded on a Mac and tested function by function outside a boot. Test base 4 holds 30 recompiled programs. Of 42 more put on a copy of it 36 started in one login boot, and the bases after it took in 25, new or built anew; docs/boot-programs.md names many of them.
+- 48 of 50 of macOS's own background programs passed a trial of their Apple silicon halves, at the login window with nobody logged in (1 start; docs/boot-programs.md). For 26 of the 48 that means only that they started and ran, for one of them with the half inferred. A login with them has not been run, and no test base uses those halves.
 - Many results are one boot per configuration, often on a heavily loaded lab host. Behaviour past a 1-minute load average of about 100 has not been tested systematically; the first-run timings in docs/gaps.md (B15) were taken at a load of 130 to 198.
 - Lifted programs that must be platform binaries are signed with a lab key that Apple's developer trusted-key mechanism is told to trust. That is a lab arrangement, not something a user install could rely on.
 
@@ -707,7 +766,7 @@ because a progress record that lists only the wins is not a record of anything.
 
 <!-- generated:progress-details:start -->
 <details open>
-<summary><strong>Milestones</strong> &mdash; 21 done, 3 in progress, 3 not started</summary>
+<summary><strong>Milestones</strong> &mdash; 22 done, 3 in progress, 3 not started</summary>
 
 |  | Milestone | State | First met |
 |---|---|---|---|
@@ -738,13 +797,14 @@ because a progress record that lists only the wins is not a record of anything.
 | L8 | A Finder window drawn after the login | done | 2026-11-25 |
 | L9 | An app opens a window and takes typed text | done | 2026-11-25 |
 | S1 | Stage 1, by the project's definition and in an automated test: a login, the desktop, and an app used (with limits: docs/milestones.md) | done | 2026-12-25 |
+| G2 | A desktop drawn by Apple's own window server for Apple silicon | done | 2027-01-01 |
 
 Pass conditions, evidence and notes: [docs/milestones.md](milestones.md).
 
 </details>
 
 <details open>
-<summary><strong>Feature matrix, by area</strong> &mdash; 21 done, 18 in progress, 1 not started</summary>
+<summary><strong>Feature matrix, by area</strong> &mdash; 21 done, 20 in progress, 0 not started</summary>
 
 | Area | Rows | done | in progress | not started |
 |---|---|---|---|---|
@@ -753,7 +813,7 @@ Pass conditions, evidence and notes: [docs/milestones.md](milestones.md).
 | Kernel extensions | 5 | 2 | 3 | 0 |
 | Boot-path userland | 9 | 4 | 5 | 0 |
 | Network and remote access | 3 | 2 | 1 | 0 |
-| Graphics and desktop | 5 | 0 | 4 | 1 |
+| Graphics and desktop | 6 | 0 | 6 | 0 |
 | Translation tooling | 7 | 5 | 2 | 0 |
 
 Every row, with what runs there today: [docs/components.md](components.md).
@@ -761,12 +821,12 @@ Every row, with what runs there today: [docs/components.md](components.md).
 </details>
 
 <details open>
-<summary><strong>Boot-path programs</strong> &mdash; 12 done, 24 in progress, 0 not started</summary>
+<summary><strong>Boot-path programs</strong> &mdash; 12 done, 25 in progress, 0 not started</summary>
 
 | How it runs | Rows |
 |---|---|
 | Apple x86_64 | 5 |
-| lifted | 18 |
+| lifted | 19 |
 | translated | 12 |
 | stand-in | 1 |
 
@@ -777,7 +837,7 @@ Every program, with its note: [docs/boot-programs.md](boot-programs.md).
 <details open>
 <summary><strong>Translator patches</strong> &mdash; 23 done, 22 in progress, 0 not started, 2 superseded</summary>
 
-The translator changes the project runs, up to AN, are kept on one public branch of its fork (queue/boot-tested-2026-11-24 on willmcginnis/maclator; UPSTREAMS.md). AO to AT are local: built and tested on an Apple silicon Mac, not booted. Each change that fits upstream is still offered there as a small, clean change framed around that project's own goals; patch J still needs splitting first. The upstream cut of patch G was merged (de04499f, pull request #12). Patch K (pull request #16), four more changes (#17, #18, #19 and #22) and two questions as issues (#20 and #21) were posted, and a commit was added to #22 (the runtime's own sysctl names stay usable in a forked child); all were open, with no reply from anyone else, at the latest read. The dates are in UPSTREAMS.md. The rest have not been posted. Beside the patches in the table it carries five changes from the reviews of AC and some smaller fixes to the translation cache, the event imitation and their tests. A translator built from the branch before AD was booted on a display test overlay, in place of the local builds for every program they had been named for but the disk-image control, and every row for the programs it ran held (1 boot), while the Dock, which does not run on it, came late and two programs not on it newly crashed; the branch as far as AD was booted on overlays of test base 2 (2 login boots); local builds carrying R2, Z, AA and AB had been booted before. Builds with AE, with AE to AH and with AE to AI were booted in login boots on overlays of test base 2: one each for the first two, four for the third. A build with AJ was booted in 5 login boots there, two of them short ones; AK once as first built, and in 29 login boots with its fix; and AL in 10. Test base 4 carries AL. The build with AM and AN, the code at the branch's tip, was booted once and is the one new boots are prepared with.
+The translator changes the project runs, up to AN, are kept on one public branch of its fork (queue/boot-tested-2026-11-24 on willmcginnis/maclator; UPSTREAMS.md). AO to AT are local. Each change that fits upstream is still offered there as a small, clean change framed around that project's own goals; patch J still needs splitting first. The upstream cut of patch G was merged (de04499f, pull request #12). Patch K (pull request #16), four more changes (#17, #18, #19 and #22) and two questions as issues (#20 and #21) were posted, and a commit was added to #22 (the runtime's own sysctl names stay usable in a forked child); all were open, with no reply from anyone else, at the latest read. The dates are in UPSTREAMS.md. The rest have not been posted. Beside the patches in the table it carries five changes from the reviews of AC and some smaller fixes to the translation cache, the event imitation and their tests. A translator built from the branch before AD was booted on a display test overlay, in place of the local builds for every program they had been named for but the disk-image control, and every row for the programs it ran held (1 boot), while the Dock, which does not run on it, came late and two programs not on it newly crashed; the branch as far as AD was booted on overlays of test base 2 (2 login boots); local builds carrying R2, Z, AA and AB had been booted before. Builds with AE, with AE to AH and with AE to AI were booted in login boots on overlays of test base 2: one each for the first two, four for the third. A build with AJ was booted in 5 login boots there, two of them short ones; AK once as first built, and in 29 login boots with its fix; and AL in 10. Test base 4 carries AL. The build with AM and AN, the code at the branch's tip, was booted once. Test base 6 carries a later local build with AO to AT and faster code for some vector instructions.
 
 Every patch, what it fixes and how it was tested: [docs/translator-patches.md](translator-patches.md).
 

@@ -2,8 +2,10 @@
 
 [&larr; back to the README](../README.md)
 
-Every entry of the kernel collection that the furthest macOS 27.0.1-only root booted
-with, and where each one came from.
+Every entry of the kernel collection that an earlier macOS 27.0.1-only root booted with, and where
+each one came from. The collection of the default test base is newer: it has none of the nine
+macOS 26 extensions, one open-source platform driver in their place, and 203 of Apple's own
+([components.md](components.md#kexts)). The list has not been made anew for it.
 
 The classification is a measurement rather than a record of intent: each entry's Mach-O
 UUID was compared against the x86-64 extensions in Apple's 27.0.1 Kernel Debug Kit and
@@ -31,13 +33,12 @@ x86-64 kernel extension in a release that ships only for Apple silicon.
 
 **Nine borrowed from macOS 26.** Eight of them &mdash; the ACPI set (`AppleACPIPlatform`,
 `AppleACPIButtons`, `AppleACPIEC`), the interrupt controller, the EFI runtime and NVRAM
-extensions, the high-precision timer and a bus power controller &mdash; are borrowed
+extensions, the high-precision timer and a bus power controller &mdash; were borrowed
 because 27.0.1 ships no x86-64 build of them, so there was nothing else to use. The
 ninth, `AppleRTC`, is different: 27.0.1's Kernel Debug Kit *does* contain an x86-64 build
-of it, so that one is borrowed only because nobody has swapped it yet, and it should be
-the easiest entry on this page to retire.
+of it, so that one was borrowed only because nobody had swapped it.
 
-The eight are the most awkward dependency here. They are platform extensions, and a
+The eight were the most awkward dependency here. They are platform extensions, and a
 version mismatch at that layer is exactly the sort of thing that produces a guest panic
 that is hard to read. One such panic was in fact traced to the borrowed macOS 26 Sandbox
 extension rather than to the program that appeared to cause it, which is part of why that
@@ -45,8 +46,8 @@ extension was the first one replaced.
 
 Another project, Anathema, has written an MIT-licensed platform extension that covers the ACPI,
 interrupt, clock and NVRAM work and leaves out some of what the borrowed ones do, such as the
-power button by default. An adapted build of it links against this project's kernel and has not
-been booted here ([UPSTREAMS.md](../UPSTREAMS.md), [roadmap.md](roadmap.md#stage-2-the-longer-tail)).
+power button by default. An adapted build of it now stands in for all nine in the default test
+base ([UPSTREAMS.md](../UPSTREAMS.md), [roadmap.md](roadmap.md#stage-2-the-longer-tail)).
 
 **One recompiled.** The Sandbox extension, which is 27.0.1's own arm64e `Sandbox.kext`
 with the 958 reachable functions of its 967 recompiled to x86-64 and wrapped in a
@@ -55,8 +56,8 @@ It loads and it enforces: file read, write and exec denials, a network denial an
 default-deny all give the same answers as native macOS 27.0.1 does, across two boots that
 agreed on every probe row, plus one on a later kernel. Two things inside it are *not*
 closed: the network-outbound probe rows gave no reading, and a named-`sysctl` denial is
-consistent with enforcement without proving it. This is the route intended for the eight
-borrowed platform extensions that 27.0.1 ships no x86-64 build of.
+consistent with enforcement without proving it. This is a route for Apple's
+own extensions later; for the platform work an open-source one stands in meanwhile.
 
 **One self-built kernel.** Not Apple's. See
 [docs/translator-patches.md](translator-patches.md#self-built-kernel-versions).

@@ -10,13 +10,14 @@ was read through GitHub's comparison of the two repositories:
 
 | Reading | Read on |
 |---|---|
-| The activity tables, but for the next line | 2026-12-22, 07:05 to 07:20 UTC (11:05 to 11:20 PM on 2026-12-21, US Pacific) |
-| The activity of the eleven projects under [macOS 27 on other roads](#macos-27-on-other-roads) | 2026-12-27, 03:18 to 03:20 UTC (7:18 to 7:20 PM on 2026-12-26, US Pacific) |
+| The activity tables, but for the next line | 2026-12-22 (UTC) |
+| The activity of the eleven projects under [macOS 27 on other roads](#macos-27-on-other-roads) | 2026-12-27 (UTC) |
 | What those eleven say they do (their own pages, and in places their code) | 2026-12-26 |
 | What Anathema, Anthem, WSM, reims-vgpu, Liberator, hao, hao-runtime and x86sim say they do (their own pages) | 2026-12-21 |
 | What the other projects say they do (their own READMEs) | 2026-11-24 |
 | The state of our own open items, and Maclator's main branch | 2026-12-26 |
 | The fork branch's commit count | 2026-12-26 |
+| darwin-pi5's page on the queue hint, and its discussion 19 | 2027-01-01 |
 
 ## How each column was read
 
@@ -40,7 +41,7 @@ was read through GitHub's comparison of the two repositories:
 |---|---|---|---|---|---|---|---|
 | QEMU | the hypervisor front end, with KVM | 437 / 2,692 / 10,485 | 607 | no GitHub releases; v11.2.0 (2026-12-16) and v11.1.4 (2026-11-28) as tags | not read: GitLab's per-issue notes need a login. Of the first 100 GitLab issues opened from 2026-10-23 (the last on 2026-11-09), 81 had a note and 28 were closed | GPL-2.0 and others | [gitlab.com/qemu-project/qemu](https://gitlab.com/qemu-project/qemu) (mirror: [github.com/qemu/qemu](https://github.com/qemu/qemu)) |
 | EDK2 (OVMF is its `OvmfPkg`) | the guest's UEFI firmware | 275 / 663 / 2,162 (`OvmfPkg`: 26 / 64 / 233) | 232 | 37 (edk2-stable202611, 2026-11-23) | 8 of 10, median 37 h | not read (GitHub reports none it recognises) | [github.com/tianocore/edk2](https://github.com/tianocore/edk2) |
-| OpenCorePkg | the boot loader | 44 / 66 / 127 | 17 | 63 (1.0.8, 2026-09-27) | 10 of 10, median 40 h; its issue tracker, 3 of 10, median 94 h | BSD-3-Clause | [github.com/acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), issues in [acidanthera/bugtracker](https://github.com/acidanthera/bugtracker) |
+| OpenCorePkg | the boot loader of test bases 1 to 5 | 44 / 66 / 127 | 17 | 63 (1.0.8, 2026-09-27) | 10 of 10, median 40 h; its issue tracker, 3 of 10, median 94 h | BSD-3-Clause | [github.com/acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), issues in [acidanthera/bugtracker](https://github.com/acidanthera/bugtracker) |
 | OSX-KVM | the OVMF firmware build the guests use | 0 / 0 / 4 | 4 | 0 | 1 of 9, median 208 h | none detected by GitHub | [github.com/kholia/OSX-KVM](https://github.com/kholia/OSX-KVM) |
 | Maclator | the user-space translator for Apple's arm64e programs | 0 / 32 / 32 (32 in all; the repository was created 2026-09-30) | 6 | 0 (no tags) | 2 of 10, median 92 h | MIT | [github.com/linuxkid473/maclator](https://github.com/linuxkid473/maclator) |
 
@@ -79,8 +80,8 @@ memory back that a program sends away (AL); and results that were wrong without 
 26 instructions of an M1 that were missing (AM, AN). One of those faults, in the 16-byte form of
 the instruction `RBIT`, stands in Maclator's main too, and pull request
 [#24](https://github.com/linuxkid473/maclator/pull/24), by another contributor and open at the
-latest read, mends it; the branch has that commit. Six later patches, AO to AT, are local and
-have not been booted. Apart from the pull requests above, none of this is offered upstream yet.
+latest read, mends it; the branch has that commit. Six later patches, AO to AT, are
+local; the default test base carries them. Apart from the pull requests above, none of this is offered upstream yet.
 What was booted, where and when:
 [docs/translator-patches.md](docs/translator-patches.md#where-the-patches-live-and-what-has-gone-upstream).
 
@@ -144,10 +145,12 @@ here unless it says so:
   so, in two very different ways. This project still leans on those libraries, and means to stop
   ([docs/roadmap.md](docs/roadmap.md)).
 - **What Apple's arm64 window server asks of a display.** VMIA, xnulinux, Project Malum and
-  Pectin have each written answers that work for them. They are the worked examples to read
-  before this project tries that window server.
+  Pectin have each written answers that work for them, and they were the worked examples to read
+  before this project ran that window server itself (1 boot with a login;
+  [docs/progress.md](docs/progress.md#the-newest-results)).
 - **A start without Apple's `boot.efi`.** Blade Native 27 starts a kernel from the same source
-  with a loader of its own. Here macOS 26's is still borrowed.
+  with a loader of its own. Here a loader of this project's own does it now, in a virtual
+  machine ([docs/components.md](docs/components.md#host)).
 - **Memory addresses a real x86 processor refuses.** Apple's x86-64 libraries of macOS 27 are
   made for Rosetta. Anathema, hao and Blade Native 27 let their kernels carry such an access
   out, and Maps is a program that needed it ([docs/gaps.md](docs/gaps.md), G-87).
@@ -172,10 +175,12 @@ beyond it is worth keeping in one place:
 |---|---|---|
 | eight new system calls: `pipe2` (148), `dup3` (149), `fchflagsat` (214), `getumask` (215), `aio_readv` (246), `aio_writev` (247), `fsctlat` (249), `guarded_ftruncate_np` (352) | all eight | a test program of 19 checks, on these calls and one content-protection setting, gives the same answers on Apple's own 27.0.1 kernels, arm64 and x86-64, and on this one, on an earlier version of it; a build without them answers that there is no such call ([docs/components.md](docs/components.md#kernel)) |
 | the names, numbers and argument counts of the whole system-call table | equal to Apple's 27.0.1 x86-64 kernel, 558 of 558 rows | compared by a tool |
-| `work_interval_ctl`: no privilege for an application's own drawing (`CA_CLIENT`), nor for three kinds of grouped interval with the flag `WORK_INTERVAL_FLAG_UNRESTRICTED`. The published source wants one for every kind, and AppKit ends an application at its first live scroll when it is refused. Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5) (its patch 0251) | lacking in the kernel in use; a change is written, not booted. The tests run so far sent neither wheel nor trackpad events | read in Apple's 27.0.1 kernels, arm64 and x86-64; the changed function was run on Linux, with a stand-in for the part that makes the interval, and gives the 19 answers darwin-pi5 measured on a Mac with 27.0.1 |
-| three more operations of the same call, by which a round of the work begins, changes and ends (6, 7, 8). The published source answers "not supported", and AppKit's `_run_monitor_thread` ends the application if beginning a round fails. By its code this is normally the path of applications linked against an SDK from before 2025 and not started by SwiftUI | lacking in the kernel in use; a change is written, not booted | read in Apple's 27.0.1 x86-64 kernel and in AppKit; not seen happen |
-| `fcntl`: the close-on-fork mark (`FD_CLOFORK`) in `F_GETFD` and `F_SETFD`, and `F_DUPFD_CLOFORK` (115). Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5) (its patch 0250). Beside it a command 116, advice to read ahead in up to 64 places at once | lacking in the kernel in use, where setting the mark says yes and does nothing; a change is written, not booted | read in Apple's 27.0.1 and 27.2 kernels; 26.7.2 has neither 115 nor 116 |
-| from 27.2 on: network rules that name a program only by the name in its signature | as in Apple's 27.0.1 kernel, which does not look at the name either; a change after Apple's 27.2 kernel is written, not booted | read in Apple's kernels; that 27.2 writes such rules is the other projects' word ([docs/gaps.md](docs/gaps.md), G-86) |
+| `work_interval_ctl`: no privilege for an application's own drawing (`CA_CLIENT`), nor for three kinds of grouped interval with the flag `WORK_INTERVAL_FLAG_UNRESTRICTED`. The published source wants one for every kind, and AppKit ends an application at its first live scroll when it is refused. Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5) (its patch 0251) | in the kernel in use (version 1.6.3). In a boot, scrolling by wheel and by scroll bar worked in Finder, in TextEdit and in a program built for macOS 14 (1 boot) | read in Apple's 27.0.1 kernels, arm64 and x86-64; the changed function was run on Linux, with a stand-in for the part that makes the interval, and gives the 19 answers darwin-pi5 measured on a Mac with 27.0.1; in the guest 217 of 217 questions about these intervals were answered as wanted |
+| three more operations of the same call, by which a round of the work begins, changes and ends (6, 7, 8). The published source answers "not supported", and AppKit's `_run_monitor_thread` ends the application if beginning a round fails. By its code this is normally the path of applications linked against an SDK from before 2025 and not started by SwiftUI | in the kernel in use | read in Apple's 27.0.1 x86-64 kernel and in AppKit; the questions of the row above include them |
+| `fcntl`: the close-on-fork mark (`FD_CLOFORK`) in `F_GETFD` and `F_SETFD`, and `F_DUPFD_CLOFORK` (115). Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5) (its patch 0250). Beside it a command 116, advice to read ahead in up to 64 places at once | in the kernel in use | read in Apple's 27.0.1 and 27.2 kernels; 26.7.2 has neither 115 nor 116; in the guest 21 of 21 questions about these were answered as wanted |
+| a hint in the events that `dispatch_sync` waits with (bit `0x200`): a guess about which thread owns the queue, and not a wake-up. The published source does not know the bit and takes it for a wake-up, so a waiting thread goes on before its turn. [darwin-pi5](https://github.com/elkir0/darwin-pi5) has described the same cause, and its mend, [on a page of its own](https://github.com/elkir0/darwin-pi5/blob/main/docs/articles/a-pi-found-a-bug-in-macos.md) | in the kernel in use: the guess names an owner and wakes nobody, as in Apple's kernel | a test program asks eleven questions; the kernel before the mend answered differently from Apple's, and the mended one answers as Apple's (5 starts). Under load some 28,000 waits, none back too early (4 starts) |
+| beside that hint, what becomes of a guess that is wrong: with Apple's own kernel it can leave a group of threads stuck. Found by [darwin-pi5](https://github.com/elkir0/darwin-pi5), which adds one more condition in its own kernel (its patch 0257) | as in Apple's kernel, so the same is to be expected; not tested on it yet | seen on an Apple silicon Mac with macOS 27.3.1, by a test written here from darwin-pi5's description: 14 of 81 groups of threads stopped with the guess sent, and 0 of 36 with it filtered out. One more ordinary job for each queue changed nothing within 3 seconds; a job of higher priority let each of the 14 go on. What the kernel holds at that moment was not seen. The numbers: [discussion 19](https://github.com/elkir0/darwin-pi5/discussions/19) there |
+| from 27.2 on: network rules that name a program only by the name in its signature | in the kernel in use, after Apple's 27.2 kernel: such a rule first counts for no program, and after certain refusals the names are compared. This project's kernel before it, like the published source and Apple's 27.0.1 kernel, counted it for every program. No such rule has been tried in the guest | read in Apple's kernels; that 27.2 writes such rules is the other projects' word ([docs/gaps.md](docs/gaps.md), G-86) |
 
 ### Anathema, the closest to this project
 
@@ -194,17 +199,19 @@ What follows is what its own pages say. This project has tried it once ([below](
   two boots on a nearly idle host. The two projects timed different things on different hosts.
 - **What it does the same way.** It uses Apple's x86-64 frameworks and library cache where macOS
   27 still ships them, and recompiles arm64e programs to x86-64: about 1,000 of them. Here most
-  arm64e programs are still translated while they run; 30 are recompiled in the default test
-  base, and 27 more have passed a boot.
+  arm64e programs are still translated while they run; 30 are recompiled in test base
+  4, and the bases after it took in 25 more, some of them new builds of those.
 - **What it does differently.** It starts Apple's own 27.3 kernel with its own loader; this
-  project uses OpenCore and a kernel it builds from Apple's macOS 26.5 source. It has replaced
-  or dropped the extensions this project borrows from macOS 26 (a changed build of its platform
-  extension is being tried here in their place; a login, a restart and a second login have
-  worked with it, 1 start; [docs/components.md](docs/components.md#kexts)), and says its guest
-  needs no macOS 26 file. Its README says signature, entitlement and sandbox checks remain
+  project starts a kernel it builds from Apple's macOS 26.5 source, with a loader of its own.
+  Anathema says its guest needs no macOS 26 file. Its README says signature, entitlement and sandbox checks remain
   relaxed and asks for disposable accounts and passwords only. Here Apple's 27 Sandbox
   extension, recompiled, enforces, and Apple's `amfid` runs, though its checks are only partly
   tested and the lab guests trust the lab's own signing key.
+- **What this project uses of it, with thanks.** Two pieces, both under its MIT licence and both
+  with changes made here. Its platform extension stands in for nine macOS 26 kexts in the
+  default test base ([docs/components.md](docs/components.md#kexts)). Its Metal layer is what
+  Apple's window server for Apple silicon drew a desktop on, in a trial (1 boot;
+  [docs/components.md](docs/components.md#graphics)).
 - **Where the two have met.** Both found that macOS 27 waits for ever on QEMU's modern virtio
   devices, because of the order in which QEMU lists a device's PCI capabilities. Anathema
   documents a change to QEMU for it; the one-byte change this project tested in its guest (1

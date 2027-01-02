@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="534" viewBox="0 0 880 534" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>The feature matrix, part by part</title>
-<desc>Feature matrix. Host, firmware and boot loader: Hypervisor (done); Firmware (done); Boot loader (done); APFS driver for the boot loader (in progress); boot.efi (in progress) | Kernel: Apple&#x27;s 27.0.1 x86_64 kernel (done); Self-built kernel (done); The eight system calls macOS 27 adds (done); Kernel soak (done); DEVELOPMENT build of the self-built kernel (in progress); Running arm64e programs as themselves (done) | Kernel extensions: Kernel collection contents (in progress); Kernel collection builder (done); Sandbox kext (done); Platform kexts with no 27 x86_64 build (in progress); Real-time clock kext (in progress) | Boot-path userland: dyld and the shared cache (done); Boot volume (done); pid 1 (launchd) and xpcproxy (done); Boot tasks (done); Daemons (in progress); Unified logging (in progress); Code-signing daemon (amfid) (in progress); sandboxd (in progress); Kernel extension management (in progress) | Network and remote access: Network interface (done); DHCP (done); ssh (in progress) | Graphics and desktop: WindowServer, hybrid image (in progress); WindowServer, 27-only root (in progress); GPU (not started); Desktop (loginwindow, Dock, Finder, SystemUIServer) (in progress); Sound (in progress) | Translation tooling: Lifter (arm64/arm64e function to C) (done); User-space differential test (done); Link tools (done); Kext adapter generator (done); Kernel-side differential test (in progress); Third-party user-space translator (in progress); Mutation tests of the tools&#x27; self-tests (done)</desc>
+<desc>Feature matrix. Host, firmware and boot loader: Hypervisor (done); Firmware (done); Boot loader (in progress); APFS driver for the boot loader (done); boot.efi (in progress) | Kernel: Apple&#x27;s 27.0.1 x86_64 kernel (done); Self-built kernel (done); The eight system calls macOS 27 adds (done); Kernel soak (done); DEVELOPMENT build of the self-built kernel (in progress); Running arm64e programs as themselves (done) | Kernel extensions: Kernel collection contents (in progress); Kernel collection builder (done); Sandbox kext (done); Platform and clock kexts, formerly macOS 26&#x27;s (in progress); Real-time clock kext (in progress) | Boot-path userland: dyld and the shared cache (done); Boot volume (done); pid 1 (launchd) and xpcproxy (done); Boot tasks (done); Daemons (in progress); Unified logging (in progress); Code-signing daemon (amfid) (in progress); sandboxd (in progress); Kernel extension management (in progress) | Network and remote access: Network interface (done); DHCP (done); ssh (in progress) | Graphics and desktop: WindowServer, hybrid image (in progress); WindowServer, 27-only root (in progress); Metal device (in progress); WindowServer for Apple silicon (in progress); Desktop (loginwindow, Dock, Finder, SystemUIServer) (in progress); Sound (in progress) | Translation tooling: Lifter (arm64/arm64e function to C) (done); User-space differential test (done); Link tools (done); Kext adapter generator (done); Kernel-side differential test (in progress); Third-party user-space translator (in progress); Mutation tests of the tools&#x27; self-tests (done)</desc>
 <rect x="0.0" y="0.0" width="880.0" height="534.0" rx="0" fill="#0d1117"/>
 <text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="600" text-anchor="start">The feature matrix, part by part</text>
 <text x="16.0" y="46.0" fill="#9198a1" font-size="12" font-weight="normal" text-anchor="start">One tile per row of docs/components.md, a column per area.</text>
@@ -21,13 +21,13 @@
 <rect x="16.0" y="164.0" width="4.0" height="26.0" rx="2" fill="#0aac23"/>
 <circle cx="121.3" cy="174.0" r="4.5" fill="#0aac23"/>
 <text x="26.0" y="181.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Firmware</text>
-<rect x="16.0" y="194.0" width="114.3" height="26.0" rx="4" fill="#0aac23" fill-opacity="0.14"/>
-<rect x="16.0" y="194.0" width="4.0" height="26.0" rx="2" fill="#0aac23"/>
-<circle cx="121.3" cy="204.0" r="4.5" fill="#0aac23"/>
+<rect x="16.0" y="194.0" width="114.3" height="26.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
+<rect x="16.0" y="194.0" width="4.0" height="26.0" rx="2" fill="#338ced"/>
+<circle cx="121.3" cy="204.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M121.3,199.5 A4.5,4.5 0 0 1 121.3,208.5 Z" fill="#338ced"/>
 <text x="26.0" y="211.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Boot loader</text>
-<rect x="16.0" y="224.0" width="114.3" height="54.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
-<rect x="16.0" y="224.0" width="4.0" height="54.0" rx="2" fill="#338ced"/>
-<circle cx="121.3" cy="234.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M121.3,229.5 A4.5,4.5 0 0 1 121.3,238.5 Z" fill="#338ced"/>
+<rect x="16.0" y="224.0" width="114.3" height="54.0" rx="4" fill="#0aac23" fill-opacity="0.14"/>
+<rect x="16.0" y="224.0" width="4.0" height="54.0" rx="2" fill="#0aac23"/>
+<circle cx="121.3" cy="234.0" r="4.5" fill="#0aac23"/>
 <text x="26.0" y="241.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">APFS driver</text>
 <text x="26.0" y="255.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">for the boot</text>
 <text x="26.0" y="269.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">loader</text>
@@ -94,10 +94,10 @@
 <rect x="260.6" y="280.0" width="114.3" height="68.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
 <rect x="260.6" y="280.0" width="4.0" height="68.0" rx="2" fill="#338ced"/>
 <circle cx="365.9" cy="290.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M365.9,285.5 A4.5,4.5 0 0 1 365.9,294.5 Z" fill="#338ced"/>
-<text x="270.6" y="297.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Platform</text>
-<text x="270.6" y="311.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">kexts with no</text>
-<text x="270.6" y="325.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">27 x86_64</text>
-<text x="270.6" y="339.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">build</text>
+<text x="270.6" y="297.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Platform and</text>
+<text x="270.6" y="311.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">clock kexts,</text>
+<text x="270.6" y="325.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">formerly</text>
+<text x="270.6" y="339.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">macOS 26&#x27;s</text>
 <rect x="260.6" y="352.0" width="114.3" height="40.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
 <rect x="260.6" y="352.0" width="4.0" height="40.0" rx="2" fill="#338ced"/>
 <circle cx="365.9" cy="362.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M365.9,357.5 A4.5,4.5 0 0 1 365.9,366.5 Z" fill="#338ced"/>
@@ -168,7 +168,7 @@
 <text x="515.1" y="225.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">ssh</text>
 <text x="627.4" y="96.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">Graphics and</text>
 <text x="627.4" y="110.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">desktop</text>
-<text x="627.4" y="124.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">0 of 5 done</text>
+<text x="627.4" y="124.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">0 of 6 done</text>
 <rect x="627.4" y="134.0" width="114.3" height="40.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
 <rect x="627.4" y="134.0" width="4.0" height="40.0" rx="2" fill="#338ced"/>
 <circle cx="732.7" cy="144.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,139.5 A4.5,4.5 0 0 1 732.7,148.5 Z" fill="#338ced"/>
@@ -179,21 +179,27 @@
 <circle cx="732.7" cy="188.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,183.5 A4.5,4.5 0 0 1 732.7,192.5 Z" fill="#338ced"/>
 <text x="637.4" y="195.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">WindowServer,</text>
 <text x="637.4" y="209.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">27-only root</text>
-<rect x="627.4" y="222.0" width="114.3" height="26.0" rx="4" fill="#8b949e" fill-opacity="0.14"/>
-<rect x="627.4" y="222.0" width="4.0" height="26.0" rx="2" fill="#8b949e"/>
-<circle cx="732.7" cy="232.0" r="3.75" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-<text x="637.4" y="239.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">GPU</text>
-<rect x="627.4" y="252.0" width="114.3" height="68.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
-<rect x="627.4" y="252.0" width="4.0" height="68.0" rx="2" fill="#338ced"/>
+<rect x="627.4" y="222.0" width="114.3" height="26.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
+<rect x="627.4" y="222.0" width="4.0" height="26.0" rx="2" fill="#338ced"/>
+<circle cx="732.7" cy="232.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,227.5 A4.5,4.5 0 0 1 732.7,236.5 Z" fill="#338ced"/>
+<text x="637.4" y="239.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Metal device</text>
+<rect x="627.4" y="252.0" width="114.3" height="54.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
+<rect x="627.4" y="252.0" width="4.0" height="54.0" rx="2" fill="#338ced"/>
 <circle cx="732.7" cy="262.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,257.5 A4.5,4.5 0 0 1 732.7,266.5 Z" fill="#338ced"/>
-<text x="637.4" y="269.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Desktop</text>
-<text x="637.4" y="283.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">(loginwindow,</text>
-<text x="637.4" y="297.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Dock, Finder,</text>
-<text x="637.4" y="311.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">SystemUIServer)</text>
-<rect x="627.4" y="324.0" width="114.3" height="26.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
-<rect x="627.4" y="324.0" width="4.0" height="26.0" rx="2" fill="#338ced"/>
-<circle cx="732.7" cy="334.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,329.5 A4.5,4.5 0 0 1 732.7,338.5 Z" fill="#338ced"/>
-<text x="637.4" y="341.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Sound</text>
+<text x="637.4" y="269.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">WindowServer</text>
+<text x="637.4" y="283.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">for Apple</text>
+<text x="637.4" y="297.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">silicon</text>
+<rect x="627.4" y="310.0" width="114.3" height="68.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
+<rect x="627.4" y="310.0" width="4.0" height="68.0" rx="2" fill="#338ced"/>
+<circle cx="732.7" cy="320.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,315.5 A4.5,4.5 0 0 1 732.7,324.5 Z" fill="#338ced"/>
+<text x="637.4" y="327.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Desktop</text>
+<text x="637.4" y="341.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">(loginwindow,</text>
+<text x="637.4" y="355.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Dock, Finder,</text>
+<text x="637.4" y="369.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">SystemUIServer)</text>
+<rect x="627.4" y="382.0" width="114.3" height="26.0" rx="4" fill="#338ced" fill-opacity="0.14"/>
+<rect x="627.4" y="382.0" width="4.0" height="26.0" rx="2" fill="#338ced"/>
+<circle cx="732.7" cy="392.0" r="3.75" fill="#0d1117" stroke="#338ced" stroke-width="1.5"/><path d="M732.7,387.5 A4.5,4.5 0 0 1 732.7,396.5 Z" fill="#338ced"/>
+<text x="637.4" y="399.0" fill="#f0f6fc" font-size="11" font-weight="normal" text-anchor="start">Sound</text>
 <text x="749.7" y="96.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">Translation</text>
 <text x="749.7" y="110.0" fill="#f0f6fc" font-size="11.5" font-weight="600" text-anchor="start">tooling</text>
 <text x="749.7" y="124.0" fill="#9198a1" font-size="11" font-weight="normal" text-anchor="start">5 of 7 done</text>

@@ -16,7 +16,7 @@ and rendered into the tables and charts on the pages listed below.
 <!-- generated:chart-milestones:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/milestones-dark.svg">
-  <img alt="Milestone chart: tiles show each of the 27 milestones in the order set, by its state now (21 met); a step line counts milestones by the date each was first met (21 so far). Every milestone is also in the table of docs/milestones.md." src="docs/charts/milestones-light.svg" width="880">
+  <img alt="Milestone chart: tiles show each of the 28 milestones in the order set, by its state now (22 met); a step line counts milestones by the date each was first met (22 so far). Every milestone is also in the table of docs/milestones.md." src="docs/charts/milestones-light.svg" width="880">
 </picture>
 <!-- generated:chart-milestones:end -->
 
@@ -38,12 +38,13 @@ The aim is the second way: **recompilation**, in the manner of
 native programs. Translation carries what is not recompiled yet. So this is not an
 emulator, since no Apple silicon machine is imitated and the guest's kernel is an x86-64
 one; and it is not Wine or Darling, since Apple's own system runs and its libraries are
-not rewritten. How far it is: about 30 programs are recompiled in the disk image in use,
-and most of Apple's arm64-only programs still run translated ([the
+not rewritten. How far it is: 30 programs were recompiled when
+they were last counted, and up to 25 more have been added since; most of Apple's arm64-only
+programs still run translated ([the
 counts](docs/progress.md#how-the-programs-run-today)).
 
 Where a piece has none of the three yet, a part from macOS 26 (Tahoe) stands in, or a
-small script does, and that is recorded as *in progress* rather than done. The full
+small piece of the project's own or of another open-source project does, and that is recorded as *in progress* rather than done. The full
 account, with how many boot-path programs ship without an x86-64 slice:
 [docs/approach.md](docs/approach.md).
 
@@ -56,26 +57,38 @@ project's own definition**: in two boots of an automated test a typed login reac
 with the menu bar, the Dock and a Finder window, and TextEdit was used to write a note, save it,
 and, after TextEdit had been quit and started again, open it from its file and read it back.
 
-Two limits to read beside that:
+Limits of the first stage, to read beside it:
 
 - **Nothing here is a usable macOS install.** An automated test did the typing and clicking
-  in those two boots, and a script running as root made the user account and opened a log
+  in the two boots of the first stage, and a script running as root made the user account and opened a log
   file that the menu bar's program needs. Setup Assistant was skipped. A double click in
   Finder did not open the saved file in those two boots; from the disk image used since, it
-  opens a document. Drawing is slow, has visible faults and has no graphics acceleration.
-  The kernel is built by the project from Apple's source, some parts come from macOS 26, and
-  many programs run translated or recompiled. Nobody should read this as a route to running
+  opens a document. Drawing is slow, has
+  visible faults and has no graphics acceleration. The kernel is built by the project from
+  Apple's source, and many programs run translated or recompiled. In those two boots the boot
+  loader and nine kernel extensions came from macOS 26; the disk image in use now does without
+  them. Nobody should read this as a route to running
   macOS 27 on their own PC.
 - **"Runs" mostly means "was running".** For most programs the measurement is that the
   process existed and did not die. Whether it actually did its job was measured for only
   a handful of them, and the tables say which.
 
+**The newest step: Apple's own window server for Apple silicon drew the whole desktop** in one
+boot, after a typed login, on the guest's own screen: wallpaper, menu bar, Dock and a Finder
+window. In the disk image in use Apple's x86-64 code does that work, which the finished system
+is to do without. The Apple silicon window server drew through a Metal layer that is not
+Apple's: [Anathema](https://github.com/summythq/anathema)'s, with changes of this project's, and
+below it Mesa's lavapipe and LLVM. The processor does the drawing. It was a trial, one start,
+and is not in the disk image in use. The test opened a Finder window and went no further in an
+app, and how fast it would be in use was not tested
+([docs/progress.md](docs/progress.md#the-newest-results)).
+
 <!-- generated:readme-milestones:start -->
-**21 of the 27 milestones** set so far are met.
+**22 of the 28 milestones** set so far are met.
 
 The most recently met:
 
-- **S1**: Stage 1, by the project's definition and in an automated test: a login, the desktop, and an app used (with limits: docs/milestones.md)
+- **G2**: A desktop drawn by Apple's own window server for Apple silicon
 
 Not met yet:
 

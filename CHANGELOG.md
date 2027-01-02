@@ -11,6 +11,40 @@ Dates are US Pacific time. The underlying work happened over a longer period tha
 file covers; the dates in [docs/milestones.md](docs/milestones.md) are the history, and
 this file records only changes to the published record.
 
+## [5.0.0] &mdash; 2027-01-01
+
+Apple's own window server for Apple silicon drew a whole desktop after a login, on a Metal device
+for which the processor draws (1 boot, a trial). The default test base starts without macOS 26's
+boot loader and kernel extensions. A fault of the project's own kernel is found and mended. 48 of
+50 of macOS's background programs passed a trial of their Apple silicon halves, at the login
+window.
+
+### Added
+
+- Milestone G2: a desktop drawn by Apple's own window server for Apple silicon.
+- `README.md`: that step, with its limits.
+- `docs/components.md`: a row for that window server.
+- `docs/reading-guide.md`: test bases 5 and 6. Test base 6 is the default. Their boots are not in
+  the counts of the step table yet.
+- `docs/boot-programs.md`: a row for the 50 background programs.
+- `docs/translator-patches.md`: kernel version 1.6.3.
+- `UPSTREAMS.md`: two more rows of what macOS 27 asks of Apple's published kernel source, with
+  darwin-pi5's part in them; and what this project uses of Anathema.
+
+### Changed
+
+- The pass condition of M5 (graphics acceleration) asks for a graphics chip now, where it asked
+  for a Metal device: the guest has one in trials, and it accelerates nothing.
+- R8: every piece its condition names is replaced in the default test base. It stays open for one
+  data file of macOS 26.
+- The rows for the platform kexts, the real-time clock, the boot loader, `boot.efi` and its APFS
+  driver. What a stand-in does is *in progress*, whoever wrote it. So the boot loader goes from
+  *done* to *in progress*, now that the project's own does the work of `boot.efi` too, and that
+  makes this a major version.
+- Four rows of what macOS 27 asks of the kernel: from written to in use.
+- Patches AO to AT: from tests on a Mac to boots. FaceTime, Contacts, Books and Maps no longer end
+  where they did.
+
 ## [4.12.0] &mdash; 2026-12-28
 
 Two more differences between Apple's published kernel source and macOS 27, both found by

@@ -53,5 +53,5 @@ which of the three each piece is using today:
    are someone else's problem.
 
 Where a piece has none of the three yet, a part from macOS 26 (Tahoe) stands in, or a
-small script does, and that is recorded as *in progress* rather than done. Replacing
+small piece of the project's own or of another open-source project does, and that is recorded as *in progress* rather than done. Replacing
 every one of those stand-ins is the remaining work.

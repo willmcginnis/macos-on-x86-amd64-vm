@@ -21,10 +21,10 @@ in one of five ways:
 | Way | What runs | Example |
 |---|---|---|
 | Apple's x86-64 build, natively | Apple's own 27.0.1 program, unchanged. Of 27.0.1's 911 `launchd` job files, 604 name a program that still ships an x86-64 build (measured) | `accountsd`, `notifyd`, `configd` |
-| Translated | Apple's arm64e program, unchanged, run through the open-source Maclator translator by an exec route in the project's kernel | the Dock, Finder, `WindowServer`'s launcher, `amfid` |
+| Translated | Apple's arm64e program, unchanged, run through the open-source Maclator translator by an exec route in the project's kernel | the Dock, Finder, `WindowServer`'s launcher, `sandboxd` |
 | Lifted | Apple's arm64e program recompiled ahead of time to an x86-64 program that calls Apple's x86-64 libraries | `launchd` (pid 1), `xpcproxy`, `loginwindow` |
-| Borrowed from macOS 26 | An x86-64 build from macOS 26 (Tahoe), where 27.0.1 has none or the swap to 27's is still pending | nine kexts, the boot loader (`boot.efi`) and its APFS driver |
-| Built by the project | The kernel, from Apple's published xnu source (macOS 26.5's), and a few small pieces | the kernel; a small stand-in for `mount` |
+| Borrowed from macOS 26 | An x86-64 build from macOS 26 (Tahoe), where 27.0.1 has none or the swap to 27's is still pending | until test base 5: nine kexts, the boot loader (`boot.efi`) and its APFS driver. In the default test base only a data file, the mouse pointer pictures |
+| Built by the project | The kernel, from Apple's published xnu source (macOS 26.5's), and a few small pieces | the kernel; the start-up loader; a small stand-in for `mount` |
 
 Which program uses which way, row by row: [boot-programs.md](boot-programs.md) and
 [launchd-labels.md](launchd-labels.md).
@@ -44,7 +44,7 @@ The definition does not ask for everything a reader may expect from the words:
 
 - An automated test did the typing and clicking.
 - In those two boots a test script running as root made the user account and opened a log file
-  the menu bar's program needs. From test base 4, the default now, the desktop came with no help
+  the menu bar's program needs. From test base 4 the desktop came with no help
   from inside the guest (1 boot); the account on it was made by the test in the boot that
   prepared it.
 - Setup Assistant is skipped by a marker file on the disk, so a first login through it is not
@@ -55,8 +55,8 @@ The definition does not ask for everything a reader may expect from the words:
   both successful boots a double click in Finder still found no program to open the file. That
   is mended since, and a double click opened a text file in 6 later boots.
 - Drawing is slow and has visible faults ([gaps.md](gaps.md), B22).
-- The kernel is the project's own build, some parts come from macOS 26, and many programs run
-  translated or recompiled. Replacing those is stage 2.
+- The kernel is the project's own build, some parts came from macOS 26 in those two boots, and
+  many programs run translated or recompiled. Replacing those is stage 2.
 - Nothing is said about hours of use, or other apps. A later login on the same disk reached the
   desktop in 10 of 12 boots ([gaps.md](gaps.md), B29).
 
@@ -70,7 +70,7 @@ page's [step table](progress.md#where-it-stands)):
 | The menu bar, the Dock and Finder drawn | **Met**: all three on screen together in 37 boots, the two above among them |
 | Open and use an app | **Met** in the two boots above: a note typed, saved, closed and opened again in TextEdit. It is one app and one small task. In 48 boots TextEdit took typed text |
 | On more than one boot | **Met**: the whole sequence in 2 of the 2 boots that tried it in this form |
-| Drawn without a GPU | **Met**: there is no Metal device in the guest |
+| Drawn without a GPU | **Met**: there was no Metal device in the guest |
 
 ## Stage 2: the longer tail
 
@@ -78,25 +78,19 @@ page's [step table](progress.md#where-it-stands)):
 pieces nor Apple's x86-64 user space. In this order of priority; parts can run in parallel
 where they do not compete:
 
-1. **The remaining macOS 26 pieces.** A known list: the x86 boot loader (`boot.efi`, which
-   27.0.1 does not ship), nine kexts, and the boot loader's APFS driver; some boot set-ups also
-   still add macOS 26's `vmxnet3` network driver ([gaps.md](gaps.md), G-39). Apple's 27 `amfid`,
-   `logd` and `logd_helper` have taken the place of macOS 26's in test bases 3 and 4, and macOS
-   26's `kmutil` is no longer needed: the kernel collection is built on Linux from the source
-   Apple publishes for it. Test base 4 also holds macOS 26's copy of one data file, the mouse
-   pointer pictures. What each of the others needs:
-   - the real-time clock kext: 27.0.1's Kernel Debug Kit has an x86-64 build of it, so this
-     one is a swap;
-   - the APFS driver: 27's APFS container carries no x86 EFI driver; one boot reached
-     `launchd` with none, reading `boot.efi` and the kernel collection from a FAT partition
-     of the boot loader's disk (1 boot, with a control; not adopted);
-   - the other eight kexts have no 27 x86-64 build, and the ACPI, APIC, HPET and EFI runtime
-     ones have no arm64e counterpart to translate either. One way now exists outside this
-     project: Anathema ([UPSTREAMS.md](../UPSTREAMS.md)) has written an MIT-licensed platform
-     extension for the ACPI, interrupt, clock and NVRAM work, and does without the rest. A build
-     of it with changes of this project's took the place of all nine kexts in one start, and a
-     login, a restart and a second login worked (1 start; [components.md](components.md#kexts)).
-     It is to be repeated before the driver is taken into use.
+1. **The remaining macOS 26 pieces.** In the default test base one is known to be in use: macOS
+   26's copy of one data file, the mouse pointer pictures. Some older boot set-ups also add its
+   `vmxnet3` network driver ([gaps.md](gaps.md), G-39). The rest of the list is replaced:
+   - the x86 boot loader (`boot.efi`, which 27.0.1 does not ship) and its APFS driver, by a
+     start-up loader of the project's own, which also takes OpenCore's place;
+   - the nine kexts, by the MIT-licensed platform extension of Anathema
+     ([UPSTREAMS.md](../UPSTREAMS.md)) with changes of this project's. It keeps firmware
+     settings in memory only, and knows neither sleep nor the power button. That is an interim:
+     see 3, below;
+   - `amfid`, `logd` and `logd_helper`, by Apple's own of 27; and `kmutil`, by a builder that
+     runs on Linux, from the source Apple publishes for it.
+
+   How many starts stand behind each: [components.md](components.md#host).
 
 2. **The dependence on Apple's x86-64 libraries.** [gaps.md](gaps.md), G-52. The owner has
    decided to go all the way: the finished system needs none of them. Below.
@@ -104,8 +98,8 @@ where they do not compete:
    and the boot loader follow in the end. The kernel is already built from Apple's published
    source. The extensions are the larger part: Apple's x86-64 ones are to be replaced by
    recompiled arm64 ones, one at a time, as the Sandbox extension has been, or by ones built
-   from published source. So far this is a study; of it only the Sandbox extension and the
-   platform driver above have been built.
+   from published source. So far this is a study; of it only the Sandbox extension, the
+   platform driver and the start-up loader above have been built.
 
 ### The x86-64 library dependency, stated plainly
 
@@ -144,6 +138,11 @@ The planned answer, in order:
 2. a test boot with no x86-64 user-space code: the x86-64 cache and `dyld`'s x86-64 build
    moved aside, every program translated;
 3. a boot that translates even the programs that still ship an x86-64 build.
+
+Two trials point the way. Apple's window server for Apple silicon drew a whole desktop in place
+of Apple's x86-64 drawing code (1 boot), and 48 of 50 of macOS's background
+programs passed a trial of their Apple silicon halves at the login window (1 start;
+[progress.md](progress.md#the-newest-results)). Neither is in a test base.
 
 Recompiling goes on beside it, since it is what the project is for ([approach.md](approach.md)).
 A recompiled program calls Apple's x86-64 libraries as built today, so it does not shorten this
